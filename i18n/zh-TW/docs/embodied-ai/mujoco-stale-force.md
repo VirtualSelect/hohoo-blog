@@ -4,7 +4,7 @@ description: "27回合比較舊觀測控制、超時置零與衰減，展示觀�
 slug: "/embodied-ai/mujoco-stale-force"
 status: "published"
 published_at: "2026-10-11"
-updated: 2026-11-24
+updated: 2026-11-29
 reading_minutes: 10
 domain: "embodied-ai"
 article_kind: "case-study"
@@ -22,6 +22,8 @@ related: ["lab:planar-reliability", "project:hohoo-embodied-agent"]
 通信斷了，控制器還在用最後一條位置與速度估計。把輸出力設為零，是否就能稱為安全停止？在這個無摩擦二維場景中，答案很直接：**零力意味著不再加速，不意味著速度變成零。**
 
 本篇沿用開發集選中的控制參數，專門比較陳舊觀測下的三種力策略。所有物理運動都由MuJoCo推進，沒有位置傳送或偽造停止結果。
+
+後續兩輪在相同場景中量測主動制動的停止距離、確認時間，以及回饋延遲、雜訊或缺樣時的表現。[本機速度回饋續篇](/docs/embodied-ai/mujoco-dropout-braking)
 
 ## 失聯檢測看的是哪一個時鐘
 

@@ -2113,25 +2113,47 @@
   },
   "doc:embodied-ai/mujoco-stale-force": {
     "sourceLocale": "zh-CN",
-    "sourceUpdatedAt": "2026-11-24",
+    "sourceUpdatedAt": "2026-11-29",
     "file": "docs/embodied-ai/mujoco-stale-force.md",
     "translations": {
       "en": {
         "status": "AI_TRANSLATED",
-        "translatedAt": "2026-11-24",
+        "translatedAt": "2026-11-29",
         "file": "i18n/en/docs/embodied-ai/mujoco-stale-force.md",
-        "sourceRevision": "dcc5aceb4844ecb93fcdea597efa2cc5379c54e033c8e401608b8c6ac7c3f4a2",
-        "translationRevision": "2f8ae8cf31472b6796fcaea8a124248e38c056f9af6b7695ab05d8473068e394"
+        "sourceRevision": "5610a4978eebb13c560d0b4e3ec45e3a1d4c081e1cf8eb9e8c66eb05d3dd4392",
+        "translationRevision": "67fcbd5d9f3695c00b84dbc71f2c35f816956a4ee2e2b3fb473610d9c4a63e64"
       },
       "zh-TW": {
         "status": "AI_TRANSLATED",
-        "translatedAt": "2026-11-24",
+        "translatedAt": "2026-11-29",
         "file": "i18n/zh-TW/docs/embodied-ai/mujoco-stale-force.md",
-        "sourceRevision": "dcc5aceb4844ecb93fcdea597efa2cc5379c54e033c8e401608b8c6ac7c3f4a2",
-        "translationRevision": "cdcbd2c65c0ffa551dacb9635f8545d08a6258e25c58b64af59efdf5f2e83dd2"
+        "sourceRevision": "5610a4978eebb13c560d0b4e3ec45e3a1d4c081e1cf8eb9e8c66eb05d3dd4392",
+        "translationRevision": "3734cf0cc1038601cd0d61dbc4134a0b59b3eda40503bb090aeecea0e69e2a7d"
       }
     },
-    "sourceRevision": "dcc5aceb4844ecb93fcdea597efa2cc5379c54e033c8e401608b8c6ac7c3f4a2"
+    "sourceRevision": "5610a4978eebb13c560d0b4e3ec45e3a1d4c081e1cf8eb9e8c66eb05d3dd4392"
+  },
+  "doc:embodied-ai/mujoco-dropout-braking": {
+    "sourceLocale": "zh-CN",
+    "sourceUpdatedAt": "2026-11-29",
+    "file": "docs/embodied-ai/mujoco-dropout-braking.md",
+    "translations": {
+      "en": {
+        "status": "AI_TRANSLATED",
+        "translatedAt": "2026-11-29",
+        "file": "i18n/en/docs/embodied-ai/mujoco-dropout-braking.md",
+        "sourceRevision": "8bf8c648fbbe18b7f65f4293b20397eb98e82e8c88ff859d5ced79de8b541d02",
+        "translationRevision": "f1f18941dfbfa6faf524d18d8334e0034306319e9c76b6c91c57dcde7a4970ca"
+      },
+      "zh-TW": {
+        "status": "AI_TRANSLATED",
+        "translatedAt": "2026-11-29",
+        "file": "i18n/zh-TW/docs/embodied-ai/mujoco-dropout-braking.md",
+        "sourceRevision": "8bf8c648fbbe18b7f65f4293b20397eb98e82e8c88ff859d5ced79de8b541d02",
+        "translationRevision": "acc1e5e26584997b0833e5b8de4668b6df57b771db12e7d8be1f11694d72254e"
+      }
+    },
+    "sourceRevision": "8bf8c648fbbe18b7f65f4293b20397eb98e82e8c88ff859d5ced79de8b541d02"
   },
   "doc:embodied-ai/mujoco-mass-transfer": {
     "sourceLocale": "zh-CN",

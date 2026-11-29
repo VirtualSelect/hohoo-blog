@@ -11,8 +11,10 @@ const records = JSON.parse(
 );
 const sample = records["embodied-ai/mujoco-controller-holdout"];
 
-test("every existing guide keeps its own pinned runner, dependencies and audit", () => {
-  for (const record of Object.values(records)) {
+test("every checkout guide keeps its own pinned runner, dependencies and audit", () => {
+  for (const record of Object.values(records).filter(
+    (entry) => !entry.bundle,
+  )) {
     const script = reproductionScript(record);
     assert.ok(script.includes(`checkout --detach ${record.commit}`));
     assert.ok(script.includes(`pip install -r ${record.requirements}`));

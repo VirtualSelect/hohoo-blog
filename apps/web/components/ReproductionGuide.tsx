@@ -7,6 +7,22 @@ export default function ReproductionGuide({ id }: { id: string }) {
   const t = useText();
   const record = reproduction[id as keyof typeof reproduction];
   if (!record) return null;
+  if ("bundle" in record)
+    return (
+      <p className="reproduction-guide" id="reproduction-setup">
+        <a href={record.bundle}>
+          {t("下载复现包", "Download the study bundle", "下載重現套件")}
+        </a>
+        {" · "}
+        <a href="#reproduce">
+          {t(
+            "运行与复图",
+            "Run the study and redraw the figures",
+            "執行與重繪",
+          )}
+        </a>
+      </p>
+    );
   const step = tracks
     .map((track) => track.steps.find((step) => step.doc === id))
     .find(Boolean);

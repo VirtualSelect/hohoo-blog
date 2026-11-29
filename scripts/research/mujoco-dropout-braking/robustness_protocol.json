@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "baseline_protocol_sha256": "eff5de68049c8e4184b191669238ece2914ecd0b872e9f5dc997f41560483657",
+  "seeds": [17, 31, 43, 59, 73, 83, 97, 107, 113, 131, 149, 163],
+  "local_noise_seed_offset": 69000,
+  "profiles": {
+    "ideal": { "delay_ms": [0], "max_age_ms": 0, "noise_mps": 0, "drop_ms": [] },
+    "delay-20ms": { "delay_ms": [20], "max_age_ms": 40, "noise_mps": 0, "drop_ms": [] },
+    "delay-40ms": { "delay_ms": [40], "max_age_ms": 40, "noise_mps": 0, "drop_ms": [] },
+    "delay-200ms-guarded": { "delay_ms": [200], "max_age_ms": 40, "noise_mps": 0, "drop_ms": [] },
+    "delay-200ms-accepted": { "delay_ms": [200], "max_age_ms": 200, "noise_mps": 0, "drop_ms": [] },
+    "jitter": { "delay_ms": [0, 60, 20, 20], "max_age_ms": 40, "noise_mps": 0, "drop_ms": [] },
+    "noise-002": { "delay_ms": [0], "max_age_ms": 0, "noise_mps": 0.02, "drop_ms": [] },
+    "noise-008": { "delay_ms": [0], "max_age_ms": 0, "noise_mps": 0.08, "drop_ms": [] },
+    "gap": { "delay_ms": [0], "max_age_ms": 0, "noise_mps": 0, "drop_ms": [[500, 660]] },
+    "combined": { "delay_ms": [0, 60, 20, 20], "max_age_ms": 40, "noise_mps": 0.02, "drop_ms": [[500, 660]] }
+  }
+}

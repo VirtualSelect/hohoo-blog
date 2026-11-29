@@ -1,5 +1,15 @@
 # Huhohoo.com Roadmap
 
+## 2026-11-29 · MuJoCo 本地速度反馈鲁棒性
+
+在原失联制动场景中加入速度反馈延迟、抖动、噪声与丢样，两次各复算 360 回合。40 ms 固定延迟组在短时失联恢复前有 11/12 次确认停稳。200 ms 延迟组在放行和拒收两种年龄规则下均未停稳。每轴 0.08 m/s 噪声的永久失联组 12 次曾确认停稳，之后全部再次越阈。记录首次停稳与后续越阈，结论限于固定仿真场景。[研究报告](../reports/MUJOCO-BRAKING-ROBUSTNESS-20261129.md) · [逐回合数据](../reports/mujoco-braking-robustness-20261129.json)
+
+三语续篇集中记录两轮对照，提供三张实测轨迹图、逐回合证据和可下载复现包。[MuJoCo 失联制动](embodied-ai/mujoco-dropout-braking.md)
+
+## 2026-11-29 · MuJoCo 位置观测失联制动
+
+用原无摩擦平面场景跑完 45 组配对仿真。永久失联时，有本地速度反馈的三组均确认停稳，停止距离为 10.05–11.14 厘米，确认用时为 0.662–0.674 秒。短时失联时，速度在恢复前已低于阈值，持续时间不足 0.30 秒。速度反馈缺失时的轨迹与零力组一致。两轮原始轨迹与审计结果一致，验证范围为本地仿真。[研究报告](../reports/MUJOCO-DROPOUT-BRAKING-20261129.md) · [逐回合数据](../reports/mujoco-dropout-braking-20261129.json)
+
 ## 2026-11-25 · 撤销对账与雷达七日复盘
 
 在原 Java 撤销时序上补充接收端的只读查询。七种情形各重查两次，只有完整快照才能确认执行或报告查询时无记录。共观察 14 次 GET，新增业务 POST 为 0。每次查询前后的业务日志内容与存在状态一致。两轮归档报告及 41 份 WAL 逐字节相同。[Java 教程](ai-apps/java-recovery-reconciliation.md) · [对账报告](../reports/java-cancellation-reconciliation-20261125.json)

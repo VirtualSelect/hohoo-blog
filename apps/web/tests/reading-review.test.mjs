@@ -140,6 +140,18 @@ test("every MuJoCo article uses its own existing pinned reproduction entry", () 
     assert.ok(record, doc.route);
     assert.match(record.commit, /^[a-f0-9]{40}$/);
     assert.ok(doc.html.includes(`/tree/${record.commit}/${record.directory}`));
+    if (record.bundle) {
+      assert.ok(read(`../public${record.bundle}`).startsWith("PK"));
+      for (const locale of ["zh-CN", "en", "zh-TW"]) {
+        const localized = JSON.parse(
+          read(`../generated/${locale}.json`),
+        ).documents.find((entry) => entry.route === doc.route);
+        assert.ok(localized.html.includes('id="reproduce"'), locale);
+        assert.ok(localized.html.includes(record.bundle), locale);
+        assert.ok(localized.html.includes("study/reproduce.sh"), locale);
+      }
+      continue;
+    }
     assert.ok(record.run.startsWith(record.directory + "/"));
     assert.ok(record.audit.startsWith(record.directory + "/"));
   }

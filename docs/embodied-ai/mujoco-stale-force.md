@@ -4,7 +4,7 @@ description: "27回合比较旧观测控制、超时置零与衰减，展示观�
 slug: "/embodied-ai/mujoco-stale-force"
 status: "published"
 published_at: "2026-10-11"
-updated: 2026-11-24
+updated: 2026-11-29
 reading_minutes: 10
 domain: "embodied-ai"
 article_kind: "case-study"
@@ -22,6 +22,8 @@ related: ["lab:planar-reliability", "project:hohoo-embodied-agent"]
 通信断了，控制器还在用最后一条位置与速度估计。把输出力设为零，是否就能称为安全停止？在这个无摩擦二维场景中，答案很直接：**零力意味着不再加速，不意味着速度变成零。**
 
 本篇沿用开发集选中的控制参数，专门比较陈旧观测下的三种力策略。所有物理运动都由MuJoCo推进，没有位置传送或伪造停止结果。
+
+后续两轮在同一场景中测量了主动制动的停止距离、确认用时，以及反馈迟到、噪声或缺样时的表现。[本地速度反馈续篇](/docs/embodied-ai/mujoco-dropout-braking)
 
 ## 失联检测看的是哪一个时钟
 

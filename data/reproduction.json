@@ -143,6 +143,12 @@
     "run": "experiments/planar_reliability/run.py",
     "audit": "experiments/planar_reliability/audit.py"
   },
+  "embodied-ai/mujoco-dropout-braking": {
+    "repository": "hohoo-embodied-agent",
+    "commit": "335e756bb7e86ded9128b7c9b978636a4069fa61",
+    "directory": "experiments/planar_reliability",
+    "bundle": "/research/mujoco-dropout-braking/study.zip"
+  },
   "embodied-ai/mujoco-mass-transfer": {
     "repository": "hohoo-embodied-agent",
     "commit": "1d1faab57e20b352761e9abc736c6d277b505e6b",

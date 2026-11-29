@@ -1311,6 +1311,7 @@
           "doc:embodied-ai/mujoco-controller-holdout"
         ],
         "followUps": [
+          "doc:embodied-ai/mujoco-dropout-braking",
           "doc:embodied-ai/mujoco-mass-transfer"
         ],
         "reviewNotice": {
@@ -1322,6 +1323,19 @@
           ],
           "href": "/docs/embodied-ai/mujoco-stale-force"
         }
+      },
+      {
+        "id": "mujoco-dropout-braking",
+        "doc": "embodied-ai/mujoco-dropout-braking",
+        "outcome": "用仿真轨迹比较停稳用时和距离，检查本地速度反馈延迟、带噪或缺样时，停稳后是否再次超过速度阈值。",
+        "outcomeEn": "Use simulated trajectories to compare stopping time and distance and check for later threshold crossings under delayed, noisy or missing local velocity feedback.",
+        "outcomeTw": "用模擬軌跡比較停穩用時和距離，檢查本地速度回授延遲、帶有雜訊或缺樣時，停穩後是否再次超過速度門檻。",
+        "prerequisites": [
+          "doc:embodied-ai/mujoco-stale-force"
+        ],
+        "followUps": [
+          "doc:embodied-ai/mujoco-mass-transfer"
+        ]
       },
       {
         "id": "mujoco-mass-transfer",

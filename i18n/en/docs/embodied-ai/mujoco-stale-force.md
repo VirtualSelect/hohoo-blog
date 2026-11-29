@@ -4,7 +4,7 @@ description: "Compare stale feedback, zero force and fading in 27 episodes to di
 slug: "/embodied-ai/mujoco-stale-force"
 status: "published"
 published_at: "2026-10-11"
-updated: 2026-11-24
+updated: 2026-11-29
 reading_minutes: 10
 domain: "embodied-ai"
 article_kind: "case-study"
@@ -22,6 +22,8 @@ related: ["lab:planar-reliability", "project:hohoo-embodied-agent"]
 Communication stops while the controller continues using its last position and velocity estimate. Does commanding zero force constitute a safe stop? In this frictionless planar model, **zero force means no further acceleration, not zero velocity**.
 
 Using the development-selected parameters, this experiment compares three stale-observation policies. MuJoCo advances every physical state; nothing teleports the actuator or clears its velocity to manufacture a stop.
+
+Two follow-up studies in the same scene measure stopping distance and time with active braking, then test what happens when local velocity arrives late, carries noise, or goes missing. [Local velocity feedback follow-up](/docs/embodied-ai/mujoco-dropout-braking)
 
 ## Which clock detects staleness?
 
