@@ -2135,25 +2135,47 @@
   },
   "doc:embodied-ai/mujoco-dropout-braking": {
     "sourceLocale": "zh-CN",
-    "sourceUpdatedAt": "2026-11-29",
+    "sourceUpdatedAt": "2026-11-30",
     "file": "docs/embodied-ai/mujoco-dropout-braking.md",
     "translations": {
       "en": {
         "status": "AI_TRANSLATED",
-        "translatedAt": "2026-11-29",
+        "translatedAt": "2026-11-30",
         "file": "i18n/en/docs/embodied-ai/mujoco-dropout-braking.md",
-        "sourceRevision": "8bf8c648fbbe18b7f65f4293b20397eb98e82e8c88ff859d5ced79de8b541d02",
-        "translationRevision": "f1f18941dfbfa6faf524d18d8334e0034306319e9c76b6c91c57dcde7a4970ca"
+        "sourceRevision": "a4175d44a1bc942bd2869252228e29bd6f50d04971056866b69c50085930712a",
+        "translationRevision": "c17f7b3e0c025678959b13bed585eb06edeaab2f2d61f618148f6a0d35a3cf97"
       },
       "zh-TW": {
         "status": "AI_TRANSLATED",
-        "translatedAt": "2026-11-29",
+        "translatedAt": "2026-11-30",
         "file": "i18n/zh-TW/docs/embodied-ai/mujoco-dropout-braking.md",
-        "sourceRevision": "8bf8c648fbbe18b7f65f4293b20397eb98e82e8c88ff859d5ced79de8b541d02",
-        "translationRevision": "acc1e5e26584997b0833e5b8de4668b6df57b771db12e7d8be1f11694d72254e"
+        "sourceRevision": "a4175d44a1bc942bd2869252228e29bd6f50d04971056866b69c50085930712a",
+        "translationRevision": "b2eadad9f98ab9a836e3f8608a09664ba54ac0ef3556ec22642d16cda0501e76"
       }
     },
-    "sourceRevision": "8bf8c648fbbe18b7f65f4293b20397eb98e82e8c88ff859d5ced79de8b541d02"
+    "sourceRevision": "a4175d44a1bc942bd2869252228e29bd6f50d04971056866b69c50085930712a"
+  },
+  "doc:embodied-ai/mujoco-sustained-stopping": {
+    "sourceLocale": "zh-CN",
+    "sourceUpdatedAt": "2026-11-30",
+    "file": "docs/embodied-ai/mujoco-sustained-stopping.md",
+    "translations": {
+      "en": {
+        "status": "AI_TRANSLATED",
+        "translatedAt": "2026-11-30",
+        "file": "i18n/en/docs/embodied-ai/mujoco-sustained-stopping.md",
+        "sourceRevision": "669c501583cb0fcb49e8d011bfc46f59d7612cfc67b8fe166db0ddc0ce454253",
+        "translationRevision": "2e1430d5a84e8fe6eb406078fbe20cb9004c6446ac3cb6b06833d05cc65a82b4"
+      },
+      "zh-TW": {
+        "status": "AI_TRANSLATED",
+        "translatedAt": "2026-11-30",
+        "file": "i18n/zh-TW/docs/embodied-ai/mujoco-sustained-stopping.md",
+        "sourceRevision": "669c501583cb0fcb49e8d011bfc46f59d7612cfc67b8fe166db0ddc0ce454253",
+        "translationRevision": "f8e70e8033ac4a860801d848f04461bf95afe471d9a23cfdd7c8e7259a455736"
+      }
+    },
+    "sourceRevision": "669c501583cb0fcb49e8d011bfc46f59d7612cfc67b8fe166db0ddc0ce454253"
   },
   "doc:embodied-ai/mujoco-mass-transfer": {
     "sourceLocale": "zh-CN",

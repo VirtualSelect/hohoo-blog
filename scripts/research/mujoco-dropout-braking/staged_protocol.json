@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "baseline_protocol_sha256": "eff5de68049c8e4184b191669238ece2914ecd0b872e9f5dc997f41560483657",
+  "sustained_protocol_sha256": "7d4c805aea2811dcaf683c3c549a458105a961609e42849e2d1e2203a969907e",
+  "development_seeds": [17, 31, 43, 59, 73, 83, 97, 107, 113, 131, 149, 163, 1035, 1038, 1059],
+  "holdout_seeds": [
+    2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009,
+    2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019,
+    2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029,
+    2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039,
+    2040, 2041, 2042, 2043, 2044, 2045, 2046, 2047, 2048, 2049,
+    2050, 2051, 2052, 2053, 2054, 2055, 2056, 2057, 2058, 2059
+  ],
+  "local_noise_seed_offset": 69000,
+  "noise_std_mps": { "noise-000": 0, "noise-008": 0.08 },
+  "policies": {
+    "k4-ema80": { "observer": "ema", "mode": "constant", "brake_gain": 4 },
+    "ema-constant": { "observer": "ema", "mode": "constant", "brake_gain": 10 },
+    "ema-staged": { "observer": "ema", "mode": "staged", "brake_gain": 10 },
+    "ema-coast": { "observer": "ema", "mode": "coast", "brake_gain": 10 },
+    "ema-hold": { "observer": "ema", "mode": "hold", "brake_gain": 10 },
+    "impulse-constant": { "observer": "impulse", "mode": "constant", "brake_gain": 10 },
+    "impulse-staged": { "observer": "impulse", "mode": "staged", "brake_gain": 10 },
+    "impulse-coast": { "observer": "impulse", "mode": "coast", "brake_gain": 10 },
+    "impulse-hold": { "observer": "impulse", "mode": "hold", "brake_gain": 10 }
+  },
+  "baseline_policy": "k4-ema80",
+  "holdout_noise": "noise-008",
+  "holdout_dropouts": ["permanent", "burst", "none"],
+  "candidate_policies": ["ema-staged", "ema-hold", "impulse-staged", "impulse-hold"],
+  "coast_by_observer": { "ema": "ema-coast", "impulse": "impulse-coast" },
+  "stage": {
+    "ema_tau_s": 0.08,
+    "model_mass_kg": 1,
+    "enter_speed_mps": 0.08,
+    "enter_ticks": 3,
+    "exit_speed_mps": 0.12,
+    "exit_ticks": 2,
+    "low_velocity_gain": 4,
+    "hold_position_gain": 8,
+    "low_force_limit_n": 0.6
+  },
+  "evaluation": {
+    "confirmation_deadline_s": 1.2,
+    "post_window_s": 2,
+    "alternative_hold_s": 0.6,
+    "stop_distance_p95_m": 0.15,
+    "post_travel_p95_m": 0.05
+  },
+  "selection": {
+    "phase": "matrix",
+    "dropout": "permanent",
+    "noise": "noise-008",
+    "order": [
+      "all_joint_endpoints_and_distance_budgets_met",
+      "joint_pass_count_desc",
+      "on_time_confirmation_count_desc",
+      "post_window_travel_p95_asc",
+      "stopping_distance_p95_asc",
+      "policy_id_asc"
+    ],
+    "percentile": "Nearest rank, ceil(0.95*n). Report each denominator. Missing summaries rank last."
+  }
+}

@@ -1334,6 +1334,20 @@
           "doc:embodied-ai/mujoco-stale-force"
         ],
         "followUps": [
+          "doc:embodied-ai/mujoco-sustained-stopping",
+          "doc:embodied-ai/mujoco-mass-transfer"
+        ]
+      },
+      {
+        "id": "mujoco-sustained-stopping",
+        "doc": "embodied-ai/mujoco-sustained-stopping",
+        "outcome": "从配对反例区分首次确认、再次越阈与低速滑行，并核对分段保持和位置力限幅的代价。",
+        "outcomeEn": "Use paired counterexamples to distinguish first confirmation, threshold recrossing and low-speed travel, then evaluate staged holding and position-force caps.",
+        "outcomeTw": "從配對反例區分首次確認、再次越閾與低速滑行，並檢查分段保持和位置力限幅的代價。",
+        "prerequisites": [
+          "doc:embodied-ai/mujoco-dropout-braking"
+        ],
+        "followUps": [
           "doc:embodied-ai/mujoco-mass-transfer"
         ]
       },

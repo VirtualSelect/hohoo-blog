@@ -4,6 +4,7 @@ description: "兩輪共 405 回合模擬，檢驗本地速度回授制動，並�
 slug: "/embodied-ai/mujoco-dropout-braking"
 status: "published"
 published_at: "2026-11-29"
+updated: 2026-11-30
 reading_minutes: 7
 domain: "embodied-ai"
 article_kind: "case-study"
@@ -13,6 +14,8 @@ related: ["lab:planar-reliability", "project:hohoo-embodied-agent"]
 ---
 
 [上一篇實驗](/docs/embodied-ai/mujoco-stale-force)中，位置觀測中斷後，無摩擦滑塊在零力下繼續滑行。這一篇讓控制器改用獨立的本地速度回授。第一輪永久失聯的三個回合，在理想回授下都確認停穩。第二輪加入較大的量測雜訊後，永久失聯的 12 個回合也曾確認停穩，但之後全都再次超過速度門檻。[實驗檔案](/labs/planar-reliability)
+
+後續三輪繼續追蹤停穩後再次越過門檻與低速滑行，並以種子 2017 對照位置力限幅和近門檻衰減。[持續停穩續篇](/docs/embodied-ai/mujoco-sustained-stopping)
 
 <span id="study-design"></span>
 

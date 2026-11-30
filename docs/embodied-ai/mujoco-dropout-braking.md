@@ -4,6 +4,7 @@ description: "两轮 MuJoCo 对照测量停稳用时、距离和再次越阈，�
 slug: "/embodied-ai/mujoco-dropout-braking"
 status: "published"
 published_at: "2026-11-29"
+updated: 2026-11-30
 reading_minutes: 7
 domain: "embodied-ai"
 article_kind: "case-study"
@@ -15,6 +16,8 @@ related: ["lab:planar-reliability", "project:hohoo-embodied-agent"]
 上游位置观测中断时，如果控制器还能在本地测到速度，可以用反向力让滑块减速。理想速度反馈在永久失联的 3 组对照中全部停稳。加入每轴标准差为 0.08 m/s 的速度噪声后，永久失联的 12 组也都曾达到停稳判据，之后却全部再次越过速度阈值。
 
 两轮实验分别回答两个问题。能读到速度时，滑块需要多久、多远才能停稳？速度反馈会迟到、带噪声或缺样时，这个结果能否维持？[上一篇失联实验](/docs/embodied-ai/mujoco-stale-force) · [实验档案](/labs/planar-reliability)
+
+后续三轮继续追踪停稳后再次越阈与低速滑行，并用种子 2017 对照位置力限幅和近阈衰减。[持续停稳续篇](/docs/embodied-ai/mujoco-sustained-stopping)
 
 <span id="study-design"></span>
 

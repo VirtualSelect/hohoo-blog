@@ -4,6 +4,7 @@ description: "405 paired simulations test braking from local velocity feedback a
 slug: "/embodied-ai/mujoco-dropout-braking"
 status: "published"
 published_at: "2026-11-29"
+updated: 2026-11-30
 reading_minutes: 7
 domain: "embodied-ai"
 article_kind: "case-study"
@@ -13,6 +14,8 @@ related: ["lab:planar-reliability", "project:hohoo-embodied-agent"]
 ---
 
 In the [previous experiment](/docs/embodied-ai/mujoco-stale-force), a frictionless slider coasted after its position observations stopped and the controller set the force to zero. This follow-up gives the controller a separate local velocity channel. Ideal feedback braked the slider in all three permanent-loss trials. In a second round with noisy feedback, the slider met the stopping criterion in all 12 high-noise permanent-loss trials and later exceeded the speed threshold in every one. [Lab record](/labs/planar-reliability)
+
+Three follow-up rounds track post-stop threshold crossings and low-speed travel, with seed 2017 comparing position-force caps and near-threshold tapering. [Sustained stopping follow-up](/docs/embodied-ai/mujoco-sustained-stopping)
 
 <span id="study-design"></span>
 

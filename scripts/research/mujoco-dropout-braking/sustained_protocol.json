@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "published_release": "c3005a071a8b9992fd0c9978ab688bed46d6c1e0",
+  "published_robustness_report_sha256": "24d244d83c8695e5c012687493882b2358501aab699bac76c36365d6b559029c",
+  "baseline_protocol_sha256": "eff5de68049c8e4184b191669238ece2914ecd0b872e9f5dc997f41560483657",
+  "robustness_protocol_sha256": "256486a5e88dbf970263835734d7873c64f24d06efd3e11f55cebe4ec837c88f",
+  "development_seeds": [17, 31, 43, 59, 73, 83, 97, 107, 113, 131, 149, 163],
+  "holdout_seeds": [
+    1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009,
+    1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019,
+    1020, 1021, 1022, 1023, 1024, 1025, 1026, 1027, 1028, 1029,
+    1030, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039,
+    1040, 1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048, 1049,
+    1050, 1051, 1052, 1053, 1054, 1055, 1056, 1057, 1058, 1059
+  ],
+  "local_noise_seed_offset": 69000,
+  "noise_std_mps": { "noise-000": 0, "noise-002": 0.02, "noise-004": 0.04, "noise-008": 0.08 },
+  "policies": {
+    "k8-raw": { "kd": 8, "ema_tau_s": 0 },
+    "k8-ema40": { "kd": 8, "ema_tau_s": 0.04 },
+    "k8-ema80": { "kd": 8, "ema_tau_s": 0.08 },
+    "k4-raw": { "kd": 4, "ema_tau_s": 0 },
+    "k4-ema40": { "kd": 4, "ema_tau_s": 0.04 },
+    "k4-ema80": { "kd": 4, "ema_tau_s": 0.08 }
+  },
+  "baseline_policy": "k8-raw",
+  "holdout_noise": "noise-008",
+  "mechanism_arms": ["continue-noise", "remove-noise", "zero-force"],
+  "holdout_dropouts": ["permanent", "burst", "none"],
+  "evaluation": {
+    "confirmation_deadline_s": 1.2,
+    "post_window_s": 2,
+    "alternative_hold_s": 0.6,
+    "stop_distance_p95_m": 0.15,
+    "post_travel_p95_m": 0.05
+  },
+  "selection": {
+    "phase": "matrix",
+    "dropout": "permanent",
+    "noise": "noise-008",
+    "exclude_baseline": true,
+    "order": [
+      "all_joint_endpoints_and_distance_budgets_met",
+      "joint_pass_count_desc",
+      "on_time_confirmation_count_desc",
+      "post_window_travel_p95_asc",
+      "stopping_distance_p95_asc",
+      "policy_id_asc"
+    ],
+    "percentile": "Nearest rank, ceil(0.95*n). Report each denominator. Missing summaries rank last."
+  }
+}

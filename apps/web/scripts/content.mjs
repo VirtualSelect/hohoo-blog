@@ -510,21 +510,26 @@ fs.mkdirSync(path.join(here, "public"), { recursive: true });
 fs.cpSync(path.join(root, "static"), path.join(here, "public"), {
   recursive: true,
 });
-const brakingEvidenceDir = path.join(
-  here,
-  "public",
-  "research",
-  "mujoco-dropout-braking",
-);
-fs.mkdirSync(brakingEvidenceDir, { recursive: true });
-for (const [file, publicName] of [
-  ["mujoco-dropout-braking-20261129.json", "dropout-results.json"],
-  ["mujoco-braking-robustness-20261129.json", "robustness-results.json"],
-]) {
-  fs.copyFileSync(
-    path.join(root, "reports", file),
-    path.join(brakingEvidenceDir, publicName),
-  );
+const brakingEvidence = {
+  "mujoco-dropout-braking": {
+    "dropout-results.json": "mujoco-dropout-braking-20261129.json",
+    "robustness-results.json": "mujoco-braking-robustness-20261129.json",
+  },
+  "mujoco-sustained-stopping": {
+    "sustained-results.json": "mujoco-sustained-stopping-20261129.json",
+    "staged-results.json": "mujoco-staged-braking-20261130.json",
+    "guarded-results.json": "mujoco-guarded-braking-20261130.json",
+  },
+};
+for (const [study, evidence] of Object.entries(brakingEvidence)) {
+  const dir = path.join(here, "public", "research", study);
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [publicName, file] of Object.entries(evidence)) {
+    fs.copyFileSync(
+      path.join(root, "reports", file),
+      path.join(dir, publicName),
+    );
+  }
 }
 console.log(
   "Next content: three locales, existing metadata validation and static assets generated.",
