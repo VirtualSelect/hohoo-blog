@@ -1,5 +1,57 @@
 [
   {
+    "id": "83482e11faf62d05cbab",
+    "title": "阶跃星辰发布 Step 5 旗舰模型，600B 参数 Sparse MoE 架构",
+    "url": "https://aihot.news/items/v3h3v8b98rs158cldei2dgxf4",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-01T02:40:44.000Z",
+    "collectedAt": "2026-12-01T06:09:16.893Z",
+    "category": "ai-apps",
+    "summary": "阶跃星辰（StepFun）正式发布旗舰模型 Step 5，主打智能体与日常生产力场景，早期版本曾以 HungerG 名称内测。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://x.com/StepFun_ai/status/2127593712020799889",
+    "feedContentStatus": "full",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-800fa6a1",
+    "coverage": [],
+    "feedContent": {
+      "format": "aihot-rss-text-v1",
+      "language": "zh-CN",
+      "capturedAt": "2026-12-01T06:09:16.893Z",
+      "paragraphs": [
+        "Step 5 现已可用。",
+        "你可能试过名为 HungerG 的早期构建版本。Step 5 是我们面向智能体工作的旗舰模型，旨在为日常生产力提供前沿智能。",
+        "在编程和知识工作基准测试中，它的表现优于 Step 5 Preview。在 @ArtificialAnlys 智能指数上，它得分 40 对 29，且平均每项任务的输出 token 数减少 53%。在 FrontierCode-AA 2.0 上，其得分翻了一倍多（11.6% → 25.1%），且平均每项任务的输出 token 数减少 44%。",
+        "我们更加重视交互式应用的视觉设计，并在科学推理、网络安全和 AI 研究方面取得了提升。",
+        "稀疏 MoE，总参数 600B，每 token 激活 27B",
+        "1M token 上下文窗口",
+        "文本、图像和视频输入",
+        "试用 Step 5： platform.stepfun.ai",
+        "模型页面： platform.stepfun.ai/docs/en/g…",
+        "开放权重即将发布。",
+        "—— 本文由 AIHOT 聚合整理，完整版与更多 AI 动态见 https://aihot.news/items/v3h3v8b98rs158cldei2dgxf4"
+      ]
+    }
+  },
+  {
+    "id": "d6d001420e469b4773c8",
+    "title": "GitHub Copilot code review 重建 Lite 与 Balanced 档位并推出新 Max 档",
+    "url": "https://aihot.news/items/a2cu897elot1wbp3w267u0hgz",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-11-30T17:30:00.000Z",
+    "collectedAt": "2026-12-01T06:09:16.893Z",
+    "category": "ai-apps",
+    "summary": "GitHub Copilot code review 用多个独立互补的审查智能体重建了 Lite 和 Balanced 档位，并推出面向高风险 pull request 的 Max 档。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-f01f6974",
+    "coverage": []
+  },
+  {
     "id": "830ca37c13451c8896e0",
     "title": "字节 Seed 发布 Seed Audio 1.5，支持视频参考、音频分轨与 6 分钟长生成",
     "url": "https://aihot.news/items/iofe1mxlvbgk8liiwyrcs5ew3",
@@ -71,6 +123,23 @@
         "—— 本文由 AIHOT 聚合整理，完整版与更多 AI 动态见 https://aihot.news/items/iofe1mxlvbgk8liiwyrcs5ew3"
       ]
     }
+  },
+  {
+    "id": "35e78d50136dd68d2ec4",
+    "title": "METR 试点测量固定研究任务上的 AI 提升：Fable 5 较 Opus 4.6 达约 2 倍改善",
+    "url": "https://aihot.news/items/onefohprc1sh702nivqdhtywq",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-11-29T16:00:00.000Z",
+    "collectedAt": "2026-12-01T06:09:16.893Z",
+    "category": "llm",
+    "summary": "METR 试点了一种测量 AI 研究员提升的方法：17 名开发者随机使用 Fable 5 或 Opus 4.6，在 8 小时人机协作下优化微调脚本运行时。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-7d12354a",
+    "coverage": []
   },
   {
     "id": "b750cc3d48c4131973c4",
