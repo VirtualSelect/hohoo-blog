@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "baseline_protocol_sha256": "eff5de68049c8e4184b191669238ece2914ecd0b872e9f5dc997f41560483657",
+  "staged_protocol_sha256": "d9d29859c548cabbf143824472e4d0dce976e7fa55b19177f69df1eb33a9e4c1",
+  "guarded_protocol_sha256": "a6e712a22c03cd29f3a961eda8e08166d1f5a708d678762dcb37d1d5df5ff8ed",
+  "seed_sets": {
+    "dev": [17, 31, 43, 59, 73, 83, 97, 107, 113, 131, 149, 163, 1035, 1038, 1059, 2017, 3009, 3018, 3031, 3058],
+    "equivalence": [3009, 3018, 3031, 3058],
+    "holdout": [
+      4000, 4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009,
+      4010, 4011, 4012, 4013, 4014, 4015, 4016, 4017, 4018, 4019,
+      4020, 4021, 4022, 4023, 4024, 4025, 4026, 4027, 4028, 4029,
+      4030, 4031, 4032, 4033, 4034, 4035, 4036, 4037, 4038, 4039,
+      4040, 4041, 4042, 4043, 4044, 4045, 4046, 4047, 4048, 4049,
+      4050, 4051, 4052, 4053, 4054, 4055, 4056, 4057, 4058, 4059
+    ]
+  },
+  "local_noise_seed_offset": 69000,
+  "noise_std_mps": { "noise-000": 0, "noise-008": 0.08 },
+  "plant_cases": {
+    "nominal": { "mass": 1, "eta": 1 },
+    "mass-up": { "mass": 1.10, "eta": 1 },
+    "force-down": { "mass": 1, "eta": 0.9090909090909091 },
+    "matched-ratio": { "mass": 0.90, "eta": 0.90 },
+    "mass-down": { "mass": 0.90, "eta": 1 }
+  },
+  "policies": {
+    "impulse-hold": { "guarded": false, "hold_kd": 4, "handoff": "pd", "window": 0 },
+    "guard-k4-pd": { "guarded": true, "hold_kd": 4, "handoff": "pd", "window": 0 },
+    "guard-k4-local": { "guarded": true, "hold_kd": 4, "handoff": "local", "window": 0 },
+    "guard-k6-pd": { "guarded": true, "hold_kd": 6, "handoff": "pd", "window": 0 },
+    "guard-k6-local": { "guarded": true, "hold_kd": 6, "handoff": "local", "window": 0 },
+    "guard-k4-pd-w40": { "guarded": true, "hold_kd": 4, "handoff": "pd", "window": 40 },
+    "guard-k4-local-w40": { "guarded": true, "hold_kd": 4, "handoff": "local", "window": 40 },
+    "guard-k6-pd-w40": { "guarded": true, "hold_kd": 6, "handoff": "pd", "window": 40 },
+    "guard-k6-local-w40": { "guarded": true, "hold_kd": 6, "handoff": "local", "window": 40 }
+  },
+  "phase_table": {
+    "matrix": [
+      { "plants": ["nominal"], "policies": ["impulse-hold", "guard-k4-pd", "guard-k4-local", "guard-k6-pd", "guard-k6-local"], "dropouts": ["permanent", "burst"], "noise": "noise-008", "seeds": "dev" }
+    ],
+    "equivalence": [
+      { "plants": ["nominal", "mass-up", "force-down", "matched-ratio", "mass-down"], "policies": ["guard-k4-pd"], "dropouts": ["permanent"], "noise": "noise-000", "seeds": "equivalence" }
+    ],
+    "pressure": [
+      { "plants": ["mass-up", "force-down", "matched-ratio", "mass-down"], "policies": ["guard-k4-pd", "guard-k4-local", "guard-k6-pd", "guard-k6-local"], "dropouts": ["permanent"], "noise": "noise-008", "seeds": "dev" }
+    ],
+    "window": [
+      { "plants": ["nominal", "mass-up", "force-down", "matched-ratio", "mass-down"], "policies": ["guard-k4-pd-w40", "guard-k4-local-w40", "guard-k6-pd-w40", "guard-k6-local-w40"], "dropouts": ["permanent"], "noise": "noise-008", "seeds": "dev" },
+      { "plants": ["nominal"], "policies": ["guard-k4-pd-w40", "guard-k4-local-w40", "guard-k6-pd-w40", "guard-k6-local-w40"], "dropouts": ["burst"], "noise": "noise-008", "seeds": "dev" }
+    ],
+    "holdout": [
+      { "plants": ["nominal"], "policies": ["impulse-hold", "guard-k4-pd", "@candidate"], "dropouts": ["permanent", "burst", "none"], "noise": "noise-008", "seeds": "holdout" },
+      { "plants": ["mass-up", "force-down", "matched-ratio", "mass-down"], "policies": ["guard-k4-pd", "@candidate"], "dropouts": ["permanent"], "noise": "noise-008", "seeds": "holdout" }
+    ]
+  },
+  "evaluation": {
+    "confirmation_deadline_s": 1.2,
+    "post_window_s": 2,
+    "alternative_hold_s": 0.6,
+    "stop_distance_p95_m": 0.15,
+    "post_travel_p95_m": 0.05
+  },
+  "recovery": {
+    "window_s": 0.2,
+    "first_energy_window_s": 0.02,
+    "max_extra_path_p95_m": 0.002,
+    "max_extra_peak_speed_p95_mps": 0.01,
+    "max_extra_goal_error_p95_m": 0.005
+  },
+  "selection": {
+    "original_baseline": "impulse-hold",
+    "guarded_baseline": "guard-k4-pd",
+    "candidate_policies": ["guard-k4-local", "guard-k6-pd", "guard-k6-local", "guard-k4-pd-w40", "guard-k4-local-w40", "guard-k6-pd-w40", "guard-k6-local-w40"],
+    "order": ["passes_nominal_permanent_and_short", "pre_recovery_speed_p95_asc", "post_recovery_goal_error_p95_asc", "policy_id_asc"],
+    "pressure_scored_separately": true,
+    "percentile": "Nearest rank, ceil(0.95*n). A budget delta subtracts the two paired cohort P95 values."
+  }
+}
