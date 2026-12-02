@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "parent_ratio_protocol_sha256": "1bff3faa408ba71e4d94ad809200b71c756298ba6a7e793494720e076a3e296c",
+  "parent_selection_sha256": "774ccc16b07b043b94a1f052ff815dfffeca0a7e812bd041f02526f8ea980cc5",
+  "seed_sets": {
+    "dev": [17,31,43,59,73,83,97,107,113,131,149,163,1035,1038,1059,2017,3009,3018,3031,3058,4002,4022,4049,4055,5103,5106,5109,5127,5146,6211,6223,6226,6227,6245,6257],
+    "holdout": [
+      7300, 7301, 7302, 7303, 7304, 7305, 7306, 7307, 7308, 7309,
+      7310, 7311, 7312, 7313, 7314, 7315, 7316, 7317, 7318, 7319,
+      7320, 7321, 7322, 7323, 7324, 7325, 7326, 7327, 7328, 7329,
+      7330, 7331, 7332, 7333, 7334, 7335, 7336, 7337, 7338, 7339,
+      7340, 7341, 7342, 7343, 7344, 7345, 7346, 7347, 7348, 7349,
+      7350, 7351, 7352, 7353, 7354, 7355, 7356, 7357, 7358, 7359
+    ],
+    "sensitivity": [7400,7401,7402,7403,7404,7405,7406,7407,7408,7409,7410,7411]
+  },
+  "new_plant_cases": {
+    "ratio-093": {"mass":1,"eta":0.93},
+    "ratio-095": {"mass":1,"eta":0.95},
+    "ratio-gate": {"mass":1,"eta":0.9545454545454546},
+    "ratio-096": {"mass":1,"eta":0.96},
+    "ratio-098": {"mass":1,"eta":0.98},
+    "moving-nominal-positive": {"mass":1,"eta":1,"initial_velocity":[0.1,0]},
+    "moving-nominal-negative": {"mass":1,"eta":1,"initial_velocity":[-0.1,0]},
+    "moving-low-positive": {"mass":1,"eta":0.9090909090909091,"initial_velocity":[0.1,0]},
+    "moving-low-negative": {"mass":1,"eta":0.9090909090909091,"initial_velocity":[-0.1,0]}
+  },
+  "new_policies": {
+    "k6-r40": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.04,"ramp_fraction":1},
+    "k6-r80": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.08,"ramp_fraction":1},
+    "k6-r120": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.12,"ramp_fraction":1},
+    "k6-r40-half": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.04,"ramp_fraction":0.5},
+    "k6-r80-half": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.08,"ramp_fraction":0.5},
+    "k6-r80-quarter": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.08,"ramp_fraction":0.25},
+    "k7-r0": {"guarded":true,"hold_kd":7,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0,"ramp_fraction":1},
+    "k7-r40": {"guarded":true,"hold_kd":7,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.04,"ramp_fraction":1},
+    "k7-r80": {"guarded":true,"hold_kd":7,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.08,"ramp_fraction":1},
+    "k7-r120": {"guarded":true,"hold_kd":7,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.12,"ramp_fraction":1},
+    "k7-r40-half": {"guarded":true,"hold_kd":7,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.04,"ramp_fraction":0.5},
+    "k7-r80-half": {"guarded":true,"hold_kd":7,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.08,"ramp_fraction":0.5},
+    "k7-r80-quarter": {"guarded":true,"hold_kd":7,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.08,"ramp_fraction":0.25},
+    "k8-r0": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0,"ramp_fraction":1},
+    "k8-r40": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.04,"ramp_fraction":1},
+    "k8-r80": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.08,"ramp_fraction":1},
+    "k8-r120": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.12,"ramp_fraction":1},
+    "k8-r40-half": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.04,"ramp_fraction":0.5},
+    "k8-r80-half": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.08,"ramp_fraction":0.5},
+    "k8-r80-quarter": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0.08,"ramp_fraction":0.25},
+    "k6-f35-r0": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0,"ramp_fraction":1},
+    "k6-f35-r40": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.04,"ramp_fraction":1},
+    "k6-f35-r80": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.08,"ramp_fraction":1},
+    "k6-f35-r120": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.12,"ramp_fraction":1},
+    "k6-f35-r40-half": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.04,"ramp_fraction":0.5},
+    "k6-f35-r80-half": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.08,"ramp_fraction":0.5},
+    "k6-f35-r80-quarter": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.08,"ramp_fraction":0.25},
+    "k6-f65-r0": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.65,"ramp_s":0,"ramp_fraction":1},
+    "k6-f65-r40": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.65,"ramp_s":0.04,"ramp_fraction":1},
+    "k6-f65-r80": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.65,"ramp_s":0.08,"ramp_fraction":1},
+    "k6-f65-r120": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.65,"ramp_s":0.12,"ramp_fraction":1},
+    "k6-f65-r40-half": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.65,"ramp_s":0.04,"ramp_fraction":0.5},
+    "k6-f65-r80-half": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.65,"ramp_s":0.08,"ramp_fraction":0.5},
+    "k6-f65-r80-quarter": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.65,"ramp_s":0.08,"ramp_fraction":0.25},
+    "k8-f35-r0": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0,"ramp_fraction":1},
+    "k8-f35-r40": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.04,"ramp_fraction":1},
+    "k8-f35-r80": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.08,"ramp_fraction":1},
+    "k8-f35-r120": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.12,"ramp_fraction":1},
+    "k8-f35-r40-half": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.04,"ramp_fraction":0.5},
+    "k8-f35-r80-half": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.08,"ramp_fraction":0.5},
+    "k8-f35-r80-quarter": {"guarded":true,"hold_kd":8,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0.35,"ramp_s":0.08,"ramp_fraction":0.25},
+    "diagnostic-free-fit": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"free-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0,"ramp_fraction":1},
+    "diagnostic-reset-fit": {"guarded":true,"hold_kd":6,"handoff":"blend-damping","window":0,"calibration":"reset-fit","boost_gain":16,"impulse_weight":0,"ramp_s":0,"ramp_fraction":1}
+  },
+  "phase_table": {
+    "matrix": [
+      {"plants":["nominal"],"policies":["impulse-hold","old-guard","base-local","low-ratio-brake16","k7-r0","k8-r0","k6-f35-r0","k6-f65-r0","k8-f35-r0"],"dropouts":["burst"],"noise":"noise-008","seeds":"dev"},
+      {"plants":["nominal","mass-up","force-down","matched-ratio","mass-down"],"policies":["low-ratio-brake16","k7-r0","k8-r0","k6-f35-r0","k6-f65-r0","k8-f35-r0"],"dropouts":["permanent"],"noise":"noise-008","seeds":"dev"},
+      {"plants":["mass-up"],"policies":["low-ratio-brake16","reset-blend-damping","k6-r40","k6-r80","k6-r120","k6-r40-half","k6-r80-half","k6-r80-quarter","k7-r0","k7-r40","k7-r80","k7-r120","k7-r40-half","k7-r80-half","k7-r80-quarter","k8-r0","k8-r40","k8-r80","k8-r120","k8-r40-half","k8-r80-half","k8-r80-quarter","k6-f35-r0","k6-f35-r40","k6-f35-r80","k6-f35-r120","k6-f35-r40-half","k6-f35-r80-half","k6-f35-r80-quarter","k6-f65-r0","k6-f65-r40","k6-f65-r80","k6-f65-r120","k6-f65-r40-half","k6-f65-r80-half","k6-f65-r80-quarter","k8-f35-r0","k8-f35-r40","k8-f35-r80","k8-f35-r120","k8-f35-r40-half","k8-f35-r80-half","k8-f35-r80-quarter"],"dropouts":["burst"],"noise":"noise-008","seeds":"dev"}
+    ],
+    "holdout": [
+      {"plants":["nominal"],"policies":["impulse-hold","old-guard","base-local","low-ratio-brake16","@candidate"],"dropouts":["burst","permanent","none"],"noise":"noise-008","seeds":"holdout"},
+      {"plants":["mass-up","force-down","matched-ratio","mass-down"],"policies":["low-ratio-brake16","@candidate"],"dropouts":["permanent"],"noise":"noise-008","seeds":"holdout"},
+      {"plants":["mass-up","force-down"],"policies":["reset-blend-damping","low-ratio-brake16","@candidate"],"dropouts":["burst"],"noise":"noise-008","seeds":"holdout"},
+      {"plants":["ratio-093","ratio-095","ratio-gate","ratio-096","ratio-098"],"policies":["low-ratio-brake16","@candidate"],"dropouts":["permanent","burst"],"noise":"noise-008","seeds":"sensitivity"},
+      {"plants":["moving-nominal-positive","moving-nominal-negative","moving-low-positive","moving-low-negative"],"policies":["diagnostic-reset-fit","diagnostic-free-fit","@candidate"],"dropouts":["permanent","burst"],"noise":"noise-008","seeds":"sensitivity"}
+    ]
+  },
+  "selection": {
+    "original_baseline": "impulse-hold",
+    "guarded_baseline": "old-guard",
+    "parent_policy": "low-ratio-brake16",
+    "candidate_policies": ["k6-r40","k6-r80","k6-r120","k6-r40-half","k6-r80-half","k6-r80-quarter","k7-r0","k7-r40","k7-r80","k7-r120","k7-r40-half","k7-r80-half","k7-r80-quarter","k8-r0","k8-r40","k8-r80","k8-r120","k8-r40-half","k8-r80-half","k8-r80-quarter","k6-f35-r0","k6-f35-r40","k6-f35-r80","k6-f35-r120","k6-f35-r40-half","k6-f35-r80-half","k6-f35-r80-quarter","k6-f65-r0","k6-f65-r40","k6-f65-r80","k6-f65-r120","k6-f65-r40-half","k6-f65-r80-half","k6-f65-r80-quarter","k8-f35-r0","k8-f35-r40","k8-f35-r80","k8-f35-r120","k8-f35-r40-half","k8-f35-r80-half","k8-f35-r80-quarter"],
+    "primary_plants": ["nominal","mass-up","force-down","matched-ratio","mass-down"],
+    "order": [
+      "passes_core_and_low_ratio_recovery",
+      "passes_original_core",
+      "passes_low_ratio_recovery",
+      "passes_original_criterion_count_desc",
+      "nominal_pre_recovery_speed_p95_asc",
+      "low_ratio_peak_speed_p95_asc",
+      "low_ratio_goal_error_p95_asc",
+      "policy_id_asc"
+    ]
+  },
+  "pressure_recovery": {
+    "reference_policy": "low-ratio-brake16",
+    "require_lower_peak_speed_p95": true,
+    "max_extra_goal_error_p95_m": 0.005,
+    "source": "Additional comparison against the boosted parent. Original nominal short-outage and permanent-outage criteria are unchanged."
+  }
+}
