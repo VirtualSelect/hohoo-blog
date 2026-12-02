@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "parent_handoff_protocol_sha256": "8fbd9ede87059da6db28994eb30f41d9309f3e4c72c25570cb9282700714a8ba",
+  "parent_handoff_selection_sha256": "feb0c227d769b2cb8a36f539ea55d7e19997fa569fb5acab2bb990da0d577ed2",
+  "parent_policy": "reset-blend-damping",
+  "seed_sets": {
+    "dev": [17,31,43,59,73,83,97,107,113,131,149,163,1035,1038,1059,2017,3009,3018,3031,3058,4002,4022,4049,4055,5103,5106,5109,5127,5146],
+    "holdout": [
+      6200, 6201, 6202, 6203, 6204, 6205, 6206, 6207, 6208, 6209,
+      6210, 6211, 6212, 6213, 6214, 6215, 6216, 6217, 6218, 6219,
+      6220, 6221, 6222, 6223, 6224, 6225, 6226, 6227, 6228, 6229,
+      6230, 6231, 6232, 6233, 6234, 6235, 6236, 6237, 6238, 6239,
+      6240, 6241, 6242, 6243, 6244, 6245, 6246, 6247, 6248, 6249,
+      6250, 6251, 6252, 6253, 6254, 6255, 6256, 6257, 6258, 6259
+    ]
+  },
+  "braking_variants": {
+    "brake12": {"brake_gain":12,"enter_speed_mps":0.08},
+    "brake14": {"brake_gain":14,"enter_speed_mps":0.08},
+    "brake16": {"brake_gain":16,"enter_speed_mps":0.08},
+    "enter07": {"brake_gain":10,"enter_speed_mps":0.07},
+    "enter06": {"brake_gain":10,"enter_speed_mps":0.06},
+    "brake12-enter07": {"brake_gain":12,"enter_speed_mps":0.07},
+    "brake14-enter06": {"brake_gain":14,"enter_speed_mps":0.06}
+  },
+  "phase_table": {
+    "matrix": [
+      {"plants":["nominal"],"policies":["impulse-hold","old-guard","base-local","reset-blend-damping","brake12","brake14","brake16","enter07","enter06","brake12-enter07","brake14-enter06"],"dropouts":["burst"],"noise":"noise-008","seeds":"dev"},
+      {"plants":["nominal","mass-up","force-down","matched-ratio","mass-down"],"policies":["base-local","reset-blend-damping","brake12","brake14","brake16","enter07","enter06","brake12-enter07","brake14-enter06"],"dropouts":["permanent"],"noise":"noise-008","seeds":"dev"}
+    ],
+    "holdout": [
+      {"plants":["nominal"],"policies":["impulse-hold","old-guard","base-local","reset-blend-damping","@candidate"],"dropouts":["permanent","burst","none"],"noise":"noise-008","seeds":"holdout"},
+      {"plants":["mass-up","force-down","matched-ratio","mass-down"],"policies":["reset-blend-damping","@candidate"],"dropouts":["permanent"],"noise":"noise-008","seeds":"holdout"}
+    ]
+  },
+  "selection": {
+    "original_baseline": "impulse-hold",
+    "guarded_baseline": "old-guard",
+    "candidate_policies": ["brake12","brake14","brake16","enter07","enter06","brake12-enter07","brake14-enter06"],
+    "order": [
+      "meets_all_targets",
+      "meets_nominal_targets",
+      "passing_pressure_groups_desc",
+      "min_pressure_joint_passes_desc",
+      "total_pressure_joint_passes_desc",
+      "worst_pressure_stop_distance_p95_asc",
+      "max_three_step_force_jump_p95_asc",
+      "policy_id_asc"
+    ]
+  }
+}

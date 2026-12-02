@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "parent_handoff_protocol_sha256": "8fbd9ede87059da6db28994eb30f41d9309f3e4c72c25570cb9282700714a8ba",
+  "parent_distance_protocol_sha256": "b87878e8c9751bd57363de2cb6e274db9965ef2df8d22807beae010595bb3ec4",
+  "parent_handoff_selection_sha256": "feb0c227d769b2cb8a36f539ea55d7e19997fa569fb5acab2bb990da0d577ed2",
+  "parent_policy": "reset-blend-damping",
+  "ratio_gate": 0.9545454545454546,
+  "ratio_gate_basis": "Midpoint between the existing nominal ratio 1 and the low ratio 1/1.10. Compare only the frozen estimate from arrived fresh positions at the first stale tick. Below this point use the variant gain for that loss; otherwise keep the original gain 10.",
+  "adaptive_policies": ["low-ratio-brake12","low-ratio-brake14","low-ratio-brake16"],
+  "braking_variants": {
+    "brake16": {"brake_gain": 16, "enter_speed_mps": 0.08},
+    "low-ratio-brake12": {"brake_gain": 12, "enter_speed_mps": 0.08},
+    "low-ratio-brake14": {"brake_gain": 14, "enter_speed_mps": 0.08},
+    "low-ratio-brake16": {"brake_gain": 16, "enter_speed_mps": 0.08}
+  },
+  "phase_table": {
+    "matrix": [
+      {"plants":["nominal"],"policies":["impulse-hold","old-guard","base-local","reset-blend-damping","brake16","low-ratio-brake12","low-ratio-brake14","low-ratio-brake16"],"dropouts":["burst"],"noise":"noise-008","seeds":"dev"},
+      {"plants":["nominal","mass-up","force-down","matched-ratio","mass-down"],"policies":["base-local","reset-blend-damping","brake16","low-ratio-brake12","low-ratio-brake14","low-ratio-brake16"],"dropouts":["permanent"],"noise":"noise-008","seeds":"dev"}
+    ],
+    "holdout": [
+      {"plants":["nominal"],"policies":["impulse-hold","old-guard","base-local","reset-blend-damping","brake16","@candidate"],"dropouts":["permanent","burst","none"],"noise":"noise-008","seeds":"holdout"},
+      {"plants":["mass-up","force-down","matched-ratio","mass-down"],"policies":["reset-blend-damping","brake16","@candidate"],"dropouts":["permanent"],"noise":"noise-008","seeds":"holdout"},
+      {"plants":["mass-up","force-down"],"policies":["reset-blend-damping","brake16","@candidate"],"dropouts":["burst"],"noise":"noise-008","seeds":"holdout"}
+    ]
+  },
+  "selection": {
+    "original_baseline": "impulse-hold",
+    "guarded_baseline": "old-guard",
+    "candidate_policies": ["low-ratio-brake12","low-ratio-brake14","low-ratio-brake16"],
+    "order": [
+      "meets_all_targets",
+      "meets_nominal_targets",
+      "passing_pressure_groups_desc",
+      "min_pressure_joint_passes_desc",
+      "total_pressure_joint_passes_desc",
+      "worst_pressure_stop_distance_p95_asc",
+      "max_three_step_force_jump_p95_asc",
+      "policy_id_asc"
+    ]
+  }
+}
