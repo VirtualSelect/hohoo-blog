@@ -1,5 +1,79 @@
 [
   {
+    "id": "7c2b725bf2f23681f793",
+    "title": "Artificial Analysis 评测 Amazon Ergo：38 分登顶美国开放权重模型",
+    "url": "https://aihot.news/items/mqbic4to3t36cs9yolhl86lsp",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-01T21:40:42.000Z",
+    "collectedAt": "2026-12-02T02:31:05.995Z",
+    "category": "llm",
+    "summary": "Artificial Analysis 评测 Amazon Ergo，其在 Intelligence Index v5.0.2 得 38 分，领先美国开放权重模型 Inkling 2 Small（31）和 Muse Spark Open（25），与专有模型 GPT-6.1 Terra（medium）持平。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://x.com/ArtificialAnlys/status/2127880592868229498",
+    "feedContentStatus": "full",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-430b18f0",
+    "coverage": [],
+    "feedContent": {
+      "format": "aihot-rss-text-v1",
+      "language": "zh-CN",
+      "capturedAt": "2026-12-02T02:31:05.995Z",
+      "paragraphs": [
+        "Amazon Ergo 是新的美国领先开放权重模型。Ergo 在 Artificial Analysis Intelligence Index 上得分 38，参数规模为 1.1T（激活 55B）",
+        "要点：",
+        "在美国开放权重模型中大幅领先 7 分：Ergo 在 Artificial Analysis Intelligence Index v5.0.2 上得分 38，领先于 Inkling 2 Small（31）和 Muse Spark Open（xhigh，25）。这使其与专有模型 GPT-6.1 Terra（medium，38）持平。",
+        "编码工作流优势：Ergo 在 Terminal-Bench 4.1 任务上得分 49%，而 Inkling 2 Small 为 14%。Ergo 在测试代码仓库工作的 FrontierCode 2.0.1 中也领先：Ergo 得分 29%，Inkling 2 Small 得分 25%。",
+        "专业工作表现强劲：Ergo 在 AA-Briefcase 上获得 1633 Elo，领先于 Inkling 2 Small 的 1527。在 AutomationBench 上，Ergo 获得 69% 的部分分，并以严格全通过标准完成 40% 的任务。",
+        "输出 token 使用量高：Ergo 在每个 Intelligence Index 任务上使用约 139K 输出 token，包括推理 token。这与 Inkling 2 Small 使用的 150K token 相比更优。然而，Ergo 的 token 消耗远高于 GPT-6.1 Terra（medium），后者使用约 11K 就达到与 Ergo 相同的 Index 分数。",
+        "智能与成本的相对平衡：Ergo 在每个 Intelligence Index 任务 $1.64 的成本下得分 38，展示了该模型在成本与智能之间的良好平衡。虽然 Inkling 2 Small 成本更低，为 $1.18，但其 Intelligence Index 得分仅为 31。",
+        "更多模型细节：",
+        "规模：混合专家模型，总参数 1.1T，激活 55B",
+        "上下文窗口：1M token",
+        "多模态：文本输入和文本输出",
+        "定价：Amazon Bedrock Global Standard 收费为每百万输入 token $1，每百万输出 token $3，每百万缓存读取 token $0.03，每百万缓存写入 token $1.25",
+        "许可证：Amazon Ergo Open-Weights License。模型即服务提供商若其与关联公司在任意 12 个月期间合计收入超过 $20M，则需要单独协议才能通过该业务提供 Ergo。",
+        "可用性：Amazon Bedrock 和 Hugging Face",
+        "祝贺 @mattsgarman、Peter DeSantis 和 @jeffbezos 以及整个 Amazon 团队",
+        "—— 本文由 AIHOT 聚合整理，完整版与更多 AI 动态见 https://aihot.news/items/mqbic4to3t36cs9yolhl86lsp"
+      ]
+    }
+  },
+  {
+    "id": "0de2645ded56f6e7679e",
+    "title": "Google Antigravity 发布 Dataset Curator 和 Citation Checker 科学文献定制功能",
+    "url": "https://aihot.news/items/sdzv6ui1axqbuec03uoki9k8x",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-01T16:58:29.000Z",
+    "collectedAt": "2026-12-02T02:31:05.995Z",
+    "category": "ai-apps",
+    "summary": "Google DeepMind 在其智能体科学工作台 Antigravity 中推出 Scientific Literature 插件的两项新定制功能，可直接从 Customizations Marketplace 安装。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-5b5ae1ee",
+    "coverage": []
+  },
+  {
+    "id": "e237c521540838c46e52",
+    "title": "Anthropic 介绍 Claude Code 动态工作流：一句话让子智能体团队跑任务",
+    "url": "https://aihot.news/items/c9nzfjb17ij3wgah6fnb4go8y",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-01T16:17:17.000Z",
+    "collectedAt": "2026-12-02T02:31:05.995Z",
+    "category": "ai-apps",
+    "summary": "Anthropic 开发者关系员工 Ado Kukic 发布 Advent of Claude 2026 Day 1 内容，演示 Claude Code 的动态工作流。说一句 use a workflow，Claude 会编写一个脚本来运行整组子智能体，循环和结果都在代码中，上下文只会看到最终答案。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://x.com/adocomplete/status/2127799202994405826",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-a1d9310a",
+    "coverage": []
+  },
+  {
     "id": "83482e11faf62d05cbab",
     "title": "阶跃星辰发布 Step 5 旗舰模型，600B 参数 Sparse MoE 架构",
     "url": "https://aihot.news/items/v3h3v8b98rs158cldei2dgxf4",
@@ -33,6 +107,23 @@
         "—— 本文由 AIHOT 聚合整理，完整版与更多 AI 动态见 https://aihot.news/items/v3h3v8b98rs158cldei2dgxf4"
       ]
     }
+  },
+  {
+    "id": "657effd03e9b863a0b75",
+    "title": "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持",
+    "url": "https://aihot.news/items/rdf82dxfo1nj2xv8805sbia3f",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-01T00:00:00.000Z",
+    "collectedAt": "2026-12-02T02:31:05.995Z",
+    "category": "ai-apps",
+    "summary": "vLLM 与 Amazon Frontier Model Research 合作，为 Amazon Ergo 提供发布当日支持。Ergo 是 1.1T 总参数（55B 激活）的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表、1M token 上下文窗口，面向长程推理和智能体编码。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-792a52fb",
+    "coverage": []
   },
   {
     "id": "d6d001420e469b4773c8",
