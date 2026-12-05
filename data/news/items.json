@@ -1,5 +1,22 @@
 [
   {
+    "id": "42545f742fd5155e30ed",
+    "title": "Claude Code 用 tool_search_tool_bm25 将多 server MCP 定义开销削减 85% 以上",
+    "url": "https://aihot.news/items/ylb7j6indgsy8gdhk42eb28qu",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-04T22:50:08.000Z",
+    "collectedAt": "2026-12-05T03:07:53.845Z",
+    "category": "ai-apps",
+    "summary": "Ado Kukic 介绍 Claude 上下文管理的两行改动：添加 tool_search_tool_bm25_20251119（自然语言查询）或其 regex 变体，并对很少用的工具设置 defer_loading: true。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://x.com/adocomplete/status/2128985231051120656",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-36d16567",
+    "coverage": []
+  },
+  {
     "id": "ac17cd4b612515f15125",
     "title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半",
     "url": "https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78",
@@ -208,6 +225,23 @@
     "coverage": []
   },
   {
+    "id": "a08e9d28b78bd9ab0540",
+    "title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持",
+    "url": "https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-04T00:00:00.000Z",
+    "collectedAt": "2026-12-05T03:07:53.845Z",
+    "category": "ai-apps",
+    "summary": "Qwen 发布 Qwen4 系列首个开源模型 Qwen4-35B-A3B，vLLM 实现 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 和阿里 T-Head 众武 PPU。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-a559b672",
+    "coverage": []
+  },
+  {
     "id": "b37eee6c22a01ba5c966",
     "title": "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现",
     "url": "https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1",
@@ -223,6 +257,48 @@
     "relevanceReason": "研究主题匹配且包含技术信息",
     "eventId": "event-335e4e9b",
     "coverage": []
+  },
+  {
+    "id": "40bfc5fd209c3828c31d",
+    "title": "Grok Bot 工程负责人分享仓库智能体文本审计提示词",
+    "url": "https://aihot.news/items/f6a8lbw8efzb36x3cnqzbpvz5",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-03T21:01:34.000Z",
+    "collectedAt": "2026-12-05T03:07:53.845Z",
+    "category": "ai-apps",
+    "summary": "Lauren Tan 分享一个可复用提示词，用于审计仓库中面向智能体的非结构化文本（AGENTS.md、skills、cursor rules 等），将其尽可能替换为可执行代码、类型、lint 和测试。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://x.com/poteto/status/2128595523787431957",
+    "feedContentStatus": "full",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-e42f4ccf",
+    "coverage": [],
+    "feedContent": {
+      "format": "aihot-rss-text-v1",
+      "language": "zh-CN",
+      "capturedAt": "2026-12-05T03:07:53.845Z",
+      "paragraphs": [
+        "这里有一个你可以试试的提示词",
+        "审计这个仓库中所有面向 agent 的非结构化文本（AGENTS.md、skills、cursor 规则、架构/规范 markdown 文档），尽可能多地将其替换为可执行代码、类型、lint 和测试。然后用实证证明哪些文本真正值得占用它的上下文窗口。",
+        "1. 盘点：列出每个文档、规则和 skill 文件、其字节大小，并将每条主张分类为：",
+        "复述代码或类型（删除）",
+        "可机械强制执行（转换为 linter、编译器检查、类型化 API 或测试，然后删除文字说明）",
+        "不可约减的判断性决策（候选保留，仅当简洁时）",
+        "2. 精简并强制执行：先把可强制执行的规则移入 CI/lint/测试，删除无用文字，并将根指令缩减到仅保留自动化检查无法捕获的内容。",
+        "3. 在保留任何剩余指令/skill 之前，运行一次盲法消融评估：",
+        "从这个仓库中挑选 1 到 2 个有代表性的真实任务，配以客观评分标准和压力测试。",
+        "在运行前预先注册一条精简规则（例如：除非较大文本集的中位数比小文本集高出至少 2 分，否则丢弃较大文本集）。",
+        "在每个条件下，在仅在被测文本上不同的干净提交上运行 3 次全新的隔离重复实验：",
+        "A：完整的当前指令/skill",
+        "B：仅领域指令",
+        "C：仅最小根指令（0 个 skill/额外文档）",
+        "审计对话记录以查找泄漏（核实哪些文件实际被打开，而哪些只是存在于系统提示中）。",
+        "仅对盲化后的 diff 和构建产物评分（去除分支名、SHA 和注释），使用独立的评判模型 + 自动化探测测试。",
+        "4. 报告评分卡、哪些文档/skill 从未被打开、额外文本在何处有害或有益，并删除所有未通过预先注册精简规则的内容。将任何反复出现的失败模式转化为测试或 lint，而不是新的文字说明。",
+        "—— 本文由 AIHOT 聚合整理，完整版与更多 AI 动态见 https://aihot.news/items/f6a8lbw8efzb36x3cnqzbpvz5"
+      ]
+    }
   },
   {
     "id": "35b6584f31373d8bfcf8",
@@ -293,6 +369,23 @@
         "—— 本文由 AIHOT 聚合整理，完整版与更多 AI 动态见 https://aihot.news/items/uoe9i1e84aptoxgf8nhk6zp68"
       ]
     }
+  },
+  {
+    "id": "e9a4deca5e1e154e7ee7",
+    "title": "Ai2 发布开源视觉语言模型 Molmo 3，带来 3D 理解与空间定位能力",
+    "url": "https://aihot.news/items/dkcn21py7fowx9fcu7elnyfor",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-03T08:00:00.000Z",
+    "collectedAt": "2026-12-05T03:07:53.845Z",
+    "category": "embodied-ai",
+    "summary": "Ai2 发布 Molmo 3，一个开放权重、数据和代码的视觉语言模型家族，包含 4B 和 8B 两个规格，将场景几何理解、3D 定位与空间和具身推理结合，同时保留 Molmo 2 的图像与视频理解能力。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://allenai.org/blog/molmo3",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-d2d1a948",
+    "coverage": []
   },
   {
     "id": "b05b0c6bf41ba570af91",
