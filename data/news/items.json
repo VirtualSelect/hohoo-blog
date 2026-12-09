@@ -1,5 +1,22 @@
 [
   {
+    "id": "c2a14332b40713cf1a18",
+    "title": "MiniMax 发布 MiniMax Code：同等质量下 Token 消耗降低 57.1% 并开源",
+    "url": "https://aihot.news/items/cwf72hyplnzxg3b1dkxjnt95m",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-08T23:30:00.000Z",
+    "collectedAt": "2026-12-09T07:11:17.155Z",
+    "category": "ai-apps",
+    "summary": "MiniMax 发布 Agent 产品 MiniMax Code，在覆盖软件工程、终端、浏览器与桌面操作、深度检索的 230 个综合任务上盲测 8 款主流 Harness，得分 57.59% 与最高分 Claude Code（58.18%）统计无显著差异，单任务 Token 减少 57.1%，加权成本降低 55.1%。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://mp.weixin.qq.com/s/0L9RHlKzCfA6CMpDa7LLLw",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-71b702b7",
+    "coverage": []
+  },
+  {
     "id": "d3a187beb7aa80411266",
     "title": "Claude Code 实用技巧：用 worktree 让会话和 subagent 各自隔离文件夹与分支",
     "url": "https://aihot.news/items/ewswcipwwavjx1t28xetg0tae",
@@ -48,6 +65,23 @@
     "feedContentStatus": "summary-only",
     "relevanceReason": "研究主题匹配且包含技术信息",
     "eventId": "event-2733c4a3",
+    "coverage": []
+  },
+  {
+    "id": "708d3be9855a09edd48c",
+    "title": "Upstage 发布 Solar Mini 4.5 智能体模型，34B 总参数激活 3B",
+    "url": "https://aihot.news/items/epnqso52z4jkqo0i3k600wrkf",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-08T00:00:00.000Z",
+    "collectedAt": "2026-12-09T07:11:17.155Z",
+    "category": "ai-apps",
+    "summary": "Upstage 发布紧凑型智能体模型 Solar Mini 4.5，可跨长文档工作并编写、修改、测试代码，已在 Upstage Console 和 OpenRouter 开放 API，12 月 15 日（UTC）前两平台 90% 折扣。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://www.upstage.ai/blog/en/solar-mini-4-5",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-909e2437",
     "coverage": []
   },
   {
