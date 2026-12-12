@@ -25,6 +25,21 @@ export default {
   },
   async redirects() {
     return ["", "/en", "/zh-TW"].flatMap((prefix) => [
+      {
+        source: prefix + "/hohoo",
+        destination: prefix || "/",
+        permanent: true,
+      },
+      // Preserve links shared by the old homepage's research selector.
+      ...[
+        { key: "track", value: "(?:ai-apps|llm|embodied-ai|rag)" },
+        { key: "question", value: "(?:java|cache|robot|rag)" },
+      ].map(({ key, value }) => ({
+        source: prefix || "/",
+        has: [{ type: "query", key, value }],
+        destination: prefix + "/explore",
+        permanent: true,
+      })),
       ...Object.entries(contentRedirects).map(([source, destination]) => ({
         source: prefix + source,
         destination: prefix + destination,

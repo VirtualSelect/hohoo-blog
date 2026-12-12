@@ -1,6 +1,24 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { articleVideo } from "../lib/article-media.mjs";
+import { articleImage, articleVideo } from "../lib/article-media.mjs";
+
+test("a return from the profile reserves the original chart height without reading arbitrary paths", () => {
+  const src = "/img/research/mujoco-sustained-stopping/seed-2017-speed.png";
+  const chart = articleImage("img", { src, alt: "speed" });
+  assert.deepEqual(chart.attribs, {
+    src,
+    alt: "speed",
+    width: "1280",
+    height: "1420",
+  });
+  for (const attribs of [
+    { src, width: "640" },
+    { src: "https://example.org" + src },
+    { src: "/img/research/../private.png" },
+    { src: "/img/research/chart.svg" },
+  ])
+    assert.deepEqual(articleImage("img", attribs), { tagName: "img", attribs });
+});
 
 test("recordings preserve bounded intrinsic dimensions without trusting CSS input", () => {
   const src = "/media/practice/completion-replay.mp4";

@@ -229,7 +229,7 @@ export default function Document({ children }: PropsWithChildren) {
           ) : d.kind === "blog" ? (
             <p className="hh-meta">
               {String(d.frontMatter.date).slice(0, 10)} ·{" "}
-              <Link to="/hohoo" className={profileLinks.name} rel="author">
+              <Link to="/" className={profileLinks.name} rel="author">
                 Hohoo
               </Link>
             </p>
@@ -296,7 +296,7 @@ export default function Document({ children }: PropsWithChildren) {
             className={profileLinks.row}
             aria-label={t("作者与项目", "Author and project", "作者與專案")}
           >
-            <Link to="/hohoo">
+            <Link to="/">
               Hohoo ·{" "}
               {t(
                 "代表作品与联系",

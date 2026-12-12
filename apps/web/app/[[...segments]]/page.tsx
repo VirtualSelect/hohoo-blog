@@ -14,6 +14,7 @@ import VirtualLab from "../../components/VirtualLab";
 import type { Metadata } from "next";
 import { brandShareImage, profileShareImage } from "../../lib/brand";
 import { profileMetadata } from "../../lib/profile";
+import { localizedPath } from "../../lib/navigation";
 import {
   pageGlobalData,
   pageSignals,
@@ -46,13 +47,15 @@ export async function generateMetadata({
   params,
 }: RouteProps): Promise<Metadata> {
   const { locale, route, data } = read((await params).segments);
+  const url = localizedPath(locale, route);
   const entry = data.globalData["content-index"].entries.find(
-    (e) => e.href === (locale === "zh-CN" ? "" : "/" + locale) + "/" + route,
+    (e) => e.href === url,
   );
   const doc = data.documents.find((d) => d.route === route);
-  const profile = route === "hohoo" ? profileMetadata[locale] : null;
+  const profile = route === "" ? profileMetadata[locale] : null;
   const shareImage = profile ? profileShareImage : brandShareImage;
   const titles: Record<string, string[]> = {
+    explore: ["博客首页", "Blog home", "部落格首頁"],
     articles: ["文章", "Writing", "文章"],
     journey: Array(3).fill(
       getMessages(locale)["journey.title"]?.message || "AI Journey",
@@ -83,6 +86,11 @@ export async function generateMetadata({
     titles[route]?.[locale === "en" ? 1 : locale === "zh-TW" ? 2 : 0] ||
     (route ? route : "Hohoo's AI Lab");
   const descriptions: Record<string, [string, string, string]> = {
+    explore: [
+      "按方向探索 Hohoo 的 AI 学习路线、最近文章、项目与实验。",
+      "Browse Hohoo’s AI learning paths, latest writing, projects and experiments by topic.",
+      "依主題探索 Hohoo 的 AI 學習路線、近期文章、專案與實驗。",
+    ],
     notes: [
       "查阅学习路线、论文导引和本站的短笔记。",
       "Browse learning paths, paper guides and short notes from the site.",
@@ -108,7 +116,6 @@ export async function generateMetadata({
     (locale === "en"
       ? "Learning, experimenting and building, from Java to AI."
       : "从 Java 到 AI，公开学习、实验与构建。");
-  const url = (locale === "zh-CN" ? "" : "/" + locale) + "/" + route;
   const untranslated = doc?.sourceFallback && !doc.frontMatter.landing;
   const availableLocales = locales.filter((l) => {
     const other = getContent(l).documents.find((d) => d.route === route);
@@ -120,10 +127,7 @@ export async function generateMetadata({
     alternates: {
       canonical: untranslated ? "/" + route : url,
       languages: Object.fromEntries(
-        availableLocales.map((l) => [
-          l,
-          (l === "zh-CN" ? "" : "/" + l) + "/" + route,
-        ]),
+        availableLocales.map((l) => [l, localizedPath(l, route)]),
       ),
     },
     ...(untranslated ? { robots: { index: false, follow: true } } : {}),
@@ -193,7 +197,7 @@ export default async function Page({ params }: RouteProps) {
         </RouteContent>
       ) : route === "about" ? (
         <AboutPage />
-      ) : route === "hohoo" ? (
+      ) : route === "" ? (
         <RouteContent kind="profile" />
       ) : route === "journey" ? (
         <Journey locale={locale} />

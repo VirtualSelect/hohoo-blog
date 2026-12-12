@@ -115,7 +115,7 @@ export function pageGlobalData(
   const radar = route === "radar" || route.startsWith("radar/weekly");
   const about = route === "about";
   if (
-    (!document && !detail && !radar && !about && route !== "hohoo") ||
+    (!document && !detail && !radar && !about && route !== "") ||
     document?.frontMatter.landing
   )
     return compact;
@@ -133,7 +133,7 @@ export function pageGlobalData(
       )
     : undefined;
   const readingSteps = new Set(readingTrack?.steps.map((step) => step.id));
-  if (route === "hohoo") {
+  if (route === "") {
     selected.add(postcardId);
     for (const work of profileWorks) {
       selected.add(work.projectId);

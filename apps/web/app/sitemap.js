@@ -1,4 +1,5 @@
 import { locales, getContent } from "../lib/content";
+import { localizedPath } from "../lib/navigation";
 export default function sitemap() {
   return locales.flatMap((locale) =>
     getContent(locale)
@@ -7,11 +8,7 @@ export default function sitemap() {
         return !doc?.sourceFallback || doc.frontMatter.landing;
       })
       .map((route) => ({
-        url:
-          "https://huhohoo.com" +
-          (locale === "zh-CN" ? "" : "/" + locale) +
-          "/" +
-          route,
+        url: "https://huhohoo.com" + localizedPath(locale, route),
       })),
   );
 }

@@ -48,7 +48,7 @@
   background: #07180d52;
   filter: blur(3px);
 }
-.stage img,
+.poster,
 .stage canvas {
   position: absolute;
   inset: 0;
@@ -59,8 +59,32 @@
   user-select: none;
 }
 /* Keep the poster visible when a restored route is waiting for a new canvas. */
-.stage:has(canvas) img {
+.stage:has(canvas) .poster {
   display: none;
+}
+.poster {
+  background: var(--frame-garden) center / contain no-repeat;
+}
+:global(html[data-design="space"]) .poster {
+  background-image: var(--frame-space);
+}
+:global(html[data-design="clear"]) .poster {
+  background-image: var(--frame-clear);
+}
+:global(html[data-design="classic"]) .poster {
+  background-image: var(--frame-classic);
+}
+:global(html[data-design="photo"]) .poster {
+  background-image: var(--frame-photo);
+}
+:global(html[data-design="construct"]) .poster {
+  background-image: var(--frame-construct);
+}
+:global(html[data-design="map"]) .poster {
+  background-image: var(--frame-map);
+}
+:global(html[data-design="chapters"]) .poster {
+  background-image: var(--frame-chapters);
 }
 .stage:active {
   cursor: grabbing;

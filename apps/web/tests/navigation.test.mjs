@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { languageUrl } from "../lib/navigation.ts";
+import {
+  blogFragmentTarget,
+  languageUrl,
+  localizedPath,
+} from "../lib/navigation.ts";
 
 test("language changes discard stale anchors while preserving page and filters", () => {
   for (const [route, hash] of [
@@ -9,14 +13,51 @@ test("language changes discard stale anchors while preserving page and filters",
     ["docs/ai-apps/java-first-llm", "%E5%A4%9A%E8%BD%AE%E5%AF%B9%E8%AF%9D"],
     ["radar", "signal-example"],
     ["", "main-content"],
+    ["explore", "theme-object"],
   ]) {
     const current = `https://huhohoo.com/en/${route}?q=ROS2&source=official#${hash}`;
     for (const locale of ["zh-CN", "zh-TW", "en"]) {
       const prefix = locale === "zh-CN" ? "" : "/" + locale;
       assert.equal(
         languageUrl(locale, route, current),
-        `${prefix}/${route}?q=ROS2&source=official`,
+        (route ? `${prefix}/${route}` : prefix || "/") +
+          "?q=ROS2&source=official",
       );
+    }
+  }
+});
+
+test("old blog fragments go to the matching locale without moving profile anchors", () => {
+  for (const [locale, root] of [
+    ["zh-CN", "/"],
+    ["zh-TW", "/zh-TW"],
+    ["en", "/en"],
+  ]) {
+    assert.equal(localizedPath(locale, ""), root);
+    const blog = (root === "/" ? "" : root) + "/explore";
+    assert.equal(localizedPath(locale, "explore"), blog);
+    for (const hash of [
+      "#theme-object",
+      "#atlas-recent-heading",
+      "#research-routes",
+      "#track-rag",
+      "#plans-llm",
+      "#step-first-call",
+    ]) {
+      assert.equal(
+        blogFragmentTarget(locale, hash, "?via=post"),
+        blog + "?via=post" + hash,
+      );
+    }
+    for (const hash of [
+      "",
+      "#selected-work",
+      "#profile-trace",
+      "#main-content",
+      "#postcard-heading",
+      "#other",
+    ]) {
+      assert.equal(blogFragmentTarget(locale, hash, "?via=post"), null);
     }
   }
 });

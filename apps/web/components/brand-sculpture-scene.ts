@@ -1,6 +1,29 @@
 import * as T from "three";
 import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
 
+import type { ArtworkDesign } from "./theme-artwork-config";
+
+// Keep the enamel and the two metals independent. Changing the finish
+// preserves the geometry and the reader's viewing angle.
+type Finish = [
+  face: number,
+  side: number,
+  base: number,
+  orbit: number,
+  edge: number,
+  star: number,
+];
+const finishes: Record<ArtworkDesign, Finish> = {
+  space: [0x6997e8, 0x294181, 0x192859, 0xc1e5ff, 0x79a1da, 0xbbdfff],
+  clear: [0x214fc3, 0x14357e, 0x142342, 0xb7c9dd, 0x586d8c, 0xdbe9ff],
+  classic: [0x363f40, 0x232d30, 0x172021, 0xcda775, 0x826a4c, 0xffdaa1],
+  garden: [0x21574a, 0x124036, 0x0e3029, 0xe8bb68, 0xb38a46, 0xffe1ad],
+  photo: [0xa76531, 0x693619, 0x321e13, 0xffdaac, 0xa8744d, 0xffdbaf],
+  construct: [0xc63721, 0x811a10, 0x211d1c, 0x68666a, 0x3d3c3e, 0xffbb80],
+  map: [0x087884, 0x07515e, 0x0e313e, 0x8acdd9, 0x427b88, 0xadf8ff],
+  chapters: [0x842239, 0x501526, 0x33121e, 0xefbd7c, 0x9a6d3d, 0xffd293],
+};
+
 // Use the actual mark, including its optical centre. SVG y increases downwards.
 function contours(svg: string) {
   const { paths } = new SVGLoader().parse(svg);
@@ -67,9 +90,14 @@ function reflections(renderer: T.WebGLRenderer) {
   }
 }
 
-// The enamel grain and gold highlights stay anchored to the local geometry.
-function finish(material: T.MeshStandardMaterial, shade: string) {
+// The enamel grain and star highlights stay anchored to the local geometry.
+function finish(
+  material: T.MeshStandardMaterial,
+  shade: string,
+  glow?: T.Color,
+) {
   material.onBeforeCompile = (shader) => {
+    if (glow) shader.uniforms.starGlow = { value: glow };
     shader.vertexShader =
       "varying vec3 vPoint;\n" +
       shader.vertexShader.replace(
@@ -77,6 +105,7 @@ function finish(material: T.MeshStandardMaterial, shade: string) {
         "#include <begin_vertex>\n vPoint=position;",
       );
     shader.fragmentShader =
+      (glow ? "uniform vec3 starGlow;\n" : "") +
       "varying vec3 vPoint;\n" +
       shader.fragmentShader.replace(
         "#include <opaque_fragment>",
@@ -99,15 +128,27 @@ function build(scene: T.Scene, shapes: T.Shape[]) {
   rim.position.set(2, 5, -6);
   scene.add(light, rim);
 
-  const metal = (color: number, metalness: number, roughness: number) =>
-    new T.MeshStandardMaterial({ color, metalness, roughness });
-  const brass = metal(0xe8bb68, 0.91, 0.25),
-    antique = metal(0xb38a46, 0.98, 0.22),
-    face = metal(0x21574a, 0.34, 0.35),
-    dark = metal(0x0e3029, 0.47, 0.29),
-    side = metal(0x124036, 0.25, 0.36);
+  const metal = (metalness: number, roughness: number) =>
+    new T.MeshStandardMaterial({ metalness, roughness });
+  const brass = metal(0.91, 0.25),
+    antique = metal(0.98, 0.22),
+    face = metal(0.34, 0.35),
+    dark = metal(0.47, 0.29),
+    side = metal(0.25, 0.36);
   const jewel = brass.clone(),
     base = face.clone();
+  const glow = new T.Color();
+  function recolor(design: ArtworkDesign) {
+    const [enamel, edge, foot, orbit, rimColor, star] = finishes[design];
+    face.color.setHex(enamel);
+    base.color.copy(face.color);
+    side.color.setHex(edge);
+    dark.color.setHex(foot);
+    brass.color.setHex(orbit);
+    jewel.color.copy(brass.color);
+    antique.color.setHex(rimColor);
+    glow.setHex(star);
+  }
   finish(
     face,
     `
@@ -121,7 +162,8 @@ function build(scene: T.Scene, shapes: T.Shape[]) {
     `
     float u = (vPoint.x-126.+.58*(vPoint.y-109.))/33.;
     outgoingLight*=.84+.56*cos(5.*u+.5);
-    outgoingLight+=vec3(1.,.75,.42)*(.12+1.4*exp(-12.*pow(abs(u+.32),2.))+.54*exp(-40.*pow(abs(u-.5),2.)));`,
+    outgoingLight+=starGlow*(.12+1.4*exp(-12.*pow(abs(u+.32),2.))+.54*exp(-40.*pow(abs(u-.5),2.)));`,
+    glow,
   );
   finish(
     base,
@@ -212,11 +254,15 @@ function build(scene: T.Scene, shapes: T.Shape[]) {
   top.rotation.x = Math.PI / 2;
   top.position.y = 6.55;
   dial.add(ticks, top);
-  return { mark, ring };
+  return { mark, ring, recolor };
 }
 
 // No animation loop. Only an explicit interaction requests another frame.
-export function createBrandScene(canvas: HTMLCanvasElement, svg: string) {
+export function createBrandScene(
+  canvas: HTMLCanvasElement,
+  svg: string,
+  design: ArtworkDesign,
+) {
   const outlines = contours(svg);
   const context = canvas.getContext("webgl2", {
     alpha: true,
@@ -247,7 +293,8 @@ export function createBrandScene(canvas: HTMLCanvasElement, svg: string) {
     scene.environment = environment.texture;
     const camera = new T.OrthographicCamera(-244, 244, 206, -206, 1, 1900);
     camera.position.z = 660;
-    const { mark, ring } = build(scene, outlines);
+    const { mark, ring, recolor } = build(scene, outlines);
+    recolor(design);
     let yaw = 0,
       pitch = 0;
     function draw() {
@@ -256,6 +303,10 @@ export function createBrandScene(canvas: HTMLCanvasElement, svg: string) {
       renderer.render(scene, camera);
     }
     return {
+      setDesign(next: ArtworkDesign) {
+        recolor(next);
+        draw();
+      },
       rotate(dx: number, dy: number) {
         yaw += dx;
         pitch = T.MathUtils.clamp(pitch + dy, -0.4, 0.33);

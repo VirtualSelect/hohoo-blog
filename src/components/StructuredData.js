@@ -12,10 +12,7 @@ export default function StructuredData({ entry, person = false }) {
         '@type': 'Person',
         name: 'Hohoo',
         url: base + prefix + '/about',
-        sameAs: [
-          'https://github.com/VirtualSelect',
-          'https://x.com/HuHohoo1997',
-        ],
+        sameAs: ['https://github.com/VirtualSelect'],
       }
     : {
         '@context': 'https://schema.org',

@@ -1,8 +1,15 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ComponentType } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentType,
+} from "react";
 import { useRouter } from "next/navigation";
 import { Status } from "@site/src/components/ContentUI";
+import { blogFragmentTarget } from "../lib/navigation";
 import { postcardId, profileWorks } from "../lib/profile";
 import { useSite } from "../runtime/context";
 import Link from "../runtime/Link";
@@ -11,31 +18,38 @@ import GardenPostcard from "./GardenPostcard";
 import { useText } from "./Shell";
 import styles from "./ProfilePage.module.css";
 
-function ReturnLink() {
+function ReturnToReading() {
   const t = useText();
+  const { locale } = useSite();
   const router = useRouter();
-  return (
-    <Link
-      className={styles.back}
-      to="/"
-      onNavigate={(event) => {
-        // Only return through browser history for an in-app visit. Shared
-        // links, a fresh tab and older browsers keep the localized home URL.
-        const nav = window.navigation;
-        const index = nav?.currentEntry?.index ?? -1;
-        const previous = index > 0 ? nav?.entries()[index - 1] : null;
-        if (
+  const [canReturn, setCanReturn] = useState(false);
+  useEffect(() => {
+    const sync = () => {
+      const target = blogFragmentTarget(locale, location.hash, location.search);
+      if (target) {
+        router.replace(target);
+        return;
+      }
+      const nav = window.navigation;
+      const index = nav?.currentEntry?.index ?? -1;
+      const previous = index > 0 ? nav?.entries()[index - 1] : null;
+      setCanReturn(
+        Boolean(
           previous?.sameDocument &&
-          previous.url &&
-          new URL(previous.url).pathname !== location.pathname
-        ) {
-          event.preventDefault();
-          router.back();
-        }
-      }}
-    >
-      ← {t("返回博客", "Back to the blog", "返回部落格")}
-    </Link>
+            previous.url &&
+            new URL(previous.url).pathname !== location.pathname,
+        ),
+      );
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [locale, router]);
+  if (!canReturn) return null;
+  return (
+    <button type="button" className={styles.back} onClick={() => router.back()}>
+      ← {t("返回上页", "Go back", "返回上頁")}
+    </button>
   );
 }
 
@@ -248,11 +262,11 @@ export default function ProfilePage() {
               </span>
             </p>
             <div className={styles.actions}>
-              <Link
-                className={styles.primary}
-                to="/hohoo#selected-work"
-                replace
-              >
+              <Link className={styles.primary} to="/explore">
+                {t("进入博客", "Enter blog", "進入部落格")}
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link to="#selected-work" replace>
                 {t("看代表作", "See my work", "看代表作")}{" "}
                 <span aria-hidden="true">↓</span>
               </Link>
@@ -272,17 +286,10 @@ export default function ProfilePage() {
                 </svg>
                 GitHub ↗
               </a>
-              <a
-                href="https://x.com/HuHohoo1997"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                X ↗
-              </a>
             </div>
           </div>
           <BrandSculpture />
-          <ReturnLink />
+          <ReturnToReading />
         </div>
       </div>
       <SelectedWorks />

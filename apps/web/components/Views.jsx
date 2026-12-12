@@ -43,7 +43,7 @@ const Daily = dynamic(() => import("@site/src/components/NewsDigest"));
 export default function Views() {
   const { route, document, globalData, items, locale } = useSite(),
     t = useText();
-  if (!route) return <Home />;
+  if (route === "explore") return <Home />;
   if (route === "radar") return <Radar />;
   if (document) {
     if (document.kind === "news/daily")

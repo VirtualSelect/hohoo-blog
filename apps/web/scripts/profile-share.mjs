@@ -10,7 +10,7 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <text x="84" y="203" font-family="monospace" font-size="19" letter-spacing="2">JAVA DEVELOPER  /  AI EXPLORER</text>
     <text x="74" y="376" font-family="Baskerville, Georgia, serif" font-size="169" letter-spacing="-8">Hohoo<tspan fill="#9a793f">.</tspan></text>
     <path d="M84 430H524" stroke="#bdc5bc"/>
-    <text x="84" y="480" font-family="sans-serif" font-size="24">huhohoo.com/hohoo</text>
+    <text x="84" y="480" font-family="sans-serif" font-size="24">huhohoo.com</text>
   </g>
 </svg>`;
 const mark = await sharp(fileURLToPath(new URL("startrail-left.webp", dir)))

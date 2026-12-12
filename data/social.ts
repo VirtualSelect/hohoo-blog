@@ -4,7 +4,6 @@ export type Social = {
     qq?: string
     wx?: string
     email?: string
-    twitter?: string
   }
   
   type SocialValue = {
@@ -17,7 +16,6 @@ export type Social = {
   const social: Social = {
     github: 'https://github.com/VirtualSelect',
     email: 'mailto:huhohoo@163.com',
-    twitter: 'https://x.com/HuHohoo1997',
   }
   
   const socialSet: Record<keyof Social | 'rss', SocialValue> = {
@@ -26,12 +24,6 @@ export type Social = {
       title: 'GitHub',
       icon: 'ri:github-line',
       color: '#010409',
-    },
-    twitter: {
-      href: social.twitter,
-      title: 'Twitter',
-      icon: 'ri:twitter-line',
-      color: '#1da1f2',
     },
     discord: {
       href: social.discord,

@@ -71,11 +71,17 @@ export function createArtworkScene(
   }
   try {
     const small = matchMedia("(max-width:700px), (pointer:coarse)").matches;
-    const renderer = new T.WebGLRenderer({
-      canvas,
+    const context = canvas.getContext("webgl2", {
       alpha: true,
       antialias: true,
       powerPreference: "low-power",
+    });
+    if (!context) throw new Error("WebGL2 unavailable");
+    const renderer = new T.WebGLRenderer({
+      canvas,
+      context,
+      alpha: true,
+      antialias: true,
     });
     cleanup.push(
       () => renderer.forceContextLoss(),

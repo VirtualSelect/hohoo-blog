@@ -120,7 +120,6 @@ function Frame({ children }: PropsWithChildren) {
       (path === "learning" &&
         /^(research|journey|timeline)(\/|$)/.test(route)) ||
       (path === "build" && /^(projects|labs)(\/|$)/.test(route)) ||
-      (path === "about" && route === "hohoo") ||
       (path === "notes" && /^(notes|papers)(\/|$)/.test(route)) ||
       (path === "articles" && /^(blog|docs)(\/|$)/.test(route))
     );
@@ -129,13 +128,11 @@ function Frame({ children }: PropsWithChildren) {
     nav.find(({ path }) => isCurrent(path))?.label ??
     (route === "reading"
       ? t("阅读清单", "Reading list", "閱讀清單")
-      : route
-        ? t("研究档案", "Archive", "研究檔案")
-        : t(
-            "独立 AI 研究与实践",
-            "Independent AI research & practice",
-            "獨立 AI 研究與實作",
-          ));
+      : route === "explore"
+        ? t("博客首页", "Blog home", "部落格首頁")
+        : route
+          ? t("研究档案", "Archive", "研究檔案")
+          : t("个人主页", "Profile", "個人首頁"));
   function closeDirectory() {
     directory.current?.close();
   }
@@ -179,7 +176,7 @@ function Frame({ children }: PropsWithChildren) {
         </Link>
         <p className="atlas-location">
           <span aria-hidden="true">/</span>
-          {route === "hohoo" ? t("个人主页", "Profile", "個人首頁") : current}
+          {current}
         </p>
         <nav
           id="main-nav"
@@ -293,6 +290,7 @@ function Frame({ children }: PropsWithChildren) {
             </p>
           </div>
           <nav aria-label={t("页脚链接", "Footer links", "頁尾連結")}>
+            <Link to="/explore">{t("博客", "Blog", "部落格")}</Link>
             <Link to="/about">{t("关于", "About", "關於")}</Link>
             <Link to="/reading">
               {t("阅读清单", "Reading list", "閱讀清單")}
@@ -303,7 +301,7 @@ function Frame({ children }: PropsWithChildren) {
           <small>
             ©{" "}
             <Link
-              to="/hohoo"
+              to="/"
               className={profileLinks.name}
               aria-label={t(
                 "Hohoo · 个人主页",
@@ -374,15 +372,19 @@ function Frame({ children }: PropsWithChildren) {
             className="atlas-directory-extra"
             aria-label={t("更多入口", "More to explore", "更多入口")}
           >
-            <Link to="/" onClick={closeDirectory}>
-              {t("首页", "Home", "首頁")}
+            <Link
+              to="/"
+              onClick={closeDirectory}
+              aria-current={!route ? "page" : undefined}
+            >
+              {t("个人主页", "Profile", "個人首頁")}
             </Link>
             <Link
-              to="/hohoo"
+              to="/explore"
               onClick={closeDirectory}
-              aria-current={route === "hohoo" ? "page" : undefined}
+              aria-current={route === "explore" ? "page" : undefined}
             >
-              {t("认识 Hohoo", "Meet Hohoo", "認識 Hohoo")}
+              {t("博客首页", "Blog home", "部落格首頁")}
             </Link>
             <Link to="/reading" onClick={closeDirectory}>
               {t("阅读清单", "Reading list", "閱讀清單")}

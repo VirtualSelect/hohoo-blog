@@ -4,7 +4,13 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const base = process.env.PREVIEW_URL || "http://localhost:4181";
 const results = [];
-for (const route of ["/", "/docs/ai-apps/java-first-llm", "/radar", "/about"]) {
+for (const route of [
+  "/",
+  "/explore",
+  "/docs/ai-apps/java-first-llm",
+  "/radar",
+  "/about",
+]) {
   const samples = [];
   for (let n = 0; n < 3; n++) {
     const start = performance.now();

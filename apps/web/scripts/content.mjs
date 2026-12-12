@@ -7,7 +7,7 @@ import { validateJourney, validateVirtualLabs } from "../lib/journey.mjs";
 import matter from "gray-matter";
 import { marked } from "marked";
 import sanitize from "sanitize-html";
-import { articleVideo } from "../lib/article-media.mjs";
+import { articleImage, articleVideo } from "../lib/article-media.mjs";
 import { canonicalPath } from "../lib/visitor-stats.mjs";
 import { questionEvidence } from "../lib/question-evidence.mjs";
 import { radarContentAsset } from "../lib/radar-content.mjs";
@@ -89,7 +89,7 @@ const basePages = [
   "timeline",
   "now",
   "about",
-  "hohoo",
+  "explore",
   "subscribe",
   "changelog",
   "radar",
@@ -267,6 +267,7 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
           ],
         },
         transformTags: {
+          img: articleImage,
           video: articleVideo,
           a: (tag, attrs) => {
             if (
@@ -314,7 +315,7 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
     ...profileMetadata[locale],
     id: "profile:hohoo",
     type: "profile",
-    href: prefix + "/hohoo",
+    href: prefix || "/",
     tags: ["Hohoo", "VirtualSelect", "GitHub", "作者", "author"],
   });
   search.push(...workshopSearchEntries(locale));

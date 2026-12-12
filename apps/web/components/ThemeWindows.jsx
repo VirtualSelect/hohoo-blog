@@ -188,7 +188,7 @@ export default function ThemeWindows({ selectedId, onChoose, t }) {
                   src={"/media/theme-previews/" + design.id + ".jpg"}
                   alt={
                     t(...design.label) +
-                    t("首页预览", " home preview", "首頁預覽")
+                    t("博客首页预览", " blog home preview", "部落格首頁預覽")
                   }
                   width="640"
                   height="425"

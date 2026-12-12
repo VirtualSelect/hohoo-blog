@@ -27,7 +27,7 @@ export default function ExhibitionIndex() {
   return (
     <nav
       className="rev3-index"
-      aria-label={t("首页导航", "Homepage navigation", "首頁導覽")}
+      aria-label={t("博客首页导航", "Blog home navigation", "部落格首頁導覽")}
     >
       <a href="#atlas-recent-heading">
         {t("最近写下", "Recent writing", "最近寫下")}
@@ -35,7 +35,7 @@ export default function ExhibitionIndex() {
       <a href="#atlas-project-heading">
         {t("项目与实验", "Projects and labs", "專案與實驗")}
       </a>
-      <Link to="/hohoo" className="rev3-index-profile">
+      <Link to="/" className="rev3-index-profile">
         {t("认识 Hohoo", "Meet Hohoo", "認識 Hohoo")}
         <span aria-hidden="true">↗</span>
       </Link>

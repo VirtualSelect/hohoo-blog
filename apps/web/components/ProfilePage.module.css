@@ -5,7 +5,7 @@
   --profile-accent: var(--atlas-accent);
   --profile-line: var(--atlas-border);
   --profile-soft: var(--atlas-soft);
-  --profile-gold: #9a793f;
+  --profile-detail: var(--profile-accent);
   --profile-serif:
     Baskerville, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
   --profile-title: var(--design-title-font, var(--profile-serif));
@@ -15,6 +15,7 @@
 }
 :global(html[data-design="garden"]) .profile,
 :global(html[data-design="classic"]) .profile {
+  --profile-detail: #9a793f;
   --profile-ink: #183d31;
   --profile-muted: #506259;
   --profile-soft: #e3e9db;
@@ -24,7 +25,6 @@
   --profile-bg: var(--atlas-surface);
 }
 :global(html[data-theme="dark"]) .profile {
-  --profile-gold: #d6b779;
   --profile-ink: var(--atlas-text);
   --profile-muted: var(--atlas-muted);
   --profile-soft: var(--atlas-soft);
@@ -49,6 +49,9 @@
 }
 .back {
   position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
   right: 0;
   top: 8px;
   min-height: 44px;
@@ -69,7 +72,7 @@
 }
 .eyebrow span,
 .intro h1 span {
-  color: var(--profile-gold);
+  color: var(--profile-detail);
 }
 .eyebrow span {
   font-size: 19px;
@@ -100,6 +103,7 @@
 }
 .actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   margin-top: 32px;
   gap: 27px;
@@ -108,6 +112,7 @@
 }
 .actions a {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 8px;
   min-height: 44px;
@@ -375,13 +380,15 @@
     min-height: 380px;
   }
 }
-@media (max-width: 389px) {
+@media (max-width: 419px) {
   .actions {
     gap: 13px;
   }
   .actions .primary {
     padding-inline: 11px;
   }
+}
+@media (max-width: 389px) {
   .sectionTitle .label {
     display: none;
   }
@@ -390,15 +397,26 @@
     gap: 6px;
   }
 }
-@media (max-width: 359px) {
-  .intro {
+@media (max-width: 369px) {
+  .hero:has(.back) .intro {
     padding-top: 45px;
   }
   .back {
     top: 0;
   }
   .actions {
-    flex-wrap: wrap;
+    gap: 0 11px;
+    font-size: 12px;
+  }
+  .actions a {
+    gap: 5px;
+  }
+  .actions .primary {
+    padding-inline: 9px;
+    gap: 7px;
+  }
+  .actions svg {
+    display: none;
   }
 }
 @media (min-width: 730px) and (max-width: 1024px) and (max-height: 500px) {

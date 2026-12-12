@@ -3,9 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import type { BrandScene } from "./brand-sculpture-scene";
 import { useText } from "./Shell";
+import { designs, type ArtworkDesign } from "./theme-artwork-config";
 import styles from "./BrandSculpture.module.css";
 
-const poses = ["left", "front", "right"];
+// The before-paint theme is already on <html>. Only the CSS background
+// selected by that theme is fetched, even before React hydrates.
+const poses = ["left", "front", "right"].map((pose) =>
+  Object.fromEntries(
+    designs.map((design) => [
+      "--frame-" + design,
+      `url("/media/hohoo/startrail-${design === "garden" ? "" : design + "-"}${pose}.webp")`,
+    ]),
+  ),
+);
+
+function currentDesign() {
+  const design = document.documentElement.dataset.design as ArtworkDesign;
+  return designs.includes(design) ? design : "garden";
+}
 const steps = {
   ArrowLeft: [-Math.PI / 12, 0],
   ArrowRight: [Math.PI / 12, 0],
@@ -55,7 +70,11 @@ export default function BrandSculpture() {
     const { signal } = controller;
     // Give every mount its own canvas, even when the route is restored from cache.
     const canvas = document.createElement("canvas");
+    const observer = new MutationObserver(() => {
+      scene.current?.setDesign(currentDesign());
+    });
     function release() {
+      observer.disconnect();
       canvas.removeEventListener("webglcontextlost", fallback);
       scene.current?.dispose();
       scene.current = null;
@@ -77,7 +96,11 @@ export default function BrandSculpture() {
       .then(([{ createBrandScene }, svg]) => {
         if (signal.aborted) return;
         canvas.addEventListener("webglcontextlost", fallback);
-        scene.current = createBrandScene(canvas, svg);
+        scene.current = createBrandScene(canvas, svg, currentDesign());
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["data-design"],
+        });
         surface.appendChild(canvas);
         apply(scene.current, firstMove);
         setStatus("ready");
@@ -90,9 +113,9 @@ export default function BrandSculpture() {
   }, [firstMove]);
 
   const label = t(
-    "星轨 H，带金色轨道的墨绿色立体标志",
-    "Startrail H, a dark green monogram with a gold orbit",
-    "星軌 H，帶金色軌道的墨綠色立體標誌",
+    "星轨 H，双环与星芒环绕的立体标志，配色随主题变化",
+    "Startrail H, a three-dimensional monogram with twin orbits and a star. Its finish follows the theme",
+    "星軌 H，雙環與星芒環繞的立體標誌，配色隨主題變化",
   );
   const action = loading
     ? t("准备中…", "Loading…", "準備中…")
@@ -152,12 +175,10 @@ export default function BrandSculpture() {
           drag.current = { x: event.clientX, y: event.clientY, moved: true };
         }}
       >
-        <img
-          src={`/media/hohoo/startrail-${poses[pose]}.webp`}
-          alt={label}
-          draggable={false}
-          width={1440}
-          height={1215}
+        <span
+          className={styles.poster}
+          style={poses[pose]}
+          aria-hidden="true"
         />
         <span ref={host} aria-hidden="true" />
       </button>

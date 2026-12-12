@@ -13,20 +13,26 @@ for (const locale of ["zh-CN", "en", "zh-TW"]) {
   test(`${locale}: profile is a searchable page, not a new article or radar item`, () => {
     const data = read(`../generated/${locale}.json`);
     const prefix = locale === "zh-CN" ? "" : "/" + locale;
-    assert.ok(data.routes.includes("hohoo"));
+    const home = prefix || "/";
+    assert.ok(data.routes.includes(""));
+    assert.ok(data.routes.includes("explore"));
+    assert.ok(!data.routes.includes("hohoo"));
     const search = read("../public" + data.searchUrl);
     const profiles = searchEntries(search, "Hohoo")
       .slice(0, 18)
       .filter((e) => e.type === "profile");
     assert.equal(profiles.length, 1);
-    assert.equal(profiles[0].href, prefix + "/hohoo");
+    assert.equal(profiles[0].href, home);
     assert.equal(profiles[0].title, profileMetadata[locale].title);
     assert.ok(
-      !data.globalData["content-index"].activity.some(
-        (e) => e.href === prefix + "/hohoo",
-      ),
+      !data.globalData["content-index"].activity.some((e) => e.href === home),
     );
-    const scoped = pageGlobalData(data.globalData, locale, "hohoo", null);
+    const blog = pageGlobalData(data.globalData, locale, "explore", null);
+    assert.deepEqual(
+      blog["content-index"].entries.map((e) => e.id),
+      data.globalData["content-index"].entries.map((e) => e.id),
+    );
+    const scoped = pageGlobalData(data.globalData, locale, "", null);
     const list = scoped["content-index"].entries;
     const latest = writingEntries(data.globalData["content-index"].entries)
       .slice(0, 3)
@@ -45,7 +51,7 @@ for (const locale of ["zh-CN", "en", "zh-TW"]) {
     );
     assert.deepEqual(scoped["content-index"].activity, []);
     assert.deepEqual(scoped["learning-index"].entries, []);
-    assert.deepEqual(pageSignals(data.items, "hohoo"), []);
+    assert.deepEqual(pageSignals(data.items, ""), []);
     assert.equal(list.find((e) => e.id === postcardId).date, "2024-07-11");
     for (const { projectId, articleId } of profileWorks) {
       const project = list.find((e) => e.id === projectId);

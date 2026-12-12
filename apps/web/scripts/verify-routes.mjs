@@ -11,7 +11,7 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
   );
   const prefix = locale === "zh-CN" ? "" : "/" + locale;
   for (const route of data.routes) {
-    const url = base + prefix + "/" + route;
+    const url = base + (route ? prefix + "/" + route : prefix || "/");
     const response = await fetch(url),
       html = await response.text();
     count++;
@@ -24,15 +24,35 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
       errors.push({ url, status: response.status });
     if (!html.includes('lang="' + locale + '"'))
       errors.push({ url, error: "html language" });
+    if (route === "" || route === "explore") {
+      const profile = route === "";
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
+      if (
+        main.includes('id="selected-work"') !== profile ||
+        main.includes('id="postcard-heading"') !== profile ||
+        main.includes('id="theme-object"') === profile ||
+        main.includes('id="atlas-title"') === profile ||
+        !main.includes(
+          `href="${profile ? prefix + "/explore" : prefix || "/"}"`,
+        )
+      )
+        errors.push({
+          url,
+          error: "Profile and blog must be distinct, linked static pages",
+        });
+    }
   }
   for (const [from, to] of [
-    ["aboutMe", "about"],
-    ["news", "radar"],
-    ["lab", "labs"],
-    ["blog/a%20new%20milestone", "blog/a-new-milestone"],
+    [prefix + "/aboutMe", prefix + "/about"],
+    [prefix + "/news", prefix + "/radar"],
+    [prefix + "/lab", prefix + "/labs"],
+    [prefix + "/blog/a%20new%20milestone", prefix + "/blog/a-new-milestone"],
+    [prefix + "/hohoo", prefix || "/"],
+    [(prefix || "/") + "?track=llm", prefix + "/explore?track=llm"],
+    [(prefix || "/") + "?question=robot", prefix + "/explore?question=robot"],
   ]) {
-    const r = await fetch(base + prefix + "/" + from, { redirect: "manual" });
-    if (r.status !== 308 || r.headers.get("location") !== prefix + "/" + to)
+    const r = await fetch(base + from, { redirect: "manual" });
+    if (r.status !== 308 || r.headers.get("location") !== to)
       errors.push({
         from,
         status: r.status,

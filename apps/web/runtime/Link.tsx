@@ -74,7 +74,7 @@ export default function LocalLink({
     // Prefer each exhibit's poster to speculative requests for linked pages.
     <Link
       href={target}
-      prefetch={route === "about" || route === "hohoo" ? false : undefined}
+      prefetch={route === "about" || route === "" ? false : undefined}
       {...props}
       onNavigate={navigate}
     >
