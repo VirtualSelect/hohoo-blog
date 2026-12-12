@@ -71,10 +71,10 @@ export default function LocalLink({
     });
   };
   return (
-    // Give the About exhibit and its poster the bandwidth before fetching other pages.
+    // Prefer each exhibit's poster to speculative requests for linked pages.
     <Link
       href={target}
-      prefetch={route === "about" ? false : undefined}
+      prefetch={route === "about" || route === "hohoo" ? false : undefined}
       {...props}
       onNavigate={navigate}
     >

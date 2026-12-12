@@ -23,3 +23,10 @@ export const brandShareImage = {
   height: 630,
   alt: "Hohoo · Hohoo’s AI Lab",
 };
+
+export const profileShareImage = {
+  url: "/media/hohoo/profile-share.png",
+  width: 1200,
+  height: 630,
+  alt: "Hohoo · Java developer / AI explorer",
+};

@@ -2,6 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useDoc } from "../runtime/doc";
+import { useSite } from "../runtime/context";
+import { profileWorks } from "../lib/profile";
+import profileLinks from "./ProfileLinks.module.css";
 import type { PropsWithChildren } from "react";
 import type { ReaderWidth } from "../lib/reader-settings.ts";
 import { useText } from "./Shell";
@@ -31,6 +34,16 @@ export default function Document({ children }: PropsWithChildren) {
   const d = useDoc(),
     t = useText(),
     ref = useRef<HTMLDivElement>(null);
+  const { globalData } = useSite();
+  const featuredWork =
+    d.kind === "docs" &&
+    profileWorks.find((work) => work.articleId === "doc:" + d.metadata.id);
+  const project =
+    featuredWork &&
+    globalData["content-index"].entries.find(
+      (entry) =>
+        entry.id === featuredWork.projectId && entry.status !== "archived",
+    );
   const [readerWidth, setReaderWidth] = useState<ReaderWidth>("standard");
   const [storageError, setStorageError] = useState(false);
   const [manualCode, setManualCode] = useState<{
@@ -213,11 +226,14 @@ export default function Document({ children }: PropsWithChildren) {
           />
           {d.kind === "docs" ? (
             <DocReadingContext position="header" />
-          ) : (
+          ) : d.kind === "blog" ? (
             <p className="hh-meta">
-              {String(d.frontMatter.date).slice(0, 10)} · Hohoo
+              {String(d.frontMatter.date).slice(0, 10)} ·{" "}
+              <Link to="/hohoo" className={profileLinks.name} rel="author">
+                Hohoo
+              </Link>
             </p>
-          )}
+          ) : null}
           {d.sourceFallback && (
             <p className="translation-notice">
               {t(
@@ -275,6 +291,26 @@ export default function Document({ children }: PropsWithChildren) {
           <ReproductionGuide id={d.metadata.id} />
           {children}
         </div>
+        {project && (
+          <nav
+            className={profileLinks.row}
+            aria-label={t("作者与项目", "Author and project", "作者與專案")}
+          >
+            <Link to="/hohoo">
+              Hohoo ·{" "}
+              {t(
+                "代表作品与联系",
+                "Selected work and contact",
+                "代表作品與聯絡",
+              )}
+              <span aria-hidden="true">↗</span>
+            </Link>
+            <Link to={project.href}>
+              {project.title}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </nav>
+        )}
         {d.route === "docs/embodied-ai/mujoco-first-pick-place" && (
           <TryIt
             id="mujoco-evidence"

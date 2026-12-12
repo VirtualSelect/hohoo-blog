@@ -1,5 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import Link from "../runtime/Link";
 import { designs, type ArtworkDesign } from "./theme-artwork-config";
 import { objectNotes } from "./theme-artwork-catalog";
 import { useText } from "./Shell";
@@ -34,6 +35,10 @@ export default function ExhibitionIndex() {
       <a href="#atlas-project-heading">
         {t("项目与实验", "Projects and labs", "專案與實驗")}
       </a>
+      <Link to="/hohoo" className="rev3-index-profile">
+        {t("认识 Hohoo", "Meet Hohoo", "認識 Hohoo")}
+        <span aria-hidden="true">↗</span>
+      </Link>
       <a href="#theme-object" className="rev3-index-object">
         <img
           src={`/media/theme-objects-v3/${theme}-home.webp`}

@@ -399,6 +399,11 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.rev3-index .rev3-index-profile {
+  gap: 0.3em;
+  color: var(--atlas-accent);
+  font-weight: 600;
+}
 .rev3-index .rev3-index-object {
   margin-left: auto;
   gap: 8px;
@@ -448,8 +453,12 @@
 @media (max-width: 600px) {
   .rev3-index {
     width: calc(100% - 32px);
-    gap: 12px;
+    gap: 0 9px;
     min-height: 48px;
+  }
+  :root:is([data-design="construct"], [data-design="map"]) .rev3-index {
+    width: 100%;
+    padding-inline: 0;
   }
   .rev3-index a,
   :root[data-design="garden"] .rev3-index a {
@@ -461,5 +470,23 @@
   .rev3-index-object img {
     width: 36px;
     height: 31px;
+  }
+}
+@media (max-width: 520px) {
+  .rev3-index:lang(en) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rev3-index:lang(en) .rev3-index-object {
+    margin-left: 0;
+  }
+}
+@media (max-width: 359px) {
+  .rev3-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rev3-index .rev3-index-object {
+    margin-left: 0;
   }
 }

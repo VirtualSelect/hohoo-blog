@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 import Brand from "./Brand";
 import ModuleDirectory from "./ModuleDirectory";
+import profileLinks from "./ProfileLinks.module.css";
 import { SiteContext, useSite } from "../runtime/context";
 import Link from "../runtime/Link";
 import { languageUrl } from "../lib/navigation.ts";
@@ -119,6 +120,7 @@ function Frame({ children }: PropsWithChildren) {
       (path === "learning" &&
         /^(research|journey|timeline)(\/|$)/.test(route)) ||
       (path === "build" && /^(projects|labs)(\/|$)/.test(route)) ||
+      (path === "about" && route === "hohoo") ||
       (path === "notes" && /^(notes|papers)(\/|$)/.test(route)) ||
       (path === "articles" && /^(blog|docs)(\/|$)/.test(route))
     );
@@ -177,7 +179,7 @@ function Frame({ children }: PropsWithChildren) {
         </Link>
         <p className="atlas-location">
           <span aria-hidden="true">/</span>
-          {current}
+          {route === "hohoo" ? t("个人主页", "Profile", "個人首頁") : current}
         </p>
         <nav
           id="main-nav"
@@ -298,7 +300,20 @@ function Frame({ children }: PropsWithChildren) {
             <Link to="/subscribe">RSS</Link>
             <a href="https://github.com/VirtualSelect">GitHub ↗</a>
           </nav>
-          <small>© Hohoo</small>
+          <small>
+            ©{" "}
+            <Link
+              to="/hohoo"
+              className={profileLinks.name}
+              aria-label={t(
+                "Hohoo · 个人主页",
+                "Hohoo’s profile",
+                "Hohoo · 個人首頁",
+              )}
+            >
+              Hohoo
+            </Link>
+          </small>
         </div>
       </footer>
       <dialog
@@ -361,6 +376,13 @@ function Frame({ children }: PropsWithChildren) {
           >
             <Link to="/" onClick={closeDirectory}>
               {t("首页", "Home", "首頁")}
+            </Link>
+            <Link
+              to="/hohoo"
+              onClick={closeDirectory}
+              aria-current={route === "hohoo" ? "page" : undefined}
+            >
+              {t("认识 Hohoo", "Meet Hohoo", "認識 Hohoo")}
             </Link>
             <Link to="/reading" onClick={closeDirectory}>
               {t("阅读清单", "Reading list", "閱讀清單")}

@@ -1,0 +1,183 @@
+.trace {
+  --curve: #155f94;
+  --limit: #a64614;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding-block: 32px;
+  border-bottom: 1px solid var(--profile-line);
+  color: var(--profile-ink);
+}
+:global(html[data-theme="dark"]) .trace {
+  --curve: #86d4ff;
+  --limit: #ffb579;
+}
+.tag {
+  font: 12px var(--hh-base-font-family-monospace);
+  letter-spacing: 0.09em;
+  color: var(--curve);
+}
+.copy h3 {
+  margin: 12px 0 16px;
+  font-family: var(--profile-title);
+  font-size: clamp(22px, 2vw, 30px);
+  text-wrap: balance;
+}
+.copy p {
+  line-height: 1.85;
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+.copy .scope {
+  color: var(--profile-muted);
+  font-size: 13px;
+}
+.links,
+.switch,
+.legend,
+.readout,
+.jumps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.links {
+  gap: 0 24px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--curve);
+}
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.figure {
+  margin: 0;
+  min-width: 0;
+}
+.figure button {
+  font: inherit;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid var(--profile-line);
+  color: var(--profile-muted);
+}
+.switch {
+  gap: 6px;
+  justify-content: flex-end;
+  font-size: 13px;
+}
+.figure button[aria-pressed="true"],
+.figure button:hover {
+  background: var(--profile-soft);
+  color: var(--curve);
+}
+.figure button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.plot {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: var(--curve);
+  cursor: crosshair;
+  font: 20px var(--hh-base-font-family-monospace);
+}
+.legend {
+  gap: 4px 16px;
+  justify-content: flex-end;
+  color: var(--profile-muted);
+  font-size: 12px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend span::before {
+  content: "";
+  width: 16px;
+  border-top: 2px solid var(--curve);
+}
+.legend span:nth-child(2)::before {
+  border-top-style: dashed;
+}
+.legend span:last-child::before {
+  border-top: 1px dashed var(--limit);
+}
+.readout,
+.jumps {
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 13px;
+}
+.readout {
+  margin-top: 16px;
+  color: var(--curve);
+}
+.readout span:first-child,
+.readout strong {
+  font-family: var(--hh-base-font-family-monospace);
+  color: var(--profile-ink);
+}
+.readout strong {
+  font-size: clamp(17px, 1.6vw, 22px);
+  font-weight: 500;
+}
+.readout small {
+  font-size: 12px;
+}
+.readout .above {
+  color: var(--limit);
+}
+.figure input {
+  width: 100%;
+  display: block;
+  margin: 0;
+  padding: 0;
+  cursor: ew-resize;
+  accent-color: var(--curve);
+}
+.jumps button {
+  padding: 2px;
+  border: none;
+}
+.jumps button:nth-child(2) {
+  color: var(--curve);
+  padding-inline: 8px;
+}
+.trace :is(button, a, input):focus-visible {
+  outline: 2px solid var(--curve);
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .trace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 24px;
+  }
+  .switch {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 480px) {
+  .plot {
+    font-size: 24px;
+  }
+  .readout,
+  .jumps,
+  .legend {
+    font-size: 12px;
+  }
+  .legend {
+    gap: 4px 10px;
+  }
+  .legend span::before {
+    width: 12px;
+  }
+}

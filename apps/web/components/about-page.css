@@ -113,6 +113,19 @@
   font-size: 16px;
   line-height: 1.85;
 }
+.about-profile {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.3em;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--atlas-border);
+  color: var(--atlas-accent);
+  font: 600 16px/1.5 var(--about-title-font);
+}
+.about-profile:hover {
+  border-bottom-color: currentColor;
+}
 .about-visual-note {
   display: flex;
   align-items: center;

@@ -3,6 +3,7 @@ import type { ClientDocument, RadarSignal } from "./site-types";
 import { writingEntries } from "../../../src/utils/localization.cjs";
 import tracks from "../../../data/learning-paths.json" with { type: "json" };
 import { isoWeek } from "../../../src/utils/radar.cjs";
+import { postcardId, profileWorks } from "./profile.ts";
 
 // Translator notes belong in source files, not in every HTML/Flight payload.
 export function clientMessages(messages: Messages, route?: string): Messages {
@@ -114,7 +115,7 @@ export function pageGlobalData(
   const radar = route === "radar" || route.startsWith("radar/weekly");
   const about = route === "about";
   if (
-    (!document && !detail && !radar && !about) ||
+    (!document && !detail && !radar && !about && route !== "hohoo") ||
     document?.frontMatter.landing
   )
     return compact;
@@ -132,6 +133,13 @@ export function pageGlobalData(
       )
     : undefined;
   const readingSteps = new Set(readingTrack?.steps.map((step) => step.id));
+  if (route === "hohoo") {
+    selected.add(postcardId);
+    for (const work of profileWorks) {
+      selected.add(work.projectId);
+      selected.add(work.articleId);
+    }
+  }
   if (radar) {
     for (const signal of signals)
       for (const id of signal.related || []) selected.add(id);

@@ -1,0 +1,38 @@
+.name,
+.row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--atlas-accent);
+}
+.name {
+  min-width: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  margin: 34px 0 28px;
+  padding-block: 12px;
+  border-block: 1px solid var(--atlas-border);
+  font-size: clamp(13px, 1.35vw, 15px);
+  line-height: 1.5;
+}
+.row a {
+  gap: 0.35em;
+  font-weight: 600;
+}
+.row a:last-child {
+  color: var(--atlas-muted);
+  font-weight: 500;
+}
+.row a:hover,
+.row a:focus-visible {
+  color: var(--atlas-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

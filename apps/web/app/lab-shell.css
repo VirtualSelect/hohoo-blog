@@ -647,3 +647,53 @@ html[data-theme="dark"] .lab-shell #main-nav [aria-current="page"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (max-width: 359px) {
+  .lab-shell .site-header {
+    padding-inline: 8px;
+  }
+  .lab-shell .site-header .brand-logo {
+    width: 68px;
+  }
+  .lab-shell .header-actions select {
+    width: 49px;
+    padding-inline: 2px;
+  }
+}
+/* On a short landscape screen the floating dock would sit over the
+   sculpture and its controls. Keep it in the header's reading order. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) {
+  :root:has(.lab-shell[data-page="hohoo"]) {
+    scroll-padding-top: 12px;
+  }
+  :root[data-design] .lab-shell[data-page="hohoo"] .site-header {
+    position: relative;
+  }
+  :root[data-design="space"],
+  :root:is([data-design="clear"], [data-design="classic"]) {
+    @media (max-width: 900px) {
+      .lab-shell[data-page="hohoo"] .site-header {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 4px 12px;
+        padding-block: 6px;
+      }
+    }
+    .lab-shell[data-page="hohoo"] #main-nav {
+      position: static;
+      transform: none;
+      margin-inline: auto;
+      height: auto;
+      padding: 3px;
+    }
+    .lab-shell[data-page="hohoo"] #main-nav a {
+      min-height: 44px;
+    }
+    @media (max-width: 790px) {
+      .lab-shell[data-page="hohoo"] #main-nav {
+        order: 1;
+        flex-basis: 100%;
+        max-width: none;
+      }
+    }
+  }
+}

@@ -12,7 +12,8 @@ import AboutPage from "../../components/AboutPage";
 import Journey from "../../components/Journey";
 import VirtualLab from "../../components/VirtualLab";
 import type { Metadata } from "next";
-import { brandShareImage } from "../../lib/brand";
+import { brandShareImage, profileShareImage } from "../../lib/brand";
+import { profileMetadata } from "../../lib/profile";
 import {
   pageGlobalData,
   pageSignals,
@@ -49,6 +50,8 @@ export async function generateMetadata({
     (e) => e.href === (locale === "zh-CN" ? "" : "/" + locale) + "/" + route,
   );
   const doc = data.documents.find((d) => d.route === route);
+  const profile = route === "hohoo" ? profileMetadata[locale] : null;
+  const shareImage = profile ? profileShareImage : brandShareImage;
   const titles: Record<string, string[]> = {
     articles: ["文章", "Writing", "文章"],
     journey: Array(3).fill(
@@ -74,6 +77,7 @@ export async function generateMetadata({
     blog: ["随笔", "Journal", "隨筆"],
   };
   const title =
+    profile?.title ||
     doc?.metadata.title ||
     entry?.title ||
     titles[route]?.[locale === "en" ? 1 : locale === "zh-TW" ? 2 : 0] ||
@@ -91,6 +95,7 @@ export async function generateMetadata({
     ],
   };
   const description =
+    profile?.description ||
     (route === "journey/virtual-lab"
       ? getMessages(locale)["journey.virtual.intro"]?.message
       : null) ||
@@ -110,7 +115,7 @@ export async function generateMetadata({
     return !other || !other.sourceFallback || other.frontMatter.landing;
   });
   return {
-    title,
+    title: profile ? { absolute: title } : title,
     description,
     alternates: {
       canonical: untranslated ? "/" + route : url,
@@ -129,13 +134,13 @@ export async function generateMetadata({
       locale,
       type: doc ? "article" : "website",
       siteName: "Hohoo's AI Lab",
-      images: [brandShareImage],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [brandShareImage.url],
+      images: [shareImage.url],
     },
   };
 }
@@ -188,6 +193,8 @@ export default async function Page({ params }: RouteProps) {
         </RouteContent>
       ) : route === "about" ? (
         <AboutPage />
+      ) : route === "hohoo" ? (
+        <RouteContent kind="profile" />
       ) : route === "journey" ? (
         <Journey locale={locale} />
       ) : route === "journey/virtual-lab" ? (

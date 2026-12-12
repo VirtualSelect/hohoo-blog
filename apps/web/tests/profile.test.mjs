@@ -1,0 +1,70 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { pageGlobalData, pageSignals } from "../lib/client-content.ts";
+import { profileWorks, profileMetadata, postcardId } from "../lib/profile.ts";
+import { writingEntries } from "../../../src/utils/localization.cjs";
+import { searchEntries } from "../../../src/utils/search.mjs";
+
+const read = (file) =>
+  JSON.parse(fs.readFileSync(new URL(file, import.meta.url), "utf8"));
+
+for (const locale of ["zh-CN", "en", "zh-TW"]) {
+  test(`${locale}: profile is a searchable page, not a new article or radar item`, () => {
+    const data = read(`../generated/${locale}.json`);
+    const prefix = locale === "zh-CN" ? "" : "/" + locale;
+    assert.ok(data.routes.includes("hohoo"));
+    const search = read("../public" + data.searchUrl);
+    const profiles = searchEntries(search, "Hohoo")
+      .slice(0, 18)
+      .filter((e) => e.type === "profile");
+    assert.equal(profiles.length, 1);
+    assert.equal(profiles[0].href, prefix + "/hohoo");
+    assert.equal(profiles[0].title, profileMetadata[locale].title);
+    assert.ok(
+      !data.globalData["content-index"].activity.some(
+        (e) => e.href === prefix + "/hohoo",
+      ),
+    );
+    const scoped = pageGlobalData(data.globalData, locale, "hohoo", null);
+    const list = scoped["content-index"].entries;
+    const latest = writingEntries(data.globalData["content-index"].entries)
+      .slice(0, 3)
+      .map((e) => e.id);
+    const expectedIds = new Set([
+      postcardId,
+      ...latest,
+      ...profileWorks.flatMap((w) => [w.projectId, w.articleId]),
+    ]);
+    assert.deepEqual(new Set(list.map((e) => e.id)), expectedIds);
+    assert.deepEqual(
+      writingEntries(list)
+        .slice(0, 3)
+        .map((e) => e.id),
+      latest,
+    );
+    assert.deepEqual(scoped["content-index"].activity, []);
+    assert.deepEqual(scoped["learning-index"].entries, []);
+    assert.deepEqual(pageSignals(data.items, "hohoo"), []);
+    assert.equal(list.find((e) => e.id === postcardId).date, "2024-07-11");
+    for (const { projectId, articleId } of profileWorks) {
+      const project = list.find((e) => e.id === projectId);
+      const article = list.find((e) => e.id === articleId);
+      assert.notEqual(project.status, "archived");
+      assert.equal(article.status, "published");
+      assert.notEqual(article.translationStatus, "MISSING");
+      for (const e of [project, article]) {
+        assert.ok(e.href.startsWith(prefix + "/"));
+        assert.ok(data.routes.includes(e.href.slice(prefix.length + 1)));
+      }
+      const doc = data.documents.find(
+        (d) => "doc:" + d.metadata.id === articleId,
+      );
+      assert.ok(doc.frontMatter.related.includes(projectId));
+      const entry = pageGlobalData(data.globalData, locale, doc.route, doc)[
+        "content-index"
+      ].entries.find((e) => e.id === projectId);
+      assert.equal(entry.href, project.href);
+    }
+  });
+}

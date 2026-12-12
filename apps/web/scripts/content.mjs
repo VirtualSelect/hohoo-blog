@@ -16,6 +16,8 @@ import { buildSearchSections } from "../lib/search-sections-build.mjs";
 import { stripMdxImports } from "../lib/markdown-source.mjs";
 import { embodiedGuideEvidence } from "../lib/embodied-guide.mjs";
 import { sessionStrategyEvidence } from "../lib/session-evidence.mjs";
+import { brandTraceEvidence } from "../lib/brand-trace.mjs";
+import { profileMetadata } from "../lib/profile.ts";
 const require = createRequire(import.meta.url);
 const topics = require("../../../data/topics.js").default;
 const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -51,6 +53,10 @@ put(
 );
 put("manifest.json", resolveManifest());
 put(
+  "brand-trace.json",
+  brandTraceEvidence((file) => fs.readFileSync(path.join(root, file))),
+);
+put(
   "session-evidence.json",
   sessionStrategyEvidence((file) =>
     fs.readFileSync(path.join(root, file), "utf8"),
@@ -83,6 +89,7 @@ const basePages = [
   "timeline",
   "now",
   "about",
+  "hohoo",
   "subscribe",
   "changelog",
   "radar",
@@ -303,6 +310,13 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
       status: e.status,
     }));
   const { workshopSearchEntries } = await import("../lib/workshop-catalog.mjs");
+  search.push({
+    ...profileMetadata[locale],
+    id: "profile:hohoo",
+    type: "profile",
+    href: prefix + "/hohoo",
+    tags: ["Hohoo", "VirtualSelect", "GitHub", "作者", "author"],
+  });
   search.push(...workshopSearchEntries(locale));
   const journeyMessages = json(`i18n/${locale}/code.json`);
   search.push({

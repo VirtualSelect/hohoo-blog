@@ -1,0 +1,101 @@
+.figure {
+  margin: 0 auto;
+  padding: 0 0 7px;
+  width: 100%;
+  min-width: 0;
+  max-width: 610px;
+  color: var(--profile-muted);
+}
+.figure button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.figure button:focus-visible {
+  outline: 2px solid var(--profile-ink);
+  outline-offset: 2px;
+}
+.figure .stage {
+  position: relative;
+  display: block;
+  width: 98%;
+  aspect-ratio: 1440 / 1215;
+  margin: auto;
+  padding: 0;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  bottom: 6%;
+  left: 31%;
+  width: 47%;
+  height: 10%;
+  border-radius: 50%;
+  background: #1d2a1f36;
+  filter: blur(14px);
+  z-index: -1;
+}
+.stage::after {
+  width: 34%;
+  left: 33%;
+  background: #07180d52;
+  filter: blur(3px);
+}
+.stage img,
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+/* Keep the poster visible when a restored route is waiting for a new canvas. */
+.stage:has(canvas) img {
+  display: none;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+.controls button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 24px;
+}
+.controls button[aria-label] {
+  font-size: 19px;
+}
+.controls button:hover {
+  color: var(--profile-ink);
+  background: var(--profile-line);
+}
+@media (max-width: 729px) {
+  .figure {
+    max-width: 420px;
+    padding-bottom: 13px;
+  }
+  .figure .stage {
+    width: 100%;
+  }
+  .controls {
+    margin-top: -5px;
+  }
+}

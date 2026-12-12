@@ -234,6 +234,14 @@ export default function AboutPage() {
                 "平時主要寫 Java，喜歡把感興趣的想法做出來。這裡記錄 AI 應用、LLM 機制與 MuJoCo 模擬實驗，也保留失敗與尚未驗證的問題。",
               )}
             </p>
+            <Link to="/hohoo" className="about-profile">
+              {t(
+                "代表作品与联系",
+                "Selected work and contact",
+                "代表作品與聯絡",
+              )}
+              <span aria-hidden="true">↗</span>
+            </Link>
             <p className="about-visual-note">
               <span aria-hidden="true" />
               {experience === "stars"
