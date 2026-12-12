@@ -11,11 +11,11 @@
 
 ## ✨ 特性
 
-- 🌍 **三语言 i18n**：中 / 英 / 繁，URL 本地化，`i18n:check` 自动校验翻译完整性
-- 🤖 **AI 资讯自动采集**：GitHub Actions 定时抓取 → 翻译 → 发布，全流程脚本化（见 `NEWS.md`）
+- 🌍 **三语言 i18n** 支持简中、英文和繁中 URL，可用 `npm run i18n:check` 手动检查译文状态。
+- 🤖 **AI 资讯自动采集** 通过 GitHub Actions 定时筛选、校验、构建和发布。模型翻译默认关闭，详见 [NEWS.md](NEWS.md)。
 - 📝 **MDX 内容系统**：技术教程、随笔、学习路线、阅读时间轴，草稿与已发布严格区分
 - 🔍 **全文搜索 + 技术雷达（Radar）**：开箱即用的内容发现页
-- ✅ **CI 全套校验**：format / typecheck（严格模式）/ 单元测试 / i18n / 资讯新鲜度检查
+- ✅ **CI 校验** 覆盖格式、类型、单元测试、资讯数据、生产构建及静态资源体积。
 - 🚀 **Vercel 一键部署**：`vercel.json` 已配好
 
 ## 🚀 快速开始
@@ -48,10 +48,18 @@ npm ci && npm ci --prefix apps/web && npm start
 - [ ] `i18n/{locale}/`：更新各语言译文；`code.json`：界面文案
 - [ ] `data/`：项目、实验、路线、Radar 数据换成你的
 - [ ] `static/`：换 logo 和图片资源
-- [ ] `apps/web/app`：站点标题、SEO、导航文案
+- [ ] `apps/web/app` 与 `apps/web/components/Shell.tsx`：站点标题、SEO 和导航文案
 - [ ] GitHub About 里的 homepage 换成你的域名
 
-## 🛠 技术栈
+## 当前架构
+
+1. **路由与导航** 由 `apps/web/app/[[...segments]]/page.tsx` 和 `apps/web/components/Shell.tsx` 管理。三语根路径显示个人主页，「进入博客」打开当前语言的 `/explore`，`/blog` 保留随笔归档。旧链接和语言切换见 [国际化说明](docs/I18N.md)。
+2. **构建与阅读** 由 `apps/web/scripts/content.mjs` 汇总正文、关联数据、搜索索引和已归档的 Radar 条目，按语言生成静态内容。交互装置和较大的资讯正文按需加载，八套主题共享内容与路由。详见 [设计规范](docs/DESIGN-SYSTEM.md)。
+3. **资讯采集** 独立运行。来源由 `config/news-sources.json` 管理，采集、筛选和去重后写入 `data/news/items.json`，再校验并构建页面。访问 Radar 不触发外部抓取或模型请求。
+
+2026 年 9 月的 [架构审查](reports/ARCHITECTURE-AUDIT.md) 仅记录当时的 Docusaurus 双语版本。
+
+### 技术栈
 
 | 层 | 技术 |
 |---|---|
@@ -86,26 +94,25 @@ tests/              # 资讯管线测试
 ## 🤖 自动化资讯管线
 
 ```sh
-npm run news:collect    # 采集
-npm run news:render     # 渲染
-npm run news:translate  # 翻译
-npm run news:check      # 校验（含新鲜度）
+npm run news:collect    # 联网采集预览，默认不写正式数据
+npm run news:render     # 从正式数据同步日报
+npm run news:check      # 校验正式数据和日报一致性
 ```
 
-定时任务见 `.github/workflows/ai-news.yml`，运行说明见 `NEWS.md`。
+触发条件和发布范围见 [ai-news.yml](.github/workflows/ai-news.yml)。手动启用的 `npm run news:translate` 会对所有缺少双语译文的条目调用模型，并在整批成功后写回正式数据。运行前请核对条数和费用，详见[可选翻译说明](NEWS.md#后续可选翻译)。
 
-## ✅ 本地校验（CI 跑的同一套）
+## ✅ 本地校验
 
 ```sh
 npm run format:check
 npm run typecheck
 npm run test:web
-npm run i18n:check
+npm run test:news
 npm run news:check
 npm run build
 ```
 
-Windows 旧终端 Node 路径未更新时，先运行 `. ./scripts/use-node.ps1`。
+CI 的完整命令见 [validate.yml](.github/workflows/validate.yml)。涉及译文时另外运行 `npm run i18n:check`。Windows 旧终端 Node 路径未更新时，先运行 `. ./scripts/use-node.ps1`。
 
 ## 🚢 部署
 
