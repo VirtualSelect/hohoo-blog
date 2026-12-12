@@ -36,6 +36,7 @@ test('arXiv feeds preserve announcement dates and deduplicate cross-listed paper
  const ro=(await parseFeed(xml,paperSource,now)).items[0];
  const cl=(await parseFeed(xml,{...paperSource,id:'arxiv-cl',name:'arXiv cs.CL'},now)).items[0];
  assert.equal(ro.summary,'Robot policy evaluation in simulation.');
+ assert.equal(ro.parserVersion,paperSource.parserVersion);
  assert.equal(ro.publishedAt,'2026-09-10T04:00:00.000Z');
  assert.equal(ro.id,cl.id);
  assert.equal(selectItems([ro,cl],[],config,now).length,1);
@@ -104,6 +105,117 @@ test('summaries are optional, bounded, and invalid responses fail for caller fal
  await assert.rejects(summarize(item(),env,response({titleZh:'测试',summary:'x'.repeat(181)})));
  await assert.rejects(summarize(item(),{...env,NEWS_LLM_URL:'http://localhost'},response({})));
 });
+const bilingual = JSON.stringify({zh:{title:'标题',summary:'摘要'},en:{title:'Title',summary:'Summary'}});
+const asEnv = {
+  NEWS_SUMMARIZE:'true', NEWS_LLM_MODEL:'gpt-6.3-astra', NEWS_LLM_API_KEY:'test-only',
+  NEWS_LLM_URL:'https://api.example.com/v1/chat/completions',
+};
+test('Radar keeps model use off by default and preserves legacy chat providers', async () => {
+  const original = item();
+  for (const enabled of [undefined, 'false']) {
+    const result = await summarize(original, {...asEnv, NEWS_SUMMARIZE:enabled}, () => assert.fail('unexpected request'));
+    assert.equal(result, original);
+  }
+  const translated = await summarize(original, {...asEnv, NEWS_LLM_MODEL:'legacy'}, async (_, options) => {
+    const body = JSON.parse(options.body);
+    assert.equal(body.temperature, 0);
+    assert.equal(body.max_tokens, 900);
+    assert.equal(body.max_completion_tokens, undefined);
+    assert.equal(body.reasoning_effort, undefined);
+    return Response.json({choices:[{message:{content:bilingual}}]});
+  });
+  assert.equal(translated.aiModel, 'legacy');
+  assert.equal(translated.aiModelSource, 'configuration');
+});
+test('Astra carries only source data and records model, parser and prompt provenance on both endpoints', async () => {
+  const original = item('a', {parserVersion:'sample-v2', feedContent:'private feed body', relevanceText:'private context'});
+  const snapshot = 'gpt-6.3-astra-2026-12-11';
+  for (const responses of [false, true]) {
+    const env = responses ? {...asEnv,NEWS_LLM_URL:'https://api.example.com/v1/responses/'} : asEnv;
+    const result = await summarize(original, env, async (url, options) => {
+      assert.equal(url.href, env.NEWS_LLM_URL);
+      assert.equal(options.redirect, 'error');
+      const body = JSON.parse(options.body);
+      assert.equal(body.model, asEnv.NEWS_LLM_MODEL);
+      for (const key of ['temperature', 'top_p', 'max_tokens']) assert.ok(!(key in body));
+      const messages = responses ? body.input : body.messages;
+      assert.deepEqual(messages.map(m => m.role), ['system', 'user']);
+      assert.deepEqual(JSON.parse(messages[1].content), {title:original.title, excerpt:original.summary});
+      assert.doesNotMatch(options.body, /private|test-only/);
+      if (responses) {
+        assert.equal(body.store, false);
+        assert.equal(body.max_output_tokens, 900);
+        assert.equal(body.reasoning.effort, 'low');
+        assert.equal(body.text.format.type, 'json_object');
+        assert.equal(body.messages, undefined);
+        return Response.json({model:snapshot,status:'completed',output:[
+          {type:'reasoning'}, {type:'message',phase:'commentary',content:[{type:'output_text',text:'Working'}]},
+          {type:'message',status:'completed',content:[{type:'output_text',text:bilingual}]},
+        ]});
+      }
+      assert.equal(body.max_completion_tokens, 900);
+      assert.equal(body.reasoning_effort, 'low');
+      assert.equal(body.response_format.type, 'json_object');
+      assert.equal(body.input, undefined);
+      return Response.json({model:snapshot,choices:[{finish_reason:'stop',message:{content:bilingual}}]});
+    });
+    assert.equal(result.aiModel, snapshot);
+    assert.equal(result.aiModelSource, 'response');
+    assert.equal(result.parserVersion, original.parserVersion);
+    assert.match(result.promptVersion, /^news-[a-f0-9]{12}$/);
+    assert.deepEqual(result.translations, JSON.parse(bilingual));
+    assert.equal(result.originalSummary, original.summary);
+    assert.doesNotMatch(JSON.stringify(result), /api\.example\.com|test-only/);
+  }
+});
+test('incomplete, refused or progress-only translations fail without changing the source excerpt', async () => {
+  const original = item();
+  const completed = {type:'message',content:[{type:'output_text',text:bilingual}]};
+  for (const result of [
+    {status:'incomplete',output:[completed]},
+    {status:'completed',output:[{...completed,phase:'commentary'}]},
+    {status:'completed',output:[{type:'message',content:[{type:'refusal'}]}]},
+    {choices:[{finish_reason:'length',message:{content:bilingual}}]},
+    {choices:[{finish_reason:'stop',message:{refusal:'declined',content:bilingual}}]},
+  ]) {
+    const env = result.output ? {...asEnv, NEWS_LLM_URL:'https://api.example.com/v1/responses'} : asEnv;
+    await assert.rejects(summarize(original, env, async () => Response.json(result)), /incomplete summary/);
+  }
+  assert.deepEqual(original, item());
+});
+for (const endpoint of ['chat/completions', 'responses']) {
+  const env = {...asEnv, NEWS_LLM_URL:'https://api.example.com/v1/' + endpoint};
+  const translate = (original, zh, en) => {
+    const value = JSON.parse(bilingual);
+    value.zh.summary = zh;
+    value.en.summary = en;
+    const text = JSON.stringify(value);
+    return summarize(original, env, async () => Response.json(endpoint === 'responses'
+      ? {status:'completed',output:[{type:'message',content:[{type:'output_text',text}]}]}
+      : {choices:[{finish_reason:'stop',message:{content:text}}]}));
+  };
+  test(endpoint + ' requires visible summaries in both languages when an excerpt exists', async () => {
+    const original = item();
+    for (const blank of ['', ' \t\n ', '<i>&nbsp;</i>', '\u200b', '&#8203;']) {
+      await assert.rejects(translate(original, blank, 'Summary'), /Invalid bilingual summary/);
+      await assert.rejects(translate(original, '摘要', blank), /Invalid bilingual summary/);
+    }
+    assert.deepEqual(original, item());
+    const result = await translate(original, ' <b>摘要</b> ', ' One &amp; two ');
+    assert.equal(localizedNews(result, 'zh-CN').summary, '摘要');
+    assert.equal(localizedNews(result, 'en').summary, 'One & two');
+    assert.equal(result.originalSummary, original.summary);
+  });
+  test(endpoint + ' allows title translation without inventing summaries for link-only items', async () => {
+    const original = item('link', {summary:'', summaryKind:'link-only'});
+    const result = await translate(original, '', '');
+    assert.equal(result.translations.zh.summary, '');
+    assert.equal(result.translations.en.summary, '');
+    await assert.rejects(translate(original, '摘要', ''), /Invalid bilingual summary/);
+    await assert.rejects(translate(original, '', 'Summary'), /Invalid bilingual summary/);
+    assert.deepEqual(original, item('link', {summary:'', summaryKind:'link-only'}));
+  });
+}
 test('daily pages escape untrusted Markdown/MDX and retain original attribution',()=>{
  const markdown=dailyMarkdown('2026-09-11',[item('a',{title:'<script>{bad}</script> [link]',summary:'**not executable**'})]);
  assert.ok(!markdown.includes('<script>'));assert.ok(!markdown.includes('{bad}'));

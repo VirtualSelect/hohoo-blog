@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {canonicalUrl, categories, dailyMarkdown} from './lib.mjs';
+import {canonicalUrl, categories, dailyMarkdown, normalizeTranslations} from './lib.mjs';
 import {sourceArticleUrl, validFeedContent} from '../../src/utils/radar-content.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const read=async file=>JSON.parse((await fs.readFile(path.join(root,file),'utf8')).replace(/^\uFEFF/,''));
@@ -31,12 +31,8 @@ for(const item of items){
   if(item.feedContentStatus !== undefined && !['full','summary-only'].includes(item.feedContentStatus)) throw new Error('Invalid RSS content status: '+item.id);
   if(item.feedContent !== undefined && (item.sourceId !== 'aihot' || item.feedContentStatus !== 'full' || !validFeedContent(item.feedContent))) throw new Error('Invalid RSS text: '+item.id);
   if(item.titleZh!==undefined && (typeof item.titleZh!=='string' || item.titleZh.length>100)) throw new Error('Invalid translated title');
-  if(item.translations !== undefined) {
-    for(const language of ['zh','en']) {
-      const value = item.translations[language];
-      if(!value || typeof value.title !== 'string' || !value.title.trim() || value.title.length > (language==='zh'?100:240) || typeof value.summary !== 'string' || value.summary.length>180) throw new Error('Invalid bilingual content: '+item.id);
-    }
-  }
+  if(item.translations !== undefined && !normalizeTranslations(item.translations, item.originalSummary ?? item.summary))
+    throw new Error('Invalid bilingual content: '+item.id);
   for(const key of ['publishedAt','collectedAt']) if(!Number.isFinite(Date.parse(item[key])) || new Date(item[key]).toISOString()!==item[key]) throw new Error('Invalid timestamp: '+item.id);
 }
 const dir=path.join(contentRoot,'src/pages/news/daily');
