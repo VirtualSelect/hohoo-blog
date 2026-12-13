@@ -1,5 +1,23 @@
 [
   {
+    "id": "e57e66b9af769a2ff177",
+    "title": "Anthropic 的 Ado Kukic 演示 Claude Code 新增 Learn by Doing 输出风格",
+    "url": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-12T19:00:01.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-13T03:20:12.665Z",
+    "category": "ai-apps",
+    "summary": "Anthropic 开发者关系的 Ado Kukic 演示 Claude Code 的 Learn by Doing 输出风格：Claude 给出含 Context、Your Task 和 Guidance 的提示后暂停，等你写完代码并确认，它会先点评一条见解再继续。开启方式为在 v2.1.269 及以上版本运行 /output-style learn…",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://x.com/adocomplete/status/2131826423690109002",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-abd95761",
+    "coverage": []
+  },
+  {
     "id": "d7cc450ae7dbeada2a3d",
     "title": "Anthropic 员工讲解 Claude Code 内置 computer-use MCP 服务器的开启与调用顺序",
     "url": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
