@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { selectedHomeArticle } from "../lib/home-selection.mjs";
 import { pageGlobalData, pageSignals } from "../lib/client-content.ts";
 import { profileWorks, profileMetadata, postcardId } from "../lib/profile.ts";
 import { writingEntries } from "../../../src/utils/localization.cjs";
@@ -24,19 +25,44 @@ for (const locale of ["zh-CN", "en", "zh-TW"]) {
     assert.equal(profiles.length, 1);
     assert.equal(profiles[0].href, home);
     assert.equal(profiles[0].title, profileMetadata[locale].title);
+    assert.equal(profiles[0].description, profileMetadata[locale].description);
     assert.ok(
       !data.globalData["content-index"].activity.some((e) => e.href === home),
     );
     const blog = pageGlobalData(data.globalData, locale, "explore", null);
-    assert.deepEqual(
-      blog["content-index"].entries.map((e) => e.id),
-      data.globalData["content-index"].entries.map((e) => e.id),
-    );
+    const all = data.globalData["content-index"].entries;
+    const shown = blog["content-index"].entries;
+    assert.ok(shown.length <= 9);
+    assert.deepEqual(blog["content-index"].activity, []);
+    assert.deepEqual(blog["learning-index"].entries, []);
+    for (const domain of ["ai-apps", "llm", "embodied-ai", "rag"]) {
+      assert.equal(
+        selectedHomeArticle(shown, domain)?.id,
+        selectedHomeArticle(all, domain)?.id,
+      );
+    }
+    for (const type of ["project", "lab"]) {
+      assert.equal(
+        shown.find((e) => e.type === type)?.id,
+        all.find((e) => e.type === type)?.id,
+      );
+    }
     const scoped = pageGlobalData(data.globalData, locale, "", null);
     const list = scoped["content-index"].entries;
     const latest = writingEntries(data.globalData["content-index"].entries)
       .slice(0, 3)
       .map((e) => e.id);
+    assert.deepEqual(
+      writingEntries(shown)
+        .slice(0, 3)
+        .map((e) => e.id),
+      latest,
+    );
+    for (const { stepId, permalink } of data.globalData["learning-index"]
+      .entries) {
+      assert.equal(scoped.resumeLinks[stepId], permalink);
+      assert.ok(permalink.startsWith(prefix + "/docs/"));
+    }
     const expectedIds = new Set([
       postcardId,
       ...latest,

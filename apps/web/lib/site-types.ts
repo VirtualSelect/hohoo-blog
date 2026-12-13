@@ -148,6 +148,7 @@ export interface RadarArchive {
     enabledSources: string[];
   };
   chunks: string[];
+  indexUrl: string;
   contentAssets?: string[];
   weeks?: string[];
   total: number;
@@ -155,6 +156,7 @@ export interface RadarArchive {
   lastCollected?: string;
 }
 export interface GlobalData {
+  resumeLinks?: Record<string, string>;
   "content-index": { entries: ContentEntry[]; activity: ContentEntry[] };
   "learning-index": { entries: LearningEntry[] };
   "radar-pages": { preview: RadarSignal[] };

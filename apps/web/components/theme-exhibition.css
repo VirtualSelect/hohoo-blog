@@ -490,3 +490,34 @@
     margin-left: 0;
   }
 }
+
+/* Keep the first row of research links below the floating navigation at rest. */
+@media (min-height: 501px) {
+  :root[data-design="space"] .atlas-home {
+    --index-height: 56px;
+    --dock-gap: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+  :root[data-design="space"] .atlas-home .atlas-hero {
+    min-height: clamp(
+      460px,
+      calc(
+        100svh - var(--hh-base-navbar-height) - var(--index-height) -
+          var(--dock-gap)
+      ),
+      860px
+    );
+  }
+  :root[data-design="space"] .atlas-home .rev3-index {
+    margin-bottom: var(--dock-gap);
+  }
+  @media (max-width: 520px) {
+    :root[data-design="space"] .atlas-home:lang(en) {
+      --index-height: 90px;
+    }
+  }
+  @media (max-width: 359px) {
+    :root[data-design="space"] .atlas-home {
+      --index-height: 90px;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+  <defs>
+    <pattern id="line" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M0 0V6" stroke="#2a2926" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path d="M22 109h580M90 56v413M508 56v413M51 420h551M320 52v425M34 265h570" stroke="#241f18" opacity=".22"/>
+  <circle cx="320" cy="265" r="193" stroke="#231c1a" stroke-width="1.4"/>
+  <path d="M90 420L393 109H90Z" fill="#e4dfd5"/>
+  <path d="M90 312A108 108 0 0 1 198 420H90Z" fill="url(#line)"/>
+  <circle cx="116" cy="108" r="33" fill="#c63e27"/>
+  <path d="M505 197l60 60-107 106-60-60z" fill="#222"/>
+  <path d="M508 420h-88l88-90Z" fill="#da5130"/>
+  <path d="M505 91h34m-17-17v34M59 442h26" stroke="#292524" stroke-width="4"/>
+</svg>

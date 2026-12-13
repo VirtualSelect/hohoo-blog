@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+  <defs>
+    <path id="mark" d="M320 38v10 M320 492v10 M88 270h10 M542 270h10"/>
+    <path id="star" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8" fill="#d2e6ff"/>
+    <radialGradient id="sky"><stop stop-color="#3d6eb3" stop-opacity=".38"/><stop offset="1" stop-color="#396ab8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="320" cy="270" r="265" fill="url(#sky)"/>
+  <g stroke="#8bb4ef">
+    <g opacity=".32">
+      <circle cx="320" cy="270" r="214"/>
+      <circle cx="320" cy="270" r="226" stroke-dasharray="1 6.1" stroke-width="4"/>
+      <path d="M320 18v504M66 270h508" stroke-dasharray="1 6"/>
+      <ellipse cx="320" cy="270" rx="303" ry="104" transform="rotate(32 320 270)"/>
+      <path d="M24 235l54-63 41-12 43-66 76-13M604 293l-51 32-51 81-78 18"/>
+    </g>
+    <g opacity=".75">
+      <use href="#mark"/><use href="#mark" transform="rotate(30 320 270)"/><use href="#mark" transform="rotate(60 320 270)"/>
+      <circle cx="119" cy="160" r="4"/><circle cx="553" cy="325" r="4"/>
+      <circle cx="502" cy="406" r="7"/><circle cx="502" cy="406" r="2"/>
+    </g>
+  </g>
+  <g fill="#9cc9ff">
+    <circle cx="162" cy="94" r="2.6"/><circle cx="238" cy="81" r="2"/><circle cx="604" cy="293" r="2"/>
+    <circle cx="73" cy="389" r="1.6"/><circle cx="536" cy="110" r="2"/><circle cx="40" cy="272" r="1.8"/>
+    <circle cx="288" cy="36" r="1.6"/><circle cx="572" cy="370" r="1.4"/><circle cx="160" cy="470" r="2"/>
+  </g>
+  <use href="#star" x="78" y="172"/><use href="#star" x="557" y="142"/><use href="#star" x="108" y="418"/>
+
+</svg>

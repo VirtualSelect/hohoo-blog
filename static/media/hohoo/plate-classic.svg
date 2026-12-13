@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+  <defs>
+    <pattern id="paper" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 25.5h26" stroke="#76664e" opacity=".21"/></pattern>
+    <pattern id="hatch" width="5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V4" stroke="#857255" opacity=".5"/></pattern>
+  </defs>
+  <g transform="rotate(-5 320 270)">
+    <path d="M84 67H552V464H84Z" fill="#fffdf5" stroke="#cec5b2"/>
+    <path d="M84 70H552V464H84Z" fill="url(#paper)"/>
+    <path d="M135 68v395m5-395v395" stroke="#a97c58" opacity=".42"/>
+    <path d="M226 51l143 5-4 35-145-6z" fill="#d1c1a3" opacity=".68"/>
+    <g stroke="#af9f81" fill="#e4dfd4"><circle cx="107" cy="136" r="6"/><circle cx="107" cy="262" r="6"/><circle cx="107" cy="389" r="6"/></g>
+  </g>
+  <g stroke="#927447" opacity=".65">
+    <ellipse cx="318" cy="266" rx="251" ry="130" transform="rotate(19 318 266)" stroke-dasharray="5 3"/>
+    <path d="M484 411q66 9 111-37l-20 6m20-6-9 21M43 151l43-17m-37 21 28-11"/>
+    <path fill="url(#hatch)" d="M37 403l83-22 15 47-83 22z"/>
+  </g>
+</svg>

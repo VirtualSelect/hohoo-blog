@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+  <defs>
+    <clipPath id="frame"><circle cx="320" cy="270" r="212"/></clipPath>
+    <linearGradient id="sunrise" x2="0" y2="1">
+      <stop stop-color="#e7c598"/><stop offset=".55" stop-color="#fff0d3"/><stop offset="1" stop-color="#ddc3a4"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect x="100" y="50" width="440" height="440" fill="url(#sunrise)"/>
+    <circle cx="175" cy="197" r="36" fill="#fffaef"/>
+    <path d="M96 246l69-30 46 14 99-22 102-16 58-35 95 42v220H96" fill="#eccfa7"/>
+    <path d="M83 253l40-16 38 14 65-13 116 46 73-51 68 21 65-33v241H83" fill="#d2b390"/>
+    <path d="M75 292l53 17 80-25 232 41 89-64 40 17v217H75" fill="#b39877"/>
+    <path d="M80 333l106-5 34 42 203-5 87-49 69 5v212H80" fill="#877766"/>
+    <path d="M108 370q237-12 423 0v160H108" fill="#e5cdaf"/>
+    <path d="M98 381h120m-70 9h139m151-9h91m-127 15h87m-75 12h37" stroke="#ffebce" stroke-width="2"/>
+  </g>
+  <path stroke="#986031" d="M72 118V73h47m409 0h47v45m0 300v45h-47m-409 0H72v-45"/>
+  <path stroke="#986031" opacity=".5" d="M50 270h53m436 0h53 M320 44v30m0 391v30"/>
+</svg>

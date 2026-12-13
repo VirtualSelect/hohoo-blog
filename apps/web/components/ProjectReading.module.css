@@ -1,0 +1,38 @@
+.reading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-block: 22px;
+  padding-block: 14px 8px;
+  border-block: 1px solid var(--hh-border);
+  color: var(--project-ink);
+}
+
+.reading h2 {
+  margin: 0;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.5;
+  color: var(--hh-text-primary);
+  text-wrap: balance;
+}
+
+.reading a {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 9px;
+  color: inherit;
+}
+
+.reading a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  font-size: 14px;
+}

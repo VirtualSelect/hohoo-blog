@@ -2,15 +2,14 @@
 .theme-roaming-arrival {
   position: fixed;
   z-index: 150;
-  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
   max-width: calc(100vw - 24px);
   width: max-content;
-  padding: 6px 8px 6px 16px;
+  padding: 2px 2px 2px 14px;
   border: 1px solid var(--hh-border);
   border-radius: 8px;
   background: var(--blog-surface);
@@ -29,6 +28,42 @@
 }
 .theme-roaming-arrival > span {
   min-width: 0;
+}
+.lab-shell .header-actions .theme-roaming-arrival button:focus-visible {
+  outline: 2px solid var(--atlas-accent);
+  outline-offset: -3px;
+}
+/* Use the outside margin on feeds. A wide toast here could cover the
+   rightmost link in the project or study column. */
+.lab-shell:is([data-page="explore"], [data-page="radar"])
+  .theme-roaming-arrival {
+  flex-direction: column;
+  width: 46px;
+  padding: 0;
+  gap: 0;
+  right: max(4px, env(safe-area-inset-right, 0px));
+}
+.lab-shell:is([data-page="explore"], [data-page="radar"])
+  .theme-roaming-arrival
+  span {
+  display: none;
+}
+.lab-shell:is([data-page="explore"], [data-page="radar"])
+  .header-actions
+  .theme-roaming-arrival
+  button {
+  font-size: 19px;
+  width: 44px;
+}
+/* Short and narrow windows use the picker button for confirmation. The
+   previous view stays accessible from the picker without covering content. */
+@media (max-width: 1100px), (max-height: 600px) {
+  .theme-roaming-arrival {
+    display: none;
+  }
+  .lab-shell .header-actions .theme-toggle[data-arrived] {
+    box-shadow: inset 0 -3px var(--atlas-accent);
+  }
 }
 html:has(.design-picker[open]) {
   overflow: hidden;
@@ -149,6 +184,36 @@ html:has(.design-picker[open]) {
   padding: 0;
   border-radius: 50%;
   font-size: 19px;
+}
+.theme-windows-tools .theme-preview-page {
+  margin-left: auto;
+  gap: 0;
+}
+.lab-shell .header-actions .design-picker .theme-preview-page button {
+  width: auto;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid var(--hh-border);
+  padding-inline: clamp(5px, 1.1vw, 16px);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.lab-shell
+  .header-actions
+  .design-picker
+  .theme-preview-page
+  button[aria-pressed="true"] {
+  border-color: var(--atlas-accent);
+  color: var(--atlas-accent);
+  font-weight: 650;
+}
+@media (max-width: 370px) {
+  .theme-windows-tools p {
+    display: none;
+  }
+  .theme-windows-tools .theme-preview-page {
+    margin-left: 0;
+  }
 }
 .theme-windows-track {
   cursor: grab;

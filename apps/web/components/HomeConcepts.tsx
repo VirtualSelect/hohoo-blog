@@ -82,7 +82,11 @@ export function KnowledgeRelations({
           <br />
           AI Lab
         </span>
-        <div className="concept-map-nodes">
+        <div
+          className="concept-map-nodes"
+          role="group"
+          aria-labelledby="concept-map-heading"
+        >
           {directions.map((direction, index) => (
             <article
               key={direction.domain}

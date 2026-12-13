@@ -20,15 +20,16 @@ function fixture(t) {
     const searchUrl = `/search/${locale}-${"a".repeat(16)}.json`;
     const sectionSearchUrl = `/search/${locale}-${"e".repeat(16)}.json`;
     const chunk = `/radar-data/${locale}-${"b".repeat(16)}.json`;
+    const indexUrl = `/radar-data/${locale}-${"f".repeat(16)}.json`;
     fs.writeFileSync(
       path.join(app, "generated", `${locale}.json`),
       JSON.stringify({
         searchUrl,
         sectionSearchUrl,
-        radarArchive: { chunks: [chunk] },
+        radarArchive: { chunks: [chunk], indexUrl },
       }),
     );
-    for (const url of [searchUrl, sectionSearchUrl, chunk]) {
+    for (const url of [searchUrl, sectionSearchUrl, chunk, indexUrl]) {
       const file = path.join(app, "public", url.slice(1));
       fs.writeFileSync(file, "[1]");
       current.push(file);

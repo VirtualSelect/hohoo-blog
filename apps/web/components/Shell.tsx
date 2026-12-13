@@ -9,6 +9,7 @@ import profileLinks from "./ProfileLinks.module.css";
 import { SiteContext, useSite } from "../runtime/context";
 import Link from "../runtime/Link";
 import { languageUrl } from "../lib/navigation.ts";
+import { clearSearchDraft } from "../lib/search-memory.mjs";
 import { isLocale, type SiteContextValue } from "../lib/site-types";
 import type { PropsWithChildren } from "react";
 const Search = dynamic(() => import("./Search"));
@@ -82,6 +83,7 @@ function Frame({ children }: PropsWithChildren) {
   const searchTrigger = useRef<HTMLButtonElement>(null);
   const directoryTrigger = useRef<HTMLButtonElement>(null);
   const directory = useRef<HTMLDialogElement>(null);
+  const themePicker = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     let frame: number | null = null;
     const adoptNativeEntry = () => {
@@ -136,21 +138,21 @@ function Frame({ children }: PropsWithChildren) {
   function closeDirectory() {
     directory.current?.close();
   }
-  function openSearch() {
-    closeDirectory();
-    setSearch(true);
-  }
+  const openSearch = useCallback(() => {
+    directory.current?.close();
+    themePicker.current?.close();
+    if (!document.querySelector("dialog[open]")) setSearch(true);
+  }, []);
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        directory.current?.close();
-        setSearch(true);
+        openSearch();
       }
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, []);
+  }, [openSearch]);
   useEffect(() => {
     directory.current?.close();
     setDirectoryOpen(false);
@@ -195,7 +197,7 @@ function Frame({ children }: PropsWithChildren) {
           ))}
         </nav>
         <div className="header-actions">
-          <ThemeToggle />
+          <ThemeToggle picker={themePicker} onOpen={() => setSearch(false)} />
           <label className="sr-only" htmlFor="language">
             {t("语言", "Language", "語言")}
           </label>
@@ -203,10 +205,17 @@ function Frame({ children }: PropsWithChildren) {
             id="language"
             value={locale}
             onChange={(event) => {
-              if (isLocale(event.target.value))
-                window.location.assign(
-                  languageUrl(event.target.value, route, window.location.href),
-                );
+              const next = event.target.value;
+              if (!isLocale(next) || next === locale) return;
+              const readerAnchor = document.querySelector(
+                "#radar-reader:not([hidden]) .radar-signal",
+              )?.id;
+              // A locale switch is part of the same visit. Keep the current
+              // Document's design, even if browser storage is unavailable.
+              clearSearchDraft();
+              router.push(
+                languageUrl(next, route, location.href, readerAnchor),
+              );
             }}
           >
             <option value="zh-CN">简体</option>
@@ -251,6 +260,7 @@ function Frame({ children }: PropsWithChildren) {
             aria-expanded={directoryOpen}
             aria-controls="atlas-directory"
             onClick={() => {
+              setSearch(false);
               directory.current?.showModal();
               setDirectoryOpen(true);
             }}

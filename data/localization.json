@@ -135,43 +135,43 @@
     "sourceLocale": "zh-CN",
     "sourceUpdatedAt": "2026-11-24",
     "file": "data/projects.json",
-    "sourceRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
+    "sourceRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
     "translations": {
       "en": {
         "status": "AI_TRANSLATED",
         "translatedAt": "2026-11-24",
         "file": "data/projects.json",
-        "sourceRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
-        "translationRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac"
+        "sourceRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
+        "translationRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e"
       },
       "zh-TW": {
         "status": "AI_TRANSLATED",
         "translatedAt": "2026-11-24",
         "file": "data/projects.json",
-        "sourceRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
-        "translationRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac"
+        "sourceRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
+        "translationRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e"
       }
     }
   },
   "project:hohoo-embodied-agent": {
     "sourceLocale": "zh-CN",
-    "sourceUpdatedAt": "2026-11-13",
+    "sourceUpdatedAt": "2026-12-12",
     "file": "data/projects.json",
-    "sourceRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
+    "sourceRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
     "translations": {
       "en": {
         "status": "AI_TRANSLATED",
-        "translatedAt": "2026-11-13",
+        "translatedAt": "2026-12-12",
         "file": "data/projects.json",
-        "sourceRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
-        "translationRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac"
+        "sourceRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
+        "translationRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e"
       },
       "zh-TW": {
         "status": "AI_TRANSLATED",
-        "translatedAt": "2026-11-13",
+        "translatedAt": "2026-12-12",
         "file": "data/projects.json",
-        "sourceRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
-        "translationRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac"
+        "sourceRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
+        "translationRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e"
       }
     }
   },
@@ -2291,20 +2291,20 @@
     "sourceLocale": "zh-CN",
     "sourceUpdatedAt": "2026-11-24",
     "file": "data/projects.json",
-    "sourceRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
+    "sourceRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
     "translations": {
       "en": {
         "status": "AI_TRANSLATED",
         "translatedAt": "2026-11-24",
-        "sourceRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
-        "translationRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
+        "sourceRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
+        "translationRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
         "file": "data/projects.json"
       },
       "zh-TW": {
         "status": "AI_TRANSLATED",
         "translatedAt": "2026-11-24",
-        "sourceRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
-        "translationRevision": "feab5512e8209726c9c610f9e3680356cf2983448cafcddf4a28ace56de675ac",
+        "sourceRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
+        "translationRevision": "07e5f5134360e7b74537c3a19be67caecc31a72a70d613f23d19c88b604f4a9e",
         "file": "data/projects.json"
       }
     }

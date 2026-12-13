@@ -38,20 +38,25 @@ export const profileWorks = [
 
 export const postcardId = "blog:a-new-milestone";
 
+export const profileFocus = "AI Applications / Embodied AI";
+
+export const profileMotto = {
+  en: "Turn curiosity into something useful.",
+  "zh-CN": "让好奇心，变成作品。",
+  "zh-TW": "讓好奇心，變成作品。",
+};
+
 export const profileMetadata = {
   "zh-CN": {
     title: "Hohoo 的个人主页",
-    description:
-      "我写 Java，也写下没跑通的事。看我的 AI 应用、MuJoCo 仿真实验和博客检索项目，读一封花园来信。",
+    description: `${profileMotto["zh-CN"]} Hohoo 的 AI 应用、具身智能实验和学习笔记。`,
   },
   "zh-TW": {
     title: "Hohoo 的個人首頁",
-    description:
-      "我寫 Java，也記下沒跑通的事。看看我的 AI 應用、MuJoCo 模擬實驗和部落格搜尋專案，讀一封花園來信。",
+    description: `${profileMotto["zh-TW"]} Hohoo 的 AI 應用、具身智慧實驗和學習筆記。`,
   },
   en: {
-    title: "Hohoo · Developer and AI explorer",
-    description:
-      "I write Java and document what goes wrong. Explore my AI applications, MuJoCo simulations and blog search project, then read a postcard from the garden.",
+    title: "Hohoo · AI applications and embodied AI",
+    description: `${profileMotto.en} Explore Hohoo’s AI applications, embodied AI experiments and learning notes.`,
   },
 };

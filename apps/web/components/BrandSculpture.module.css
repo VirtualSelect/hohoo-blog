@@ -26,8 +26,16 @@
   margin: auto;
   padding: 0;
   isolation: isolate;
+  background: var(--plate) center / 100% 100% no-repeat;
+  transition: background-size 300ms ease;
+
   touch-action: pan-y pinch-zoom;
   cursor: grab;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .figure .stage:hover {
+    background-size: 104% 104%;
+  }
 }
 .stage::before,
 .stage::after {
@@ -62,26 +70,50 @@
 .stage:has(canvas) .poster {
   display: none;
 }
+.figure {
+  --plate: url("/media/hohoo/plate-garden.svg");
+}
 .poster {
   background: var(--frame-garden) center / contain no-repeat;
+}
+:global(html[data-design="space"]) .figure {
+  --plate: url("/media/hohoo/plate-space.svg");
 }
 :global(html[data-design="space"]) .poster {
   background-image: var(--frame-space);
 }
+:global(html[data-design="clear"]) .figure {
+  --plate: url("/media/hohoo/plate-clear.svg");
+}
 :global(html[data-design="clear"]) .poster {
   background-image: var(--frame-clear);
+}
+:global(html[data-design="classic"]) .figure {
+  --plate: url("/media/hohoo/plate-classic.svg");
 }
 :global(html[data-design="classic"]) .poster {
   background-image: var(--frame-classic);
 }
+:global(html[data-design="photo"]) .figure {
+  --plate: url("/media/hohoo/plate-photo.svg");
+}
 :global(html[data-design="photo"]) .poster {
   background-image: var(--frame-photo);
+}
+:global(html[data-design="construct"]) .figure {
+  --plate: url("/media/hohoo/plate-construct.svg");
 }
 :global(html[data-design="construct"]) .poster {
   background-image: var(--frame-construct);
 }
+:global(html[data-design="map"]) .figure {
+  --plate: url("/media/hohoo/plate-map.svg");
+}
 :global(html[data-design="map"]) .poster {
   background-image: var(--frame-map);
+}
+:global(html[data-design="chapters"]) .figure {
+  --plate: url("/media/hohoo/plate-chapters.svg");
 }
 :global(html[data-design="chapters"]) .poster {
   background-image: var(--frame-chapters);
@@ -93,6 +125,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 4px;
   font-size: 13px;
   line-height: 1.45;
@@ -105,6 +138,9 @@
   border-radius: 24px;
 }
 .controls button[aria-label] {
+  border: 1px solid var(--profile-line);
+  margin-inline: 3px;
+  color: var(--profile-ink);
   font-size: 19px;
 }
 .controls button:hover {
@@ -121,5 +157,9 @@
   }
   .controls {
     margin-top: -5px;
+    gap: 0;
+  }
+  .controls button {
+    padding-inline: 6px;
   }
 }

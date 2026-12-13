@@ -1,60 +1,46 @@
 "use client";
-import { useCallback, useMemo, useRef, useState } from "react";
-export default function useRadarArchive(initial, archive) {
-  const [parts, setParts] = useState({});
-  const [status, setStatus] = useState("idle");
-  const cache = useRef(new Map());
-  const requests = useRef(new Map());
-  const load = useCallback(
-    async (all = false) => {
-      const missing = archive.chunks
-        .map((url, index) => ({ url, index }))
-        .filter(({ index }) => !cache.current.has(index));
-      if (!missing.length) return;
-      setStatus("loading");
-      try {
-        await Promise.all(
-          (all ? missing : missing.slice(0, 1)).map(({ url, index }) => {
-            if (!requests.current.has(index))
-              requests.current.set(
-                index,
-                fetch(url)
-                  .then(async (r) => {
-                    if (!r.ok) throw new Error("Archive unavailable");
-                    const data = await r.json();
-                    if (
-                      !Array.isArray(data) ||
-                      data.some((i) => !i.id || !i.publishedAt)
-                    )
-                      throw new Error("Invalid archive");
-                    cache.current.set(index, data);
-                    setParts((value) => ({ ...value, [index]: data }));
-                  })
-                  .finally(() => requests.current.delete(index)),
-              );
-            return requests.current.get(index);
-          }),
-        );
-        setStatus("idle");
-      } catch {
-        setStatus("error");
-      }
-    },
-    [archive],
-  );
-  const items = useMemo(
-    () => [
-      ...initial,
-      ...Object.keys(parts)
-        .sort((a, b) => Number(a) - Number(b))
-        .flatMap((key) => parts[key]),
-    ],
-    [initial, parts],
-  );
+import { useEffect, useState } from "react";
+import { archiveView, validArchiveFile } from "../lib/radar-archive.mjs";
+
+export default function useRadarArchive(initial, archive, options) {
+  const [files, setFiles] = useState({});
+  const [failed, setFailed] = useState(null);
+  const view = archiveView(initial, archive, files, options);
+  const index = files[archive.indexUrl];
+  // A stable request key lets keystrokes that need the same set of files
+  // reuse the in-flight fetch. Switching views cancels obsolete requests.
+  const request = JSON.stringify(view.missing);
+  const waiting = view.missing.length > 0;
+  const error = failed === request;
+
+  useEffect(() => {
+    if (!waiting || error) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    Promise.all(
+      JSON.parse(request).map(async (url) => {
+        const response = await fetch(url, { signal });
+        if (!response.ok) throw new Error("Archive unavailable");
+        const rows = await response.json();
+        if (!validArchiveFile(rows, url, archive, initial, index))
+          throw new Error("Invalid archive");
+        return [url, rows];
+      }),
+    )
+      .then((entries) => {
+        if (!signal.aborted)
+          setFiles((cache) => ({ ...cache, ...Object.fromEntries(entries) }));
+      })
+      .catch(() => {
+        if (!signal.aborted) setFailed(request);
+      });
+    return () => controller.abort();
+  }, [archive, initial, index, request, waiting, error]);
+
   return {
-    items,
-    status,
-    load,
-    complete: Object.keys(parts).length === archive.chunks.length,
+    ...view,
+    waiting,
+    status: error ? "error" : waiting ? "loading" : "idle",
+    retry: () => setFailed(null),
   };
 }

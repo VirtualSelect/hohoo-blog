@@ -2,7 +2,13 @@
 import { useEffect, useRef, useState } from "react";
 import { designThemes } from "../lib/design-themes.mjs";
 
-export default function ThemeWindows({ selectedId, onChoose, t }) {
+export default function ThemeWindows({
+  selectedId,
+  initialProfile,
+  onChoose,
+  t,
+}) {
+  const [profile, setProfile] = useState(initialProfile);
   const initialIndex = Math.max(
     0,
     designThemes.findIndex((item) => item.id === selectedId),
@@ -66,6 +72,26 @@ export default function ThemeWindows({ selectedId, onChoose, t }) {
             )}
           </span>
         </p>
+        <div
+          className="theme-preview-page"
+          role="group"
+          aria-label={t("预览页面", "Preview page", "預覽頁面")}
+        >
+          <button
+            type="button"
+            aria-pressed={profile}
+            onClick={() => setProfile(true)}
+          >
+            {t("个人页", "Profile", "個人頁")}
+          </button>
+          <button
+            type="button"
+            aria-pressed={!profile}
+            onClick={() => setProfile(false)}
+          >
+            {t("博客", "Blog", "部落格")}
+          </button>
+        </div>
         <div>
           <button
             type="button"
@@ -185,10 +211,21 @@ export default function ThemeWindows({ selectedId, onChoose, t }) {
                   <span>↗</span>
                 </span>
                 <img
-                  src={"/media/theme-previews/" + design.id + ".jpg"}
+                  src={
+                    "/media/theme-previews/" +
+                    (profile ? "profile-" : "") +
+                    design.id +
+                    ".jpg"
+                  }
                   alt={
                     t(...design.label) +
-                    t("博客首页预览", " blog home preview", "部落格首頁預覽")
+                    (profile
+                      ? t("个人主页预览", " profile preview", "個人首頁預覽")
+                      : t(
+                          "博客首页预览",
+                          " blog home preview",
+                          "部落格首頁預覽",
+                        ))
                   }
                   width="640"
                   height="425"

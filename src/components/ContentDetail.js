@@ -12,6 +12,7 @@ import ExperimentDesign from "./ExperimentDesign";
 import ContentProvenance, { Freshness } from "./ContentProvenance";
 import { Related, Status, useEnglish } from "./ContentUI";
 import ProjectShowcase from "@lab/components/ProjectShowcase";
+import ProjectReading from "@lab/components/ProjectReading";
 import dynamic from "next/dynamic";
 const ConversationWorkbench = dynamic(
   () => import("@lab/components/ConversationWorkbench"),
@@ -84,6 +85,7 @@ export default function ContentDetail({ entry: e, children }) {
             </>
           )}
         </div>
+        {e.type === "project" && <ProjectReading projectId={e.id} />}
         <ContentProvenance kind={e.provenance} />
         {e.editorialOrigin === "ai-assisted-reference" && (
           <aside className="hh-translation">

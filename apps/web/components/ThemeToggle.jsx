@@ -129,7 +129,7 @@ function applyThemeWithPosition(next, pendingFrame) {
   });
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ picker, onOpen }) {
   const t = useText();
   const { route, locale } = useSite();
   const [selectedId, setSelectedId] = useState("clear");
@@ -144,7 +144,6 @@ export default function ThemeToggle() {
   const pendingThemeFrame = useRef(0);
   const selectedDesign = useRef(null);
   const trigger = useRef(null);
-  const picker = useRef(null);
   const selected =
     designThemes.find((design) => design.id === selectedId) || designThemes[1];
   const previous = designThemes.find(
@@ -258,6 +257,21 @@ export default function ThemeToggle() {
     setSaveError(!saved || !roamingSaved);
   }
 
+  function scheduleDismiss() {
+    clearTimeout(arrivalTimer.current);
+    arrivalTimer.current = window.setTimeout(() => setArrival(null), 6000);
+  }
+  function dismissArrival() {
+    clearTimeout(arrivalTimer.current);
+    setArrival(null);
+    trigger.current?.focus({ preventScroll: true });
+  }
+  function escapeArrival(event) {
+    if (arrival && event.key === "Escape") {
+      event.preventDefault();
+      dismissArrival();
+    }
+  }
   function chooseDesign(design) {
     const currentId = selectedDesign.current || selectedId;
     const nextRoaming = recordDesignVisit(
@@ -275,7 +289,7 @@ export default function ThemeToggle() {
     setArrival(null);
     if (currentId !== design.id) {
       setArrival({ design, previousId: currentId });
-      arrivalTimer.current = window.setTimeout(() => setArrival(null), 8000);
+      scheduleDismiss();
     }
   }
 
@@ -299,12 +313,17 @@ export default function ThemeToggle() {
         ref={trigger}
         type="button"
         className="theme-toggle"
+        data-arrived={arrival ? "" : undefined}
         aria-label={label}
         aria-haspopup="dialog"
         aria-controls="design-picker"
         aria-expanded={open}
         title={selected.code + " · " + t(...selected.label) + " · " + label}
+        onKeyDown={escapeArrival}
         onClick={() => {
+          onOpen();
+          clearTimeout(arrivalTimer.current);
+          setArrival(null);
           picker.current?.showModal();
           setOpen(true);
         }}
@@ -379,6 +398,7 @@ export default function ThemeToggle() {
           </p>
           {open && (
             <ThemeWindows
+              initialProfile={route === ""}
               selectedId={selectedId}
               onChoose={chooseDesign}
               t={t}
@@ -482,21 +502,52 @@ export default function ThemeToggle() {
           </p>
         </div>
       </dialog>
+      <span className="sr-only" role="status">
+        {arrival &&
+          t("已切换至", "Switched to", "已切換至") +
+            " " +
+            t(...arrival.design.label)}
+      </span>
       {arrival && !open && (
-        <div className="theme-roaming-arrival">
-          <span role="status">
-            {t("已到达", "Now in", "已到達")} {arrival.design.code} ·{" "}
-            {t(...arrival.design.shortLabel)}
+        <div
+          className="theme-roaming-arrival"
+          onKeyDown={escapeArrival}
+          onFocus={() => clearTimeout(arrivalTimer.current)}
+          onBlur={(event) => {
+            if (
+              !event.currentTarget.contains(event.relatedTarget) &&
+              !event.currentTarget.matches(":hover")
+            )
+              scheduleDismiss();
+          }}
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse")
+              clearTimeout(arrivalTimer.current);
+          }}
+          onPointerLeave={(event) => {
+            if (!event.currentTarget.contains(document.activeElement))
+              scheduleDismiss();
+          }}
+        >
+          <span aria-hidden="true">
+            {arrival.design.code} · {t(...arrival.design.shortLabel)}
           </span>
           <button
             type="button"
-            onClick={() =>
+            title={t("撤销", "Undo", "復原")}
+            aria-label={t(
+              "撤销，返回上一主题",
+              "Undo, return to previous theme",
+              "復原，返回上一主題",
+            )}
+            onClick={() => {
+              dismissArrival();
               chooseDesign(
                 designThemes.find((design) => design.id === arrival.previousId),
-              )
-            }
+              );
+            }}
           >
-            {t("返回上一主题", "Return to previous theme", "返回上一主題")} ↶
+            ↶ <span>{t("撤销", "Undo", "復原")}</span>
           </button>
           <button
             type="button"
@@ -505,10 +556,7 @@ export default function ThemeToggle() {
               "Dismiss theme notice",
               "關閉切換提示",
             )}
-            onClick={() => {
-              clearTimeout(arrivalTimer.current);
-              setArrival(null);
-            }}
+            onClick={dismissArrival}
           >
             ×
           </button>

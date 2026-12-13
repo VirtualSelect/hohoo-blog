@@ -17,6 +17,35 @@ import {
   ChapterTabs,
 } from "./HomeConcepts";
 
+// Four presentations share the same research selection. Move focus inside
+// the visible group only. Enter/Space commits a choice to browser history.
+function focusDirection(event) {
+  const { target, key, altKey, ctrlKey, metaKey, shiftKey } = event;
+  if (
+    altKey ||
+    ctrlKey ||
+    metaKey ||
+    shiftKey ||
+    !target.matches('button[aria-controls="atlas-feature"]')
+  )
+    return;
+  const group = target.closest('[role="group"]');
+  if (!group) return;
+  const options = Array.from(
+    group.querySelectorAll('button[aria-controls="atlas-feature"]'),
+  );
+  const index = options.indexOf(target);
+  const next = {
+    ArrowLeft: index - 1,
+    ArrowRight: index + 1,
+    Home: 0,
+    End: options.length - 1,
+  }[key];
+  if (typeof next !== "number") return;
+  event.preventDefault();
+  options[(next + options.length) % options.length].focus();
+}
+
 export default function Home() {
   const { globalData } = useSite(),
     t = useText();
@@ -43,7 +72,7 @@ export default function Home() {
   }));
   return (
     <main>
-      <div className="atlas-home">
+      <div className="atlas-home" onKeyDown={focusDirection}>
         <section className="atlas-hero" aria-labelledby="atlas-title">
           <div className="atlas-classic-masthead">
             <span>
@@ -213,7 +242,11 @@ export default function Home() {
                   <p className="atlas-eyebrow">
                     {t(activeTrack.title, activeTrack.en, activeTrack.titleTw)}
                   </p>
-                  <h3 id="atlas-feature-title">
+                  <h3
+                    id="atlas-feature-title"
+                    aria-live="polite"
+                    aria-atomic="true"
+                  >
                     {featured.title}
                     <span aria-hidden="true"> ↗</span>
                   </h3>

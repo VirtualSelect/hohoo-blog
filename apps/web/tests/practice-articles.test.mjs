@@ -2,8 +2,47 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import localization from "../../../src/utils/localization.cjs";
+import { pageGlobalData } from "../lib/client-content.ts";
+import { profileWorks } from "../lib/profile.ts";
 
 for (const locale of ["zh-CN", "zh-TW", "en"]) {
+  test(`${locale}: project details retain featured reading and MuJoCo evidence`, () => {
+    const data = JSON.parse(
+      fs.readFileSync(new URL(`../generated/${locale}.json`, import.meta.url)),
+    );
+    const entries = data.globalData["content-index"].entries;
+    const prefix = locale === "zh-CN" ? "/" : "/" + locale + "/";
+    for (const { projectId, articleId, kind } of profileWorks) {
+      const project = entries.find((e) => e.id === projectId);
+      const route = project.href.slice(prefix.length);
+      const detail = pageGlobalData(data.globalData, locale, route, null)[
+        "content-index"
+      ].entries;
+      const selected = detail.find((e) => e.id === articleId);
+      assert.ok(project.related.includes(articleId));
+      assert.ok(selected.related.includes(projectId));
+      assert.ok(selected.href.startsWith(prefix + "docs/"));
+      assert.equal(selected.status, "published");
+      if (kind !== "motion") continue;
+      for (const id of [
+        "doc:embodied-ai/mujoco-dropout-braking",
+        "lab:planar-reliability",
+      ]) {
+        const related = detail.find((e) => e.id === id);
+        assert.ok(related.href.startsWith(prefix));
+        assert.notEqual(related.translationStatus, "MISSING");
+        assert.ok(
+          [...selected.related, ...selected.prerequisites].includes(id),
+        );
+        assert.ok(related.related.includes(projectId));
+      }
+      const article = data.documents.find(
+        (d) => d.route === selected.href.slice(prefix.length),
+      );
+      assert.match(article.html, /id="reproduce"/);
+    }
+  });
+
   test(`${locale}: practice articles connect translated reading, code and recorded media`, () => {
     const data = JSON.parse(
       fs.readFileSync(new URL(`../generated/${locale}.json`, import.meta.url)),

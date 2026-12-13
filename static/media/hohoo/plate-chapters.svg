@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+  <defs>
+    <g id="corner" stroke="#af8751">
+      <path d="M0 81V0H81M9 80V9H80 M0 56C44 59 61 20 18 18C15 46 42 57 58 0"/>
+      <path d="M18 19Q24 43 42 42Q42 24 18 19" fill="#be9963"/>
+      <path d="M0 65l5 7-5 7-5-7ZM65 0l7 5 7-5-7-5Z" fill="#9e753d"/>
+    </g>
+  </defs>
+  <rect x="94" y="69" width="452" height="402" fill="#f6eddb" opacity=".67"/>
+  <path d="M94 69H546V471H94ZM103 78H537V462H103Z" stroke="#ad8047" opacity=".56"/>
+  <ellipse cx="320" cy="270" rx="184" ry="227" stroke="#a57b47" opacity=".6"/>
+  <ellipse cx="320" cy="270" rx="178" ry="221" stroke="#a57b47" opacity=".75" stroke-dasharray="2 5"/>
+  <use href="#corner" x="94" y="69"/>
+  <use href="#corner" transform="translate(546 69) scale(-1 1)"/>
+  <use href="#corner" transform="translate(546 471) scale(-1 -1)"/>
+  <use href="#corner" transform="translate(94 471) scale(1 -1)"/>
+  <path d="M184 69V47H148V69" fill="#682130"/>
+  <path d="M148 52h36v76l-18-14-18 14Z" fill="#8d283b"/>
+  <path d="M151 52v69l15-11 15 11V52" stroke="#d8b978"/>
+</svg>

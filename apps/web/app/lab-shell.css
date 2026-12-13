@@ -659,41 +659,89 @@ html[data-theme="dark"] .lab-shell #main-nav [aria-current="page"] {
     padding-inline: 2px;
   }
 }
+/* Keep keyboard-focused links above the dock, including the work panels. */
+@media (min-height: 501px) {
+  :root[data-design="space"] {
+    scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+  @media (max-width: 900px) {
+    :root:is([data-design="clear"], [data-design="classic"]) {
+      scroll-padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+}
 /* On a short landscape screen the floating dock would sit over the
-   sculpture and its controls. Keep it in the header's reading order. */
+   sculpture and blog links. Keep it in the header's reading order. */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) {
-  :root:has(.lab-shell[data-page="home"]) {
+  :root:has(.lab-shell:is([data-page="home"], [data-page="explore"])) {
     scroll-padding-top: 12px;
   }
-  :root[data-design] .lab-shell[data-page="home"] .site-header {
+  :root[data-design]
+    .lab-shell:is([data-page="home"], [data-page="explore"])
+    .site-header {
     position: relative;
   }
   :root[data-design="space"],
   :root:is([data-design="clear"], [data-design="classic"]) {
     @media (max-width: 900px) {
-      .lab-shell[data-page="home"] .site-header {
+      .lab-shell:is([data-page="home"], [data-page="explore"]) .site-header {
         flex-wrap: wrap;
         height: auto;
         gap: 4px 12px;
         padding-block: 6px;
       }
     }
-    .lab-shell[data-page="home"] #main-nav {
+    .lab-shell:is([data-page="home"], [data-page="explore"]) #main-nav {
       position: static;
       transform: none;
       margin-inline: auto;
       height: auto;
       padding: 3px;
     }
-    .lab-shell[data-page="home"] #main-nav a {
+    .lab-shell:is([data-page="home"], [data-page="explore"]) #main-nav a {
       min-height: 44px;
     }
     @media (max-width: 790px) {
-      .lab-shell[data-page="home"] #main-nav {
+      .lab-shell:is([data-page="home"], [data-page="explore"]) #main-nav {
         order: 1;
         flex-basis: 100%;
         max-width: none;
       }
     }
+  }
+}
+
+/* Let the compact reading layout start with its contents instead of an
+   overlapping dock on small screens. The book, gallery and map own their headers. */
+@media (max-width: 600px) and (min-height: 501px) {
+  :root[data-design="clear"]:has(.lab-shell[data-page="explore"]) {
+    --atlas-dock-space: 0px;
+    scroll-padding-top: 136px;
+    scroll-padding-bottom: 0;
+  }
+  :root[data-design="clear"] .lab-shell[data-page="explore"] .site-header {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 8px 0;
+    gap: 6px;
+  }
+  :root[data-design="clear"] .lab-shell[data-page="explore"] #main-nav {
+    position: static;
+    transform: none;
+    order: 1;
+    flex-basis: 100%;
+    max-width: none;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  :root[data-design="clear"] .lab-shell[data-page="explore"] #main-nav a {
+    min-height: 44px;
+    font-size: 11px;
+  }
+  :root[data-design="clear"] .lab-shell[data-page="explore"] #main-nav svg {
+    display: none;
   }
 }

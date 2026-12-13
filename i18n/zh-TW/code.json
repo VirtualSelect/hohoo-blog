@@ -1,6 +1,6 @@
 {
   "home.intro": {
-    "message": "從 Java 到 AI。邊學、邊實驗、邊實作。"
+    "message": "讓好奇心，變成作品。"
   },
   "home.hello": {
     "message": "你好，我是 Hohoo."
@@ -93,13 +93,13 @@
     "message": "關於 Hohoo"
   },
   "ui.b2830b25e0": {
-    "message": "Hohoo：從 Java 到 AI，公開學習、實驗與實作。"
+    "message": "Hohoo 的 AI 學習筆記、專案和可重現的實驗。"
   },
   "ui.d22f242c15": {
     "message": "你好，我是 Hohoo。"
   },
   "ui.6aba6b62c2": {
-    "message": "平常主要寫 Java，喜歡把感興趣的想法做出來。最近更關注 AI 應用，也開始閱讀大型語言模型與具身智慧的資料。"
+    "message": "我開發 AI 應用，研究大型語言模型的對話記憶與檢索，也在 MuJoCo 裡探索具身智慧。"
   },
   "ui.9282b6e323": {
     "message": "這裡記錄遇到的問題、查閱的資料和嘗試的方法。區分資料、計畫與已驗證的結論，也保留尚未解答的問題。"
@@ -300,7 +300,7 @@
     "message": "拖曳或以方向鍵旋轉，空白鍵撥散，R 重設。"
   },
   "ui.31c778eb3b": {
-    "message": "從 Java 到 AI，把好奇心變成實作。"
+    "message": "讓好奇心，變成作品。"
   },
   "ui.e28092170e": {
     "message": "撥散"

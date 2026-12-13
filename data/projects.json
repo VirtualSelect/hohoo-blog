@@ -539,7 +539,7 @@
     "domain": "embodied-ai",
     "status": "experiment",
     "date": "2026-09-28",
-    "updated": "2026-10-11",
+    "updated": "2026-12-12",
     "featured": false,
     "stack": [
       "Python 3.12",
@@ -580,14 +580,16 @@
       "doc:embodied-ai/mujoco-controller-holdout",
       "doc:embodied-ai/mujoco-stale-force",
       "doc:embodied-ai/mujoco-mass-transfer",
+      "doc:embodied-ai/mujoco-dropout-braking",
+      "doc:embodied-ai/mujoco-sustained-stopping",
       "lab:planar-reliability"
     ],
     "sections": [
       {
         "heading": "Overview",
-        "zh": "十四轮 MuJoCo 教学实验，从拾取偏移到阶段恢复与完成资格，记录物理结果、执行状态和证据有效期。",
-        "en": "Fourteen MuJoCo teaching studies from pickup bias to phase-aware recovery and qualified completion, retaining physical outcomes, execution state and evidence validity.",
-        "tw": "十四輪 MuJoCo 教學實驗，從拾取偏移到階段恢復與完成資格，記錄物理結果、執行狀態和證據有效期。"
+        "zh": "抓取放置系列用十四轮实验区分物体落位与任务完成。二维力控系列追踪观测失联后的滑块，分别测量首次停稳、再次越阈和低速滑行距离。",
+        "en": "Fourteen pick-and-place studies distinguish physical placement from task completion. The planar control studies track a slider after feedback drops out, measuring the first stop, later speed threshold crossings and low-speed drift.",
+        "tw": "抓取放置系列用十四輪實驗區分物體落位與任務完成。二維力控系列追蹤觀測失聯後的滑塊，分別測量首次停穩、再次越閾和低速滑行距離。"
       },
       {
         "heading": "Goal",
@@ -609,9 +611,9 @@
       },
       {
         "heading": "Limitations",
-        "zh": "观测来自仿真真值，使用同一时钟；恢复仅限通信重新有效且仍抓住物体。没有重抓取、视觉、ROS2桥接、学习策略或真机验证，完整M4/M5仍未完成。",
-        "en": "Privileged simulation observations and one clock. Recovery requires renewed communication and a retained grasp. No regrasp, vision, ROS2 bridge, learned policy or physical validation; M4/M5 remain incomplete.",
-        "tw": "觀測來自模擬真值與同一時鐘；恢復僅限通訊重新有效且仍抓住物體。沒有重抓取、視覺、ROS2橋接、學習策略或實機驗證，完整M4/M5未完成。"
+        "zh": "抓取实验使用仿真真值和同一时钟，恢复要求通信重新有效且仍抓住物体。持续停稳实验采用已知质量的无摩擦模型和带噪速度观测。两组都未经真机验证，尚未实现重抓取、视觉、ROS2 桥接或学习策略。",
+        "en": "Pick-and-place uses simulation ground truth and a shared clock. Recovery requires restored communication and a retained grasp. The sustained stopping study uses a frictionless model with known mass and noisy speed measurements. Neither setup has been tested on hardware. Regrasping, vision, a ROS2 bridge and learned policies are outside these studies.",
+        "tw": "抓取實驗使用模擬真值和同一時鐘，恢復要求通訊重新有效且仍抓住物體。持續停穩實驗採用已知質量的無摩擦模型和帶雜訊的速度觀測。兩組都未經實機驗證，尚未實作重新抓取、視覺、ROS2 橋接或學習策略。"
       }
     ],
     "resources": [

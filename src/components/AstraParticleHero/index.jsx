@@ -327,10 +327,9 @@ export default function AstraParticleHero({
               {t(
                 translate({
                   id: "ui.31c778eb3b",
-                  message:
-                    "\u4ECE Java \u5230 AI\uFF0C\u628A\u597D\u5947\u5FC3\u53D8\u6210\u5B9E\u8DF5\u3002",
+                  message: "让好奇心，变成作品。",
                 }),
-                "From Java to AI. Turning curiosity into practice.",
+                "Turn curiosity into something useful.",
               )}
             </p>
             <div className={styles.controls}>

@@ -39,3 +39,6 @@ export function readSearchDraft(locale) {
 export function rememberSearchDraft(locale, draft) {
   return browserMemory()?.remember(locale, draft) || false;
 }
+export function clearSearchDraft() {
+  memory = undefined;
+}

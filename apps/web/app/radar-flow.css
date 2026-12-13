@@ -410,6 +410,28 @@
   align-items: center;
   min-height: 44px;
 }
+.flow-date-note {
+  margin: 0 22px 12px;
+  font-size: 12px;
+  color: var(--blog-muted);
+}
+.flow-practice-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-height: 44px;
+  padding: 12px 0;
+  margin-inline: 22px;
+  border-top: 1px solid var(--hh-border);
+  color: var(--hh-accent);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.flow-practice-link span {
+  font: 11px/1.6 var(--hh-base-font-family-monospace);
+  color: var(--blog-muted);
+}
 .flow-more {
   display: block;
   margin: 28px auto 0;
@@ -567,15 +589,32 @@
   padding: 12px 28px;
 }
 .flow-method {
-  margin-top: 36px;
-  border-top: 1px solid var(--hh-border);
   font-size: 12px;
   color: var(--blog-muted);
+}
+.flow-method[open] {
+  border-bottom: 1px solid var(--hh-border);
+  margin-bottom: 16px;
 }
 .flow-method > summary {
   cursor: pointer;
   min-height: 48px;
   padding-block: 16px;
+}
+.flow-method > summary > span:first-child {
+  color: var(--hh-accent);
+}
+.flow-method > summary > span:first-child::after {
+  content: " ＋";
+}
+.flow-method[open] > summary > span:first-child::after {
+  content: " −";
+}
+.flow-method a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hh-accent);
 }
 .flow-method p {
   max-width: 760px;
@@ -636,6 +675,22 @@
   }
 }
 @media (max-width: 600px) {
+  .flow-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+  .flow-sections > :is(button, a) {
+    font-size: 14px;
+    justify-content: center;
+  }
+  @media (min-width: 375px) {
+    .flow-sections:lang(zh) {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+  }
   .radar-flow {
     padding: 28px 20px 40px;
   }
@@ -695,7 +750,9 @@
   .flow-card > button > strong {
     font-size: 20px;
   }
-  .flow-card-foot {
+  .flow-card-foot,
+  .flow-practice-link,
+  .flow-date-note {
     margin-inline: 18px;
   }
   .flow-focusbar {

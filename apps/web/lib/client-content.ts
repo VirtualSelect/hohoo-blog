@@ -3,6 +3,8 @@ import type { ClientDocument, RadarSignal } from "./site-types";
 import { writingEntries } from "../../../src/utils/localization.cjs";
 import tracks from "../../../data/learning-paths.json" with { type: "json" };
 import { isoWeek } from "../../../src/utils/radar.cjs";
+import { firstPageSize } from "./radar-archive.mjs";
+import { selectedHomeArticle } from "./home-selection.mjs";
 import { postcardId, profileWorks } from "./profile.ts";
 
 // Translator notes belong in source files, not in every HTML/Flight payload.
@@ -115,7 +117,12 @@ export function pageGlobalData(
   const radar = route === "radar" || route.startsWith("radar/weekly");
   const about = route === "about";
   if (
-    (!document && !detail && !radar && !about && route !== "") ||
+    (!document &&
+      !detail &&
+      !radar &&
+      !about &&
+      route !== "" &&
+      route !== "explore") ||
     document?.frontMatter.landing
   )
     return compact;
@@ -133,6 +140,18 @@ export function pageGlobalData(
       )
     : undefined;
   const readingSteps = new Set(readingTrack?.steps.map((step) => step.id));
+  if (route === "explore") {
+    // Home needs the latest writing plus every switchable direction, not
+    // the full directory, activity feed or unrelated learning paths.
+    for (const { domain } of tracks) {
+      const article = selectedHomeArticle(entries, domain);
+      if (article) selected.add(article.id);
+    }
+    for (const type of ["project", "lab"]) {
+      const example = entries.find((entry) => entry.type === type);
+      if (example) selected.add(example.id);
+    }
+  }
   if (route === "") {
     selected.add(postcardId);
     for (const work of profileWorks) {
@@ -167,6 +186,14 @@ export function pageGlobalData(
     for (const id of step?.followUps || []) selected.add(id);
   }
   return {
+    ...(route === "" && {
+      resumeLinks: Object.fromEntries(
+        compact["learning-index"].entries.map(({ stepId, permalink }) => [
+          stepId,
+          permalink,
+        ]),
+      ),
+    }),
     "content-index": {
       entries: entries.filter(
         (entry) =>
@@ -231,5 +258,5 @@ export function pageSignals(
       .filter((item) => item.category === route.split("/")[1])
       .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
       .slice(0, 3);
-  return route === "radar" ? items.slice(0, 12) : [];
+  return route === "radar" ? items.slice(0, firstPageSize) : [];
 }

@@ -2,12 +2,27 @@
 import registry from "@site/data/radar-practice.json";
 import { useSite } from "../runtime/context";
 import { useText } from "./Shell";
-export default function RadarPractice({ id, expanded = false }) {
+
+export const practiceIds = new Set(registry.map((entry) => entry.signalId));
+
+export default function RadarPractice({
+  id,
+  expanded = false,
+  compact = false,
+}) {
   const t = useText(),
     { locale } = useSite(),
     item = registry.find((r) => r.signalId === id);
   if (!item) return null;
   const language = locale === "en" ? 1 : locale === "zh-TW" ? 2 : 0;
+  const href = (locale === "zh-CN" ? "" : "/" + locale) + item.href;
+  if (compact)
+    return (
+      <a className="flow-practice-link" href={href}>
+        <span>{t("本站实践", "In practice", "本站實踐")}</span>
+        {item.label[language]} →
+      </a>
+    );
   return (
     <details open={expanded}>
       <summary>
@@ -15,18 +30,15 @@ export default function RadarPractice({ id, expanded = false }) {
       </summary>
       <p>{item.question[language]}</p>
       <p>
-        <a
-          className="radar-practice-link"
-          href={(locale === "zh-CN" ? "" : "/" + locale) + item.href}
-        >
+        <a className="radar-practice-link" href={href}>
           {item.label[language]} →
         </a>
       </p>
       <p className="hh-meta">
         {t(
-          "预设阅读问题，不是已验证结论，也不是作者个人评价。请保留原文中的实验限制。",
-          "A prepared reading question, not a verified conclusion or personal take. Preserve the source’s experimental limitations.",
-          "預設閱讀問題，不是已驗證結論，也不是作者個人評價。請保留原文中的實驗限制。",
+          "阅读问题仅用于对照。实验范围与限制见站内原文。",
+          "Use this question for comparison. See the linked article for the scope and limits of the work.",
+          "閱讀問題僅供對照。實驗範圍與限制見站內原文。",
         )}
       </p>
     </details>

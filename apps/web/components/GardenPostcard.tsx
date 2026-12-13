@@ -92,16 +92,16 @@ export default function GardenPostcard({ letter }: { letter: ContentEntry }) {
             </h3>
             <p>
               {t(
-                "我平时写 Java，空下来就爱折腾。很久以前，我搭好了第一个博客，却没写下去。",
-                "I write Java and tinker in my spare time. Years ago, I built my first blog, then left it untouched.",
-                "我平時寫 Java，空下來就愛動手試試。很久以前，我架好了第一個部落格，卻沒寫下去。",
+                "很久以前，我搭好了第一个博客，却没写下去。现在，我一边学 AI，一边在这里记下实验里的发现和疑问。",
+                "Years ago, I started a blog and let it go quiet. Now I use it to share what my AI experiments teach me and the questions they leave open.",
+                "很久以前，我架好了第一個部落格，卻沒寫下去。現在，我一邊學 AI，一邊在這裡記下實驗中的發現和疑問。",
               )}
             </p>
             <p>
               {t(
-                "后来，我给自己留了一句话。",
+                "重新开始时，我给自己留了一句话。",
                 "When I started again, I left myself a note.",
-                "後來，我給自己留了一句話。",
+                "重新開始時，我給自己留了一句話。",
               )}
             </p>
             <strong>

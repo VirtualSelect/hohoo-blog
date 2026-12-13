@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { profileFocus } from "./profile.ts";
 
 export const brandIcons: Metadata["icons"] = {
   icon: [
@@ -28,5 +29,5 @@ export const profileShareImage = {
   url: "/media/hohoo/profile-share.png",
   width: 1200,
   height: 630,
-  alt: "Hohoo · Java developer / AI explorer",
+  alt: `Hohoo · ${profileFocus}`,
 };

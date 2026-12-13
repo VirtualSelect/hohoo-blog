@@ -1,5 +1,5 @@
 .trace {
-  --curve: #155f94;
+  --curve: var(--profile-accent);
   --limit: #a64614;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -180,4 +180,42 @@
   .legend span::before {
     width: 12px;
   }
+}
+
+.records {
+  margin: 20px 0 0;
+  border-top: 1px solid var(--profile-line);
+}
+.records div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--profile-line);
+}
+.records dt {
+  font-size: 14px;
+  color: var(--profile-muted);
+}
+.records dd {
+  font: 500 clamp(14px, 1.3vw, 19px) / 1.4 var(--hh-base-font-family-monospace);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.records dd[lang="zh-CN"] {
+  font: 500 clamp(21px, 2vw, 28px) / 1.5 var(--profile-title);
+  letter-spacing: 0.16em;
+}
+.records mark {
+  background: var(--profile-ink);
+  color: var(--profile-bg);
+  padding: 3px 0;
+}
+.explanation {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 18px 0 0;
+  min-height: 4em;
 }

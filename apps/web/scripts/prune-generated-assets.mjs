@@ -45,6 +45,9 @@ export function pruneGeneratedAssets(app = defaultApp) {
         ? [["search", manifest.sectionSearchUrl]]
         : []),
       ...manifest.radarArchive.chunks.map((url) => ["radar-data", url]),
+      ...(manifest.radarArchive.indexUrl
+        ? [["radar-data", manifest.radarArchive.indexUrl]]
+        : []),
       ...(manifest.radarArchive.contentAssets || []).map((url) => [
         "radar-content",
         url,

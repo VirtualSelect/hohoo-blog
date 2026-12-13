@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { radarDateTime } from "@site/src/utils/radar-date.mjs";
+import { sourceArticleUrl } from "@site/src/utils/radar-content.mjs";
 import { localizedNews } from "@site/src/utils/news-locale.mjs";
 import { domains } from "@site/src/utils/radar.cjs";
 import { uiLabel } from "@site/src/utils/ui-labels";
@@ -8,7 +9,6 @@ import RadarItem from "@site/src/components/RadarItem";
 import { useNewsReading } from "@site/src/components/ReadingActions";
 import {
   readRadarDesk,
-  deskSignals,
   radarDeskUrl,
   signalFromHash,
 } from "../lib/radar-desk.mjs";
@@ -23,6 +23,8 @@ import { useSite } from "../runtime/context";
 import Link from "../runtime/Link";
 import { useText } from "./Shell";
 import useRadarArchive from "./useRadarArchive";
+import RadarPractice, { practiceIds } from "./RadarPractice";
+import { firstPageSize } from "../lib/radar-archive.mjs";
 
 const defaults = {
   query: "",
@@ -35,46 +37,36 @@ export default function Radar() {
   const { items: initial, radarArchive, locale } = useSite();
   const t = useText();
   const reading = useNewsReading();
-  const { items, status, load, complete } = useRadarArchive(
-    initial,
-    radarArchive,
-  );
   const [filters, setFilters] = useState(defaults);
   const [collectionView, setCollectionView] = useState("news");
   const [selectedId, setSelectedId] = useState(null);
   const [readerOpen, setReaderOpen] = useState(false);
-  const [limit, setLimit] = useState(12);
+  const [limit, setLimit] = useState(firstPageSize);
   const listFocus = useRef(null),
     reader = useRef(null),
     pendingMore = useRef(false),
     returnFocus = useRef(null),
     opener = useRef(null),
     browseScroll = useRef(0);
-  const matched = deskSignals(items, filters, reading);
-  const filtered =
-    collectionView === "milestones" ? matched.filter(milestoneType) : matched;
-  const selected = selectedId ? items.find((i) => i.id === selectedId) : null;
-  const selectedIndex = filtered.findIndex((i) => i.id === selectedId);
-  const outsideResults = selected && selectedIndex === -1;
   const active =
     filters.query ||
     filters.domain !== "all" ||
     filters.source !== "all" ||
     filters.inbox !== "all" ||
     filters.order !== "latest";
-  const waiting =
-    !complete &&
-    Boolean(
-      active ||
-        collectionView === "milestones" ||
-        (selectedId && !items.some((i) => i.id === selectedId)),
-    );
+  const { filtered, selected, visible, resultCount, status, retry, waiting } =
+    useRadarArchive(initial, radarArchive, {
+      active,
+      filters,
+      reading,
+      collection: collectionView,
+      practiceIds,
+      selectedId,
+      limit,
+    });
+  const selectedIndex = filtered.findIndex((i) => i.id === selectedId);
+  const outsideResults = selected && selectedIndex === -1;
   const sources = radarArchive.sources;
-  const visible = filtered.slice(0, limit);
-  const resultCount =
-    active || collectionView === "milestones"
-      ? filtered.length
-      : radarArchive.total;
 
   useEffect(() => {
     function restore() {
@@ -100,18 +92,12 @@ export default function Radar() {
     };
   }, [sources]);
   useEffect(() => {
-    if (waiting && status === "idle") void load(true);
-  }, [waiting, status, load]);
-  useEffect(() => {
-    if (selectedIndex >= limit) setLimit(selectedIndex + 1);
-  }, [selectedIndex, limit]);
-  useEffect(() => {
     if (!readerOpen) return;
     reader.current?.focus({ preventScroll: true });
     reader.current?.scrollIntoView({ block: "start", behavior: "instant" });
   }, [selected?.id, readerOpen]);
   useEffect(() => {
-    if (readerOpen || !returnFocus.current) return;
+    if (readerOpen || waiting || !returnFocus.current) return;
     const target =
       listFocus.current?.querySelector(
         `[data-signal="${returnFocus.current}"]`,
@@ -119,7 +105,7 @@ export default function Radar() {
     target?.focus({ preventScroll: true });
     window.scrollTo({ top: browseScroll.current, behavior: "instant" });
     returnFocus.current = null;
-  }, [readerOpen]);
+  }, [readerOpen, waiting]);
   useEffect(() => {
     if (!pendingMore.current || status === "loading") return;
     pendingMore.current = false;
@@ -132,7 +118,7 @@ export default function Radar() {
     setFilters(value);
     setSelectedId(null);
     setReaderOpen(false);
-    setLimit(12);
+    setLimit(firstPageSize);
     opener.current = null;
     returnFocus.current = null;
     const url = radarDeskUrl(location.href, value);
@@ -166,22 +152,23 @@ export default function Radar() {
     );
   }
   function move(direction) {
+    if (waiting) return;
     open(adjacentSignal(filtered, selectedId, direction), true);
   }
   function chooseCollection(value) {
     setCollectionView(value);
     setReaderOpen(false);
     setSelectedId(null);
-    setLimit(12);
+    setLimit(firstPageSize);
     opener.current = null;
     returnFocus.current = null;
     const url = new URL(location.href);
     url.hash = "";
-    if (value === "milestones") url.searchParams.set("section", value);
+    if (value !== "news") url.searchParams.set("section", value);
     else url.searchParams.delete("section");
     history.pushState(history.state, "", url.pathname + url.search);
   }
-  const more = !complete || filtered.length > limit;
+  const more = resultCount > limit;
   return (
     <main
       className="radar-flow"
@@ -234,6 +221,12 @@ export default function Radar() {
         >
           {t("AI 大事记", "AI milestones", "AI 大事記")}
         </button>
+        <button
+          aria-pressed={collectionView === "practice"}
+          onClick={() => chooseCollection("practice")}
+        >
+          {t("本站实践", "In practice", "本站實踐")}
+        </button>
         <Link to="/radar/weekly">
           {t("每周回顾", "Weekly archive", "每週回顧")} ↗
         </Link>
@@ -241,29 +234,77 @@ export default function Radar() {
       {collectionView === "milestones" && (
         <p className="flow-collection-note">
           {t(
-            "模型发布、开源与工具更新。依据标题规则归类，按 AIHOT 发布日期整理，原始事件日期见详情。",
-            "Model releases, open source and tool updates, grouped by title rules and AIHOT publication date. See each record for original event dates.",
-            "模型發佈、開源與工具更新。依標題規則歸類，按 AIHOT 發佈日期整理，原始事件日期見詳情。",
+            "按来源标题筛选模型、工具和具身技术发布。分组日期取自 AIHOT，原公告日期单独标注。",
+            "Model, tool and robotics releases selected by source headline. Groups use AIHOT dates. Each entry shows the original announcement date when known.",
+            "依來源標題篩選模型、工具和具身技術發佈。分組日期取自 AIHOT，原公告日期另行標示。",
           )}
         </p>
       )}
-      <div className="flow-caption">
-        <span>
+      {collectionView === "practice" && (
+        <p className="flow-collection-note">
           {t(
-            "外部资讯 · 保留出处",
-            "EXTERNAL NEWS · SOURCES INCLUDED",
-            "外部資訊 · 保留出處",
+            "从一条外部资讯出发，对照本站已有的代码、实验和反例。打开资讯可查看具体的阅读问题。",
+            "Explore related code, experiments and counterexamples from this site. Open a signal for a question to investigate.",
+            "從一則外部資訊出發，對照本站既有的程式碼、實驗與反例。開啟資訊可查看具體的閱讀問題。",
           )}
-        </span>
-        {radarArchive.lastCollected && (
+        </p>
+      )}
+      <details className="flow-method">
+        <summary className="flow-caption">
           <span>
-            {t("最近收录", "Latest addition", "最近收錄")}{" "}
-            <time dateTime={radarArchive.lastCollected}>
-              {radarDateTime(radarArchive.lastCollected)} UTC+8
-            </time>
+            {t(
+              "外部资讯 · 收录说明",
+              "External news · Collection details",
+              "外部資訊 · 收錄說明",
+            )}
           </span>
+          {radarArchive.lastCollected && (
+            <span>
+              {t("最近收录", "Latest addition", "最近收錄")}{" "}
+              <time dateTime={radarArchive.lastCollected}>
+                {radarDateTime(radarArchive.lastCollected)} UTC+8
+              </time>
+            </span>
+          )}
+        </summary>
+        {radarArchive.snapshot.latestFeedPublishedAt && (
+          <p>
+            {t(
+              "已收录资讯中最近的 AIHOT 发布时间",
+              "Latest AIHOT publication in this archive",
+              "已收錄資訊中最近的 AIHOT 發佈時間",
+            )}{" "}
+            <time dateTime={radarArchive.snapshot.latestFeedPublishedAt}>
+              {radarDateTime(radarArchive.snapshot.latestFeedPublishedAt)} UTC+8
+            </time>
+          </p>
         )}
-      </div>
+        <p>
+          {t(
+            `“最近收录”记录本站新增条目的时间。每日按 UTC 最多收录 ${radarArchive.snapshot.dailyLimit} 条。相关性筛选与去重后可能没有新增。请在采集运行记录中查看来源检查、跳过或失败的情况。`,
+            `“Latest addition” shows when new records entered this archive. We accept up to ${radarArchive.snapshot.dailyLimit} items per UTC day. Filtering and deduplication can leave no new items. See collection runs for source checks, skipped runs and failures.`,
+            `「最近收錄」記錄本站新增條目的時間。每日依 UTC 最多收錄 ${radarArchive.snapshot.dailyLimit} 條。相關性篩選與去重後可能沒有新增。請在採集執行紀錄中查看來源檢查、跳過或失敗的情況。`,
+          )}
+        </p>
+        <p>
+          {t(
+            "外部资讯保留原始出处与摘要标记。收录不代表本站已核验或认同。原公告、聚合发布与本站收录日期可在详情中查看。巡航时由你手动标记已读。",
+            "External signals retain source and summary labels. Inclusion does not imply verification or endorsement. Open a signal to compare announcement, publication and collection dates. You mark items as read manually.",
+            "外部資訊保留原始出處與摘要標記。收錄不代表本站已核實或認同。原公告、聚合發佈與本站收錄日期可在詳情中查看。巡航時由你手動標記已讀。",
+          )}
+        </p>
+        <p>
+          <a href="https://github.com/VirtualSelect/hohoo-blog/actions/workflows/ai-news.yml">
+            {t("采集运行记录 ↗", "Collection runs ↗", "採集執行紀錄 ↗")}
+          </a>
+          {" · "}
+          <a href="/radar/snapshot.json">
+            {t("资讯数据快照", "News data snapshot", "資訊資料快照")}
+          </a>
+          {" · "}
+          <a href="/news/rss.xml">RSS</a>
+        </p>
+      </details>
       <div hidden={readerOpen} className="flow-browse">
         <div className="flow-tools">
           <label className="flow-search" htmlFor="radar-query">
@@ -365,11 +406,11 @@ export default function Radar() {
           <p role="status">
             {waiting
               ? t(
-                  status === "error" ? "档案加载失败" : "正在读取完整档案…",
+                  status === "error" ? "档案加载失败" : "正在读取档案…",
                   status === "error"
                     ? "Archive unavailable"
-                    : "Loading the complete archive…",
-                  status === "error" ? "檔案載入失敗" : "正在讀取完整檔案…",
+                    : "Loading the archive…",
+                  status === "error" ? "檔案載入失敗" : "正在讀取檔案…",
                 )
               : t(
                   `${resultCount} 条信号 · 当前展开 ${visible.length} 条`,
@@ -399,119 +440,121 @@ export default function Radar() {
           aria-label={t("资讯信号流", "Signal feed", "資訊訊號流")}
           aria-busy={waiting && status !== "error"}
         >
-          {!waiting &&
-            signalDays(visible).map(({ day, signals }) => (
-              <section key={day} className="flow-day" aria-label={day}>
-                <header>
-                  <time dateTime={day}>{day.slice(5).replace("-", ".")}</time>
-                  <span>
-                    {day.slice(0, 4)} /{" "}
-                    {t("AIHOT 发布", "AIHOT DATE", "AIHOT 發佈")}
-                  </span>
-                </header>
-                <div className="flow-cards">
-                  {signals.map((item) => {
-                    const copy = localizedNews(item, locale);
-                    return (
-                      <article
-                        className="flow-card"
-                        key={item.id}
-                        data-read={reading.read.includes(item.id)}
+          {signalDays(visible).map(({ day, signals }) => (
+            <section key={day} className="flow-day" aria-label={day}>
+              <header>
+                <time dateTime={day}>{day.slice(5).replace("-", ".")}</time>
+                <span>
+                  {day.slice(0, 4)} /{" "}
+                  {t("AIHOT 发布", "AIHOT DATE", "AIHOT 發佈")}
+                </span>
+              </header>
+              <div className="flow-cards">
+                {signals.map((item) => {
+                  const copy = localizedNews(item, locale);
+                  const original = sourceArticleUrl(item.sourceArticleUrl);
+                  const sourceLabel = original
+                    ? t("原始报道", "Original report", "原始報導")
+                    : t("来源页", "Source page", "來源頁");
+                  return (
+                    <article
+                      className="flow-card"
+                      key={item.id}
+                      data-read={reading.read.includes(item.id)}
+                    >
+                      <div className="flow-card-meta">
+                        <span>
+                          {collectionView === "milestones"
+                            ? {
+                                model: t(
+                                  "模型发布",
+                                  "Model release",
+                                  "模型發佈",
+                                ),
+                                tool: t("工具更新", "Tool update", "工具更新"),
+                                embodied: t("具身进展", "Robotics", "具身進展"),
+                              }[milestoneType(item)]
+                            : item.sourceName}
+                        </span>
+                        <span>{uiLabel(item.domain)}</span>
+                      </div>
+                      <button
+                        data-signal={item.id}
+                        data-more-start={
+                          visible.indexOf(item) === limit - firstPageSize
+                            ? "true"
+                            : undefined
+                        }
+                        onClick={() => open(item)}
+                        aria-controls="radar-reader"
+                        aria-label={copy.title}
                       >
-                        <div className="flow-card-meta">
-                          <span>
-                            {collectionView === "milestones"
-                              ? {
-                                  model: t(
-                                    "模型发布",
-                                    "Model release",
-                                    "模型發佈",
-                                  ),
-                                  tool: t(
-                                    "工具更新",
-                                    "Tool update",
-                                    "工具更新",
-                                  ),
-                                  embodied: t(
-                                    "具身进展",
-                                    "Robotics",
-                                    "具身進展",
-                                  ),
-                                }[milestoneType(item)]
-                              : item.sourceName}
-                          </span>
-                          <span>{uiLabel(item.domain)}</span>
-                        </div>
-                        <button
-                          data-signal={item.id}
-                          data-more-start={
-                            visible.indexOf(item) === limit - 12
-                              ? "true"
-                              : undefined
-                          }
-                          onClick={() => open(item)}
-                          aria-controls="radar-reader"
-                          aria-label={copy.title}
-                        >
-                          <strong>{copy.title}</strong>
-                          <span className="flow-excerpt">
-                            {copy.summary ||
-                              t(
-                                "来源未提供摘要，可前往 AIHOT 查看详情。",
-                                "No excerpt is available. Read the details on AIHOT.",
-                                "來源未提供摘要，可前往 AIHOT 查看詳情。",
-                              )}
-                          </span>
-                          <span className="flow-open">
-                            {item.feedContentUrl
-                              ? t(
-                                  "站内阅读全文",
-                                  "Read RSS text here",
-                                  "站內閱讀全文",
-                                )
-                              : t("聚焦阅读", "Read in focus", "聚焦閱讀")}{" "}
-                            <span aria-hidden="true">↗</span>
-                          </span>
-                        </button>
-                        <div className="flow-card-foot">
-                          <span>
-                            {reading.saved.includes(item.id)
-                              ? t("已收藏", "Saved", "已收藏")
-                              : reading.read.includes(item.id)
-                                ? t("已读", "Read", "已讀")
-                                : !copy.summary
-                                  ? t(
-                                      "原文可读",
-                                      "Source available",
-                                      "原文可讀",
-                                    )
-                                  : item.summaryKind === "ai-summary"
-                                    ? t("AI 摘要", "AI summary", "AI 摘要")
-                                    : t(
-                                        "来源摘录",
-                                        "Source excerpt",
-                                        "來源摘錄",
-                                      )}
-                          </span>
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={t(
-                              `查看来源页：${copy.title}`,
-                              `Open source page: ${copy.title}`,
-                              `查看來源頁：${copy.title}`,
+                        <strong>{copy.title}</strong>
+                        <span className="flow-excerpt">
+                          {copy.summary ||
+                            t(
+                              "来源未提供摘要，可前往 AIHOT 查看详情。",
+                              "No excerpt is available. Read the details on AIHOT.",
+                              "來源未提供摘要，可前往 AIHOT 查看詳情。",
                             )}
-                          >
-                            {t("来源页", "Source page", "來源頁")} ↗
-                          </a>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </section>
-            ))}
+                        </span>
+                        <span className="flow-open">
+                          {item.feedContentUrl
+                            ? t(
+                                "站内阅读全文",
+                                "Read RSS text here",
+                                "站內閱讀全文",
+                              )
+                            : t("聚焦阅读", "Read in focus", "聚焦閱讀")}{" "}
+                          <span aria-hidden="true">↗</span>
+                        </span>
+                      </button>
+                      {collectionView === "milestones" && (
+                        <p className="flow-date-note">
+                          {item.originalPublication ? (
+                            <>
+                              {t("原公告", "Announced", "原公告")}{" "}
+                              <time dateTime={item.originalPublication.date}>
+                                {item.originalPublication.date}
+                              </time>
+                            </>
+                          ) : (
+                            t(
+                              "原公告日期未核实",
+                              "Announcement date unverified",
+                              "原公告日期未核實",
+                            )
+                          )}
+                        </p>
+                      )}
+                      <RadarPractice id={item.id} compact />
+                      <div className="flow-card-foot">
+                        <span>
+                          {reading.saved.includes(item.id)
+                            ? t("已收藏", "Saved", "已收藏")
+                            : reading.read.includes(item.id)
+                              ? t("已读", "Read", "已讀")
+                              : !copy.summary
+                                ? t("原文可读", "Source available", "原文可讀")
+                                : item.summaryKind === "ai-summary"
+                                  ? t("AI 摘要", "AI summary", "AI 摘要")
+                                  : t("来源摘录", "Source excerpt", "來源摘錄")}
+                        </span>
+                        <a
+                          href={original || item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${sourceLabel} · ${copy.title}`}
+                        >
+                          {sourceLabel} ↗
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
           {!waiting && !filtered.length && (
             <div className="flow-empty">
               <span aria-hidden="true">∅</span>
@@ -536,19 +579,18 @@ export default function Radar() {
           )}
         </section>
         {status === "error" ? (
-          <button className="flow-more" onClick={() => load(Boolean(waiting))}>
+          <button className="flow-more" onClick={retry}>
             {t("重新加载档案", "Retry archive", "重新載入檔案")} ↻
           </button>
         ) : (
-          !waiting &&
+          (!waiting || visible.length > 0) &&
           more && (
             <button
               className="flow-more"
               disabled={status === "loading"}
-              onClick={async () => {
+              onClick={() => {
                 pendingMore.current = true;
-                if (filtered.length <= limit && !complete) await load(false);
-                setLimit((n) => n + 12);
+                setLimit((n) => n + firstPageSize);
               }}
             >
               {status === "loading"
@@ -628,7 +670,7 @@ export default function Radar() {
             )}
           </p>
         )}
-        {waiting ? (
+        {waiting && !selected ? (
           <p className="flow-notice" role="status">
             {t(
               status === "error"
@@ -665,7 +707,7 @@ export default function Radar() {
           </div>
         )}
         {status === "error" && (
-          <button className="flow-more" onClick={() => load(true)}>
+          <button className="flow-more" onClick={retry}>
             {t("重新加载档案", "Retry archive", "重新載入檔案")} ↻
           </button>
         )}
@@ -693,15 +735,6 @@ export default function Radar() {
             {t("下一条", "Next", "下一條")} → <kbd>J</kbd>
           </button>
         </nav>
-        {!waiting && selectedIndex === filtered.length - 1 && !complete && (
-          <button
-            className="flow-more"
-            disabled={status === "loading"}
-            onClick={() => load(false)}
-          >
-            {t("加载后续信号", "Load more signals", "載入後續訊號")} ↓
-          </button>
-        )}
         <p className="flow-keyboard">
           {t(
             "J / K 切换 · Esc 返回",
@@ -719,36 +752,6 @@ export default function Radar() {
           )}
         </p>
       )}
-      <details className="flow-method">
-        <summary>
-          {t("关于这些信号", "About these signals", "關於這些訊號")}
-        </summary>
-        <p>
-          {t(
-            "这里是外部资讯，不代表本站观点。摘要保留原语言与来源标记，收录不等于事实核验。时间线按来源 feed 发布时间排列；原公告、聚合与本站收录时间在每条详情中分开。巡航仅切换现有条目，不产生摘要或自动标记已读。",
-            "These are external signals, not this site's views. Summaries retain language and provenance labels; inclusion is not verification. The timeline follows feed publication dates. Original, aggregation and collection dates remain separate in each record. Cruising navigates existing records without generating summaries or marking them read.",
-            "這裡是外部資訊，不代表本站觀點。摘要保留原語言與來源標記，收錄不等於事實核驗。時間線依來源 feed 發佈時間排列；原公告、聚合與本站收錄時間在詳情分開。巡航只切換既有條目，不產生摘要或自動標記已讀。",
-          )}
-        </p>
-        <p>
-          {t(
-            `“最近收录”是有新条目入库的时间，不是上次检查来源的时间。每日按 UTC 最多收录 ${radarArchive.snapshot.dailyLimit} 条；相关性筛选与去重后可能没有新增，不保证每天凑满。`,
-            `“Latest addition” records new intake, not the last source check. The daily ceiling is ${radarArchive.snapshot.dailyLimit} records per UTC day; relevance filtering and deduplication can leave no additions. This is a limit, not a target.`,
-            `「最近收錄」是有新條目入庫的時間，不是上次檢查來源的時間。每日依 UTC 最多收錄 ${radarArchive.snapshot.dailyLimit} 條；相關性篩選與去重後可能沒有新增，不保證每天湊滿。`,
-          )}
-        </p>
-        <p>
-          <a href="https://github.com/VirtualSelect/hohoo-blog/actions/workflows/ai-news.yml">
-            {t("采集运行记录 ↗", "Collection runs ↗", "採集執行紀錄 ↗")}
-          </a>
-          {" · "}
-          <a href="/radar/snapshot.json">
-            {t("资讯数据快照", "News data snapshot", "資訊資料快照")}
-          </a>
-          {" · "}
-          <a href="/news/rss.xml">RSS</a>
-        </p>
-      </details>
     </main>
   );
 }

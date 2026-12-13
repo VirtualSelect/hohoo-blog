@@ -41,3 +41,19 @@ test("Startrail source still exposes the three H sections and the star separatel
     assert.match(d, /[zZ]$/);
   }
 });
+
+test("each profile has a local, script-free backdrop and separate previews for both homepages", () => {
+  const read = (path) =>
+    readFileSync(new URL("../../../static/media/" + path, import.meta.url));
+  const plates = new Set();
+  for (const { id } of designThemes) {
+    const plate = read("hohoo/plate-" + id + ".svg").toString();
+    assert.match(plate, /viewBox="0 0 640 540"/);
+    assert.doesNotMatch(plate, /<script|href="(?!#)|url\((?!#)/i);
+    plates.add(plate);
+    const cover = read("theme-previews/profile-" + id + ".jpg");
+    assert.equal(cover.readUInt16BE(0), 0xffd8);
+    assert.ok(!cover.equals(read("theme-previews/" + id + ".jpg")));
+  }
+  assert.equal(plates.size, designThemes.length);
+});

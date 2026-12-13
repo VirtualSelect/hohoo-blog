@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Fragment,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -8,9 +9,15 @@ import {
   type ComponentType,
 } from "react";
 import { useRouter } from "next/navigation";
+import { learningKey, parseProgress } from "@site/src/utils/learning-progress";
 import { Status } from "@site/src/components/ContentUI";
 import { blogFragmentTarget } from "../lib/navigation";
-import { postcardId, profileWorks } from "../lib/profile";
+import {
+  postcardId,
+  profileFocus,
+  profileMotto,
+  profileWorks,
+} from "../lib/profile";
 import { useSite } from "../runtime/context";
 import Link from "../runtime/Link";
 import BrandSculpture from "./BrandSculpture";
@@ -93,37 +100,131 @@ function WorkDrawing({
   );
 }
 
+type WorkKind = (typeof profileWorks)[number]["kind"];
+
+function ReadingLink() {
+  const t = useText();
+  const {
+    globalData: { resumeLinks },
+  } = useSite();
+  const [step, setStep] = useState<string>();
+  useEffect(() => {
+    if (!resumeLinks) return;
+    const ids = Object.keys(resumeLinks);
+    function sync() {
+      try {
+        const { items, lastOpened } = parseProgress(
+          localStorage.getItem(learningKey),
+          ids,
+        );
+        setStep(
+          lastOpened && items[lastOpened]?.status === "reading"
+            ? lastOpened
+            : undefined,
+        );
+      } catch {
+        setStep(undefined);
+      }
+    }
+    sync();
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, [resumeLinks]);
+  const href = step && resumeLinks?.[step];
+  return href ? (
+    <Link className={styles.resume} to={href}>
+      {t("继续阅读", "Resume", "繼續閱讀")} →
+    </Link>
+  ) : (
+    <span className={styles.label} aria-hidden="true">
+      {t("SELECTED WORK", "01 — 03")}
+    </span>
+  );
+}
+
+const experiments = {
+  stream: () => import("./BrandExamples").then((m) => m.StreamExample),
+  motion: () => import("./BrandTrace").then((m) => m.default),
+  search: () => import("./BrandExamples").then((m) => m.SearchExample),
+};
+
+function WorkPanel({ kind, close }: { kind: WorkKind; close: () => void }) {
+  const t = useText();
+  const [Example, setExample] = useState<ComponentType | null>(null);
+  const [failed, setFailed] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const target = panel.current;
+    if (!target) return;
+    if (!Example && !failed) target.focus({ preventScroll: true });
+    // The browser may anchor to the close button while the chunk loads.
+    // Align the real panel only if the reader has not moved focus away.
+    if (document.activeElement === target)
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [Example, failed]);
+  useEffect(() => {
+    let active = true;
+    experiments[kind]()
+      .then((component) => {
+        if (active) setExample(() => component);
+      })
+      .catch(() => {
+        if (active) setFailed(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [kind]);
+  return (
+    <div
+      ref={panel}
+      tabIndex={-1}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") close();
+      }}
+    >
+      {Example ? (
+        <Example />
+      ) : (
+        <p role="status">
+          {failed
+            ? t(
+                "未能读取案例，请收起后重试。",
+                "Could not load this example. Close and reopen to retry.",
+                "未能讀取案例，請收起後重試。",
+              )
+            : t("正在读取记录…", "Loading records…", "正在讀取紀錄…")}
+        </p>
+      )}
+      <button className={styles.disclose} type="button" onClick={close}>
+        ↑ {t("收起并回到作品", "Close and return to work", "收起並回到作品")}
+      </button>
+    </div>
+  );
+}
+
 function SelectedWorks() {
   const t = useText();
   const { globalData } = useSite();
   const entries = globalData["content-index"].entries;
-  const [Trace, setTrace] = useState<ComponentType | null>(null);
-  const [expanded, setExpanded] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const panel = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  useLayoutEffect(() => {
-    if (!expanded || !panel.current) return;
-    panel.current.focus({ preventScroll: true });
-    panel.current.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [expanded]);
-
-  async function toggle() {
-    if (expanded) {
-      setExpanded(false);
-      trigger.current?.focus();
-      return;
-    }
-    setExpanded(true);
-    setFailed(false);
-    if (!Trace) {
-      try {
-        const { default: Component } = await import("./BrandTrace");
-        setTrace(() => Component);
-      } catch {
-        setFailed(true);
-      }
-    }
+  const [opened, setOpened] = useState<WorkKind | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const labels = {
+    stream: t(
+      "对比三种结束方式",
+      "Compare three stream endings",
+      "比較三種結束方式",
+    ),
+    motion: t(
+      "对比种子 2017 的两条轨迹",
+      "Compare traces for seed 2017",
+      "比較種子 2017 的兩條軌跡",
+    ),
+    search: t("拆解一次误命中", "Inspect a false match", "拆解一次誤命中"),
+  };
+  function close() {
+    setOpened(null);
+    trigger.current?.focus();
   }
   return (
     <section
@@ -133,9 +234,7 @@ function SelectedWorks() {
     >
       <header className={styles.sectionTitle}>
         <h2 id="work-title">{t("代表作品", "Selected work", "代表作品")}</h2>
-        <span className={styles.label} aria-hidden="true">
-          {t("SELECTED WORK", "01 — 03")}
-        </span>
+        <ReadingLink />
         <Link to="/projects">
           {t("全部项目", "All projects", "全部專案")} ↗
         </Link>
@@ -146,78 +245,58 @@ function SelectedWorks() {
             const project = entries.find((e) => e.id === projectId);
             const article = entries.find((e) => e.id === articleId);
             if (!project || project.status === "archived") return null;
+            const expanded = opened === kind;
+            const panelId =
+              kind === "motion" ? "profile-trace" : "profile-" + kind;
             return (
-              <article key={projectId}>
-                <div className={styles.category}>
-                  <span className={styles.label}>
-                    0{index + 1}　/　{label}
-                  </span>
-                  <WorkDrawing kind={kind} />
+              <Fragment key={projectId}>
+                <article>
+                  <div className={styles.category}>
+                    <span className={styles.label}>
+                      0{index + 1}　/　{label}
+                    </span>
+                    <WorkDrawing kind={kind} />
+                  </div>
+                  <h3>
+                    <Link to={project.href}>
+                      {project.title}&nbsp;<span aria-hidden="true">↗</span>
+                    </Link>
+                  </h3>
+                  <Status value={project.status} />
+                  {article && (
+                    <Link className={styles.question} to={article.href}>
+                      {t(question[0], question[1], question[2])}&nbsp;
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
+                  {article && (
+                    <button
+                      className={styles.disclose}
+                      type="button"
+                      aria-expanded={expanded}
+                      aria-controls={panelId}
+                      onClick={(e) => {
+                        if (expanded) close();
+                        else {
+                          trigger.current = e.currentTarget;
+                          setOpened(kind);
+                        }
+                      }}
+                    >
+                      <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+                      {expanded
+                        ? t("收起案例", "Close example", "收起案例")
+                        : labels[kind]}
+                    </button>
+                  )}
+                </article>
+                <div className={styles.panel} id={panelId} hidden={!expanded}>
+                  {expanded && <WorkPanel kind={kind} close={close} />}
                 </div>
-                <h3>
-                  <Link to={project.href}>
-                    {project.title}&nbsp;<span aria-hidden="true">↗</span>
-                  </Link>
-                </h3>
-                <Status value={project.status} />
-                {article && (
-                  <Link className={styles.question} to={article.href}>
-                    {t(question[0], question[1], question[2])}&nbsp;
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                )}
-                {kind === "motion" && (
-                  <button
-                    className={styles.disclose}
-                    ref={trigger}
-                    type="button"
-                    aria-controls="profile-trace"
-                    aria-expanded={expanded}
-                    onClick={toggle}
-                  >
-                    <span aria-hidden="true">{expanded ? "−" : "+"}</span>
-                    {expanded
-                      ? t("收起轨迹", "Hide traces", "收起軌跡")
-                      : t(
-                          "对比种子 2017 的两条轨迹",
-                          "Compare traces for seed 2017",
-                          "比較種子 2017 的兩條軌跡",
-                        )}
-                  </button>
-                )}
-              </article>
+              </Fragment>
             );
           },
         )}
-      </div>
-      <div
-        className={styles.panel}
-        id="profile-trace"
-        ref={panel}
-        tabIndex={-1}
-        hidden={!expanded}
-      >
-        {expanded &&
-          (Trace ? (
-            <Trace />
-          ) : (
-            <p role="status">
-              {failed
-                ? t(
-                    "轨迹加载失败，请收起后重试。",
-                    "Could not load the traces. Close and reopen to retry.",
-                    "軌跡載入失敗，請收起後重試。",
-                  )
-                : t(
-                    "正在读取实验轨迹…",
-                    "Loading the experiment traces…",
-                    "正在讀取實驗軌跡…",
-                  )}
-            </p>
-          ))}
-        <button className={styles.disclose} type="button" onClick={toggle}>
-          ↑ {t("收起并回到作品", "Close and return to work", "收起並回到作品")}
-        </button>
       </div>
     </section>
   );
@@ -225,7 +304,8 @@ function SelectedWorks() {
 
 export default function ProfilePage() {
   const t = useText();
-  const { globalData } = useSite();
+  const { globalData, locale } = useSite();
+  const chinese = locale === "zh-TW" ? "zh-TW" : "zh-CN";
   const letter = globalData["content-index"].entries.find(
     (e) => e.id === postcardId,
   );
@@ -235,31 +315,14 @@ export default function ProfilePage() {
         <div className={styles.hero}>
           <div className={styles.intro}>
             <div className={styles.eyebrow}>
-              <span aria-hidden="true">✦</span> JAVA DEVELOPER　/　AI EXPLORER
+              <span aria-hidden="true">✦</span> {profileFocus.toUpperCase()}
             </div>
             <h1>
               Hohoo<span>.</span>
             </h1>
             <p className={styles.motto}>
-              {t(
-                "写 Java，也写下没跑通的事。",
-                "I write Java. I write about what fails, too.",
-                "寫 Java，也記下沒跑通的事。",
-              )}
-            </p>
-            <p className={styles.bio}>
-              {t(
-                "半句回答该不该存？停稳的滑块为何又动了？",
-                "Save a partial reply? Why did a stopped slider move again?",
-                "半句回答該不該存？停穩的滑塊為何又動了？",
-              )}{" "}
-              <span>
-                {t(
-                  "我把问题做成能重跑的实验，也留下失败的样本。",
-                  "I make experiments you can rerun, failures included.",
-                  "我把問題做成能重跑的實驗，也留下失敗的樣本。",
-                )}
-              </span>
+              <span lang="en">{profileMotto.en}</span>
+              <strong lang={chinese}>{profileMotto[chinese]}</strong>
             </p>
             <div className={styles.actions}>
               <Link className={styles.primary} to="/explore">

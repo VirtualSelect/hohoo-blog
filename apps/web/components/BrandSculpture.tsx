@@ -42,7 +42,9 @@ export default function BrandSculpture() {
   const host = useRef<HTMLSpanElement>(null);
   const scene = useRef<BrandScene | null>(null);
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
-  const [firstMove, setFirstMove] = useState<Move | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  // Coalesce gestures while loading. Never buffer a list of pointer events.
+  const pending = useRef({ yaw: 0, pitch: 0, pose: 0 });
   const [status, setStatus] = useState<
     "idle" | "loading" | "ready" | "fallback"
   >("idle");
@@ -50,21 +52,36 @@ export default function BrandSculpture() {
   const live = status === "ready";
   const loading = status === "loading";
 
+  function load() {
+    setStatus("loading");
+    setAttempt((attempt) => attempt + 1);
+  }
+
+  function queue(dx: number, dy: number, direction: number) {
+    const view = pending.current;
+    view.yaw += dx;
+    view.pitch = Math.max(-0.4, Math.min(0.33, view.pitch + dy));
+    view.pose = (view.pose + direction + poses.length) % poses.length;
+    if (status === "idle") load();
+  }
+
   function turn(move: Move) {
-    if (scene.current) apply(scene.current, move);
-    else if (status === "fallback") {
-      const delta = move === "ArrowLeft" || move === "ArrowUp" ? -1 : 1;
-      setPose((index) =>
-        move === "Home" ? 0 : (index + delta + poses.length) % poses.length,
-      );
-    } else if (status === "idle" && move !== "Home") {
-      setStatus("loading");
-      setFirstMove(move);
+    if (scene.current) {
+      apply(scene.current, move);
+      return;
     }
+    const direction = move === "ArrowLeft" || move === "ArrowUp" ? -1 : 1;
+    if (move === "Home") {
+      pending.current = { yaw: 0, pitch: 0, pose: 0 };
+    } else {
+      const [x, y] = steps[move];
+      queue(x, y, direction);
+    }
+    if (status === "fallback") setPose(pending.current.pose);
   }
 
   useEffect(() => {
-    if (!firstMove || !host.current) return;
+    if (!attempt || !host.current) return;
     const surface = host.current;
     const controller = new AbortController();
     const { signal } = controller;
@@ -74,6 +91,7 @@ export default function BrandSculpture() {
       scene.current?.setDesign(currentDesign());
     });
     function release() {
+      window.clearTimeout(timer);
       observer.disconnect();
       canvas.removeEventListener("webglcontextlost", fallback);
       scene.current?.dispose();
@@ -82,10 +100,12 @@ export default function BrandSculpture() {
     }
     function fallback() {
       if (signal.aborted) return;
+      controller.abort();
       release();
       setStatus("fallback");
-      setPose(firstMove === "ArrowLeft" || firstMove === "ArrowUp" ? 2 : 1);
+      setPose(pending.current.pose);
     }
+    const timer = window.setTimeout(fallback, 12000);
     const outline = fetch("/brand/hohoo-startrail-mark.svg", { signal }).then(
       (response) => {
         if (!response.ok) throw new Error("Startrail mark unavailable");
@@ -102,7 +122,9 @@ export default function BrandSculpture() {
           attributeFilter: ["data-design"],
         });
         surface.appendChild(canvas);
-        apply(scene.current, firstMove);
+        window.clearTimeout(timer);
+        const { yaw, pitch } = pending.current;
+        scene.current.rotate(yaw, pitch);
         setStatus("ready");
       })
       .catch(fallback);
@@ -110,7 +132,7 @@ export default function BrandSculpture() {
       controller.abort();
       release();
     };
-  }, [firstMove]);
+  }, [attempt]);
 
   const label = t(
     "星轨 H，双环与星芒环绕的立体标志，配色随主题变化",
@@ -118,7 +140,7 @@ export default function BrandSculpture() {
     "星軌 H，雙環與星芒環繞的立體標誌，配色隨主題變化",
   );
   const action = loading
-    ? t("准备中…", "Loading…", "準備中…")
+    ? t("准备中 · 复位", "Loading · Reset", "準備中 · 復位")
     : live
       ? t("拖动查看 · 复位", "Drag to turn · Reset", "拖動查看 · 復位")
       : status === "fallback"
@@ -171,6 +193,8 @@ export default function BrandSculpture() {
           )
             return;
           if (scene.current) scene.current.rotate(dx * 0.009, dy * 0.006);
+          else if (status !== "fallback")
+            queue(dx * 0.009, dy * 0.006, start.moved ? 0 : dx < 0 ? -1 : 1);
           else if (!start.moved) turn(dx < 0 ? "ArrowLeft" : "ArrowRight");
           drag.current = { x: event.clientX, y: event.clientY, moved: true };
         }}
@@ -204,6 +228,11 @@ export default function BrandSculpture() {
         >
           →
         </button>
+        {status === "fallback" && (
+          <button type="button" onClick={load}>
+            {t("重试 3D", "Retry 3D", "重試 3D")}
+          </button>
+        )}
       </figcaption>
     </figure>
   );

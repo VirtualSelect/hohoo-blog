@@ -14,6 +14,7 @@ const points = (values: number[]) =>
   values
     .map((v, i) => `${x(i * stepMs).toFixed(2)},${y(v).toFixed(2)}`)
     .join(" ");
+const peakMs = original.indexOf(Math.max(...original)) * stepMs;
 const lines = [points(original), points(guarded)];
 
 // Draw the depth of the selected line with SVG instances, not extra series.
@@ -141,6 +142,16 @@ export default function BrandTrace() {
               0.04 m/s
             </text>
           </g>
+          <g fill="var(--profile-bg)" stroke="var(--limit)" strokeWidth={2.5}>
+            {[firstCrossingMs, peakMs].map((time) => (
+              <circle
+                key={time}
+                cx={x(time)}
+                cy={y(original[time / stepMs])}
+                r={5}
+              />
+            ))}
+          </g>
           <g
             transform={`translate(${x(ms)} ${y(speed)})`}
             color={above ? "var(--limit)" : "var(--curve)"}
@@ -190,7 +201,10 @@ export default function BrandTrace() {
             {t("确认停稳", "Stop confirmed", "確認停穩")}
           </button>
           <button type="button" onClick={() => setMs(firstCrossingMs)}>
-            {t("定位到", "Jump to", "定位到")} +{firstCrossingMs} ms
+            {t("首次越阈", "First crossing", "首次越檻")} +{firstCrossingMs} ms
+          </button>
+          <button type="button" onClick={() => setMs(peakMs)}>
+            {t("原策略峰值", "Original peak", "原策略峰值")} +{peakMs} ms
           </button>
           <button type="button" onClick={() => setMs(windowMs)}>
             +2.00 s

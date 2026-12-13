@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+  <defs>
+    <g id="leaf">
+      <path d="M0 0Q-15-44 35-80Q44-33 0 0Z" fill="#89a582" stroke="#60866e"/>
+      <path d="M0 0Q18-30 31-70M7-15l-4-20m10 8 17-18m-11 4-1-16" stroke="#f4f2d9" stroke-width="1.3"/>
+    </g>
+    <g id="bud" fill="#fff9e1" stroke="#ae8747">
+      <path d="M0-3C-14-25 13-26 3-3C22-20 28 6 4 2C24 14 2 26 0 5C-6 26-24 10-5 1C-26 2-18-21 0-3Z"/>
+      <circle r="4" fill="#d8a858"/>
+    </g>
+    <g id="spray">
+      <path d="M0 0Q-54-124 0-254M-15-64q-8-38-44-72m42 44q2-26 31-63m-29 4q-3-29-27-51" stroke="#5d805e" stroke-width="2.2"/>
+      <use href="#leaf" transform="translate(-9 -27) rotate(-83) scale(.85)"/>
+      <use href="#leaf" transform="translate(-14 -51) rotate(21) scale(.73)"/>
+      <use href="#leaf" transform="translate(-19 -95) rotate(-32) scale(.68)"/>
+      <use href="#leaf" transform="translate(-35 -108) rotate(-95) scale(.63)"/>
+      <use href="#leaf" transform="translate(-15 -158) rotate(8) scale(.59)"/>
+      <use href="#leaf" transform="translate(-8 -223) rotate(-58) scale(.53)"/>
+      <use href="#bud" x="-59" y="-136"/><use href="#bud" x="0" y="-254"/>
+      <use href="#bud" transform="translate(14 -155) scale(.54)"/>
+      <use href="#bud" transform="translate(-42 -202) scale(.62)"/>
+    </g>
+  </defs>
+  <path d="M98 428V260a222 222 0 0 1 444 0v168Z" fill="#e6ead7" opacity=".8"/>
+  <path d="M108 426V260a212 212 0 0 1 424 0v166" stroke="#bdad77"/>
+  <g opacity=".87"><use href="#spray" transform="translate(179 447) rotate(-25) scale(.94)"/>
+  <use href="#spray" transform="translate(462 449) scale(-1 1) rotate(-29) scale(.9)"/></g>
+  <g opacity=".68"><use href="#spray" transform="translate(147 440) rotate(-53) scale(.5)"/>
+  <use href="#spray" transform="translate(510 430) scale(-1 1) rotate(-44) scale(.52)"/></g>
+  <path d="M61 455Q267 428 590 448M99 465q213-13 449 1" stroke="#8f9764" opacity=".45"/>
+  <path d="M118 130q15-11 22 2q10-19 28-13M76 166q8-10 17-2q5-11 17-12" stroke="#60816d" stroke-width="2" stroke-linecap="round"/>
+  <use href="#bud" transform="translate(536 125) scale(.53)"/>
+</svg>

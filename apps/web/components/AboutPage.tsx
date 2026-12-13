@@ -229,9 +229,9 @@ export default function AboutPage() {
             </h2>
             <p className="about-bio">
               {t(
-                "平时主要写 Java，喜欢把感兴趣的想法做出来。这里记录 AI 应用、LLM 机制与 MuJoCo 仿真实验，也保留失败与尚未验证的问题。",
-                "I usually write Java and enjoy making things from ideas. I document AI applications, LLM mechanics and MuJoCo experiments, including failures and open questions.",
-                "平時主要寫 Java，喜歡把感興趣的想法做出來。這裡記錄 AI 應用、LLM 機制與 MuJoCo 模擬實驗，也保留失敗與尚未驗證的問題。",
+                "我做 AI 应用，琢磨大模型如何记住对话、找到回答所需的证据。我也在 MuJoCo 里探索具身智能，记录抓取和制动实验中遇到的问题。",
+                "I build AI applications and study how language models remember conversations and find supporting evidence. I also explore embodied AI through grasping and braking experiments in MuJoCo.",
+                "我開發 AI 應用，研究大型語言模型如何記住對話、找到回答所需的證據。我也在 MuJoCo 裡探索具身智慧，記錄抓取和煞車實驗中遇到的問題。",
               )}
             </p>
             <Link to="/" className="about-profile">

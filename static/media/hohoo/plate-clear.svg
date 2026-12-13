@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+  <defs>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#3762ba" opacity=".34"/></pattern>
+    <path id="cross" d="M-6 0H6M0-6V6"/>
+  </defs>
+  <rect x="68" y="90" width="505" height="377" fill="url(#paper)"/>
+  <g stroke="#285ac0">
+    <path opacity=".22" d="M68 56V489M552 56V489M26 90H601M26 464H601 M154 56V489 M486 56V489 M26 244H601"/>
+    <path d="M68 405L552 162 M68 328L552 85" stroke-dasharray="6 5" opacity=".28"/>
+    <use href="#cross" x="68" y="90"/><use href="#cross" x="552" y="90"/><use href="#cross" x="68" y="464"/><use href="#cross" x="552" y="464"/>
+    <path d="M68 73V58H154V73 M66 58h4M151 58h5 M582 244h8v220h-8" opacity=".6"/>
+    <circle cx="154" cy="90" r="4" fill="#fff"/><circle cx="552" cy="244" r="4" fill="#fff"/>
+  </g>
+</svg>

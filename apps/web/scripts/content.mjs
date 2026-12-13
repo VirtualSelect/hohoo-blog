@@ -11,6 +11,11 @@ import { articleImage, articleVideo } from "../lib/article-media.mjs";
 import { canonicalPath } from "../lib/visitor-stats.mjs";
 import { questionEvidence } from "../lib/question-evidence.mjs";
 import { radarContentAsset } from "../lib/radar-content.mjs";
+import {
+  archiveIndex,
+  chunkSize,
+  firstPageSize,
+} from "../lib/radar-archive.mjs";
 import { radarSnapshot } from "../lib/radar-snapshot.mjs";
 import { buildSearchSections } from "../lib/search-sections-build.mjs";
 import { stripMdxImports } from "../lib/markdown-source.mjs";
@@ -394,11 +399,14 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
   );
   const radarChunks = [];
   fs.mkdirSync(path.join(here, "public", "radar-data"), { recursive: true });
-  for (let offset = 12; offset < items.length; offset += 24) {
-    const json = JSON.stringify(items.slice(offset, offset + 24));
+  function writeRadarAsset(records) {
+    const json = JSON.stringify(records);
     const name = `${locale}-${createHash("sha256").update(json).digest("hex").slice(0, 16)}.json`;
     fs.writeFileSync(path.join(here, "public", "radar-data", name), json);
-    radarChunks.push("/radar-data/" + name);
+    return "/radar-data/" + name;
+  }
+  for (let offset = firstPageSize; offset < items.length; offset += chunkSize) {
+    radarChunks.push(writeRadarAsset(items.slice(offset, offset + chunkSize)));
   }
   put(locale + ".json", {
     locale,
@@ -410,6 +418,7 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
     radarArchive: {
       snapshot,
       chunks: radarChunks,
+      indexUrl: writeRadarAsset(archiveIndex(items)),
       contentAssets,
       weeks,
       total: items.length,

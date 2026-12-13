@@ -12,5 +12,45 @@
       "Read the existing differential experiment and validator correction",
       "閱讀既有差分實驗與校驗器勘誤"
     ]
+  },
+  {
+    "signalId": "5f541ed109ed4c36c51a",
+    "question": [
+      "指定 JSON Schema 后，客户端还要检查什么？从 Java 实验里那次 HTTP 200 的响应开始，看看多出一层代码围栏会怎样。",
+      "What should a client check after requesting a JSON schema? Start with the Java experiment’s HTTP 200 response and see what happens when the model wraps the JSON in a code fence.",
+      "指定 JSON Schema 後，用戶端還要檢查什麼？從 Java 實驗裡那次 HTTP 200 的回應開始，看看多出一層程式碼圍欄會怎樣。"
+    ],
+    "href": "/docs/ai-apps/java-structured-output",
+    "label": ["检查 Java 结构化输出", "Check structured output in Java", "檢查 Java 結構化輸出"]
+  },
+  {
+    "signalId": "91d1c44ee36542258b43",
+    "question": [
+      "把多个工具串起来时，哪一步应该拦下越权请求？沿着本地只读工具的白名单、调用预算和超时检查走一遍。",
+      "Where should an unauthorized request stop in a chain of tools? Trace the allowlist, call budget and timeout checks in a local read-only example.",
+      "把多個工具串起來時，哪一步應該攔下越權請求？沿著本機唯讀工具的白名單、呼叫預算和逾時檢查走一遍。"
+    ],
+    "href": "/docs/ai-apps/java-tool-boundary",
+    "label": ["查看只读工具的执行边界", "Inspect read-only tool boundaries", "查看唯讀工具的執行邊界"]
+  },
+  {
+    "signalId": "f5a8d674527a19fcf6ea",
+    "question": [
+      "用检索代替完整历史时，命中关键词就能找回问题需要的依据吗？试试在博客里搜「缓存 保证成功」，再对照原段落。",
+      "When retrieval replaces full history, does a keyword match recover the evidence you need? Compare the blog’s search example for “缓存 保证成功” with the actual passage.",
+      "用檢索代替完整歷史時，命中關鍵字就能找回問題需要的依據嗎？試試在部落格裡搜尋「缓存 保证成功」，再對照原段落。"
+    ],
+    "href": "/docs/rag/blog-passage-search",
+    "label": ["核对正文检索反例", "Check a passage retrieval counterexample", "核對內文檢索反例"]
+  },
+  {
+    "signalId": "aa5a0077a64ef2da72e7",
+    "question": [
+      "机器人模型输出一组数字后，怎样理解动作的尺度？借用 OpenVLA 的源码，追踪从动作 Token 到反归一化的过程。GR00T 2 的具体接口需要另行核对。",
+      "How do you interpret the scale of a robot model’s numeric output? Follow action tokens through denormalization in OpenVLA. The GR00T 2 interface needs a separate check.",
+      "機器人模型輸出一組數字後，怎樣理解動作的尺度？借用 OpenVLA 的原始碼，追蹤從動作 Token 到反正規化的過程。GR00T 2 的具體介面需要另行核對。"
+    ],
+    "href": "/docs/embodied-ai/openvla-action-pipeline",
+    "label": ["阅读 OpenVLA 动作接口导读", "Explore the OpenVLA action interface", "閱讀 OpenVLA 動作介面導讀"]
   }
 ]

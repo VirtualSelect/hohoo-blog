@@ -1,4 +1,5 @@
 import type { Locale } from "./site-types.ts";
+import { signalFromHash } from "./radar-desk.mjs";
 
 // The locale itself is the path for the English and Traditional Chinese home.
 export function localizedPath(locale: Locale, route: string) {
@@ -21,12 +22,20 @@ export function blogFragmentTarget(
   return localizedPath(locale, "explore") + search + hash;
 }
 
-// Locale changes open the same page from the top, dropping any stale fragment.
+// A signal being read has the same ID in all languages. Translated headings,
+// missing signals and arbitrary hashes have no such guarantee.
 export function languageUrl(
   locale: Locale,
   route: string,
   currentHref: string,
+  readerAnchor?: string,
 ) {
   const url = new URL(currentHref);
-  return localizedPath(locale, route) + url.search;
+  const keepSignal =
+    route === "radar" &&
+    url.hash === "#" + readerAnchor &&
+    signalFromHash(url.hash);
+  return (
+    localizedPath(locale, route) + url.search + (keepSignal ? url.hash : "")
+  );
 }

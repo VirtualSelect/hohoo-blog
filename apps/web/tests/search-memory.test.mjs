@@ -1,10 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  clearSearchDraft,
   createSearchMemory,
   readSearchDraft,
   rememberSearchDraft,
 } from "../lib/search-memory.mjs";
+
+test("switching locales clears the in-document draft even on return", () => {
+  globalThis.window = {};
+  try {
+    rememberSearchDraft("zh-CN", { query: "轨迹", mode: "passages" });
+    assert.equal(readSearchDraft("zh-CN").query, "轨迹");
+    clearSearchDraft();
+    assert.deepEqual(readSearchDraft("en"), { query: "", mode: "titles" });
+    assert.deepEqual(readSearchDraft("zh-CN"), { query: "", mode: "titles" });
+  } finally {
+    clearSearchDraft();
+    delete globalThis.window;
+  }
+});
 
 test("search keeps one locale-scoped current query without sharing mutable values or history", () => {
   const memory = createSearchMemory();

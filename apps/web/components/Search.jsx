@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSite } from "../runtime/context";
 import { useText } from "./Shell";
 import Translate from "../runtime/Translate";
@@ -216,11 +216,25 @@ export default function Search({ onClose }) {
           )}
           {passageScope ? (
             !passageScope.onlyUnsupportedTypes && (
-              <PassageSearch
-                query={query}
-                hasKeywords={passageScope.hasKeywords}
-                onClose={closeSearch}
-              />
+              // Commit the mode switch immediately, even when the first
+              // keystroke arrives before the passage chunk has loaded.
+              <Suspense
+                fallback={
+                  <p role="status">
+                    {t(
+                      "正在加载正文检索…",
+                      "Loading passage search…",
+                      "正在載入正文檢索…",
+                    )}
+                  </p>
+                }
+              >
+                <PassageSearch
+                  query={query}
+                  hasKeywords={passageScope.hasKeywords}
+                  onClose={closeSearch}
+                />
+              </Suspense>
             )
           ) : (
             <>
