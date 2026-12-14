@@ -24,6 +24,24 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
       errors.push({ url, status: response.status });
     if (!html.includes('lang="' + locale + '"'))
       errors.push({ url, error: "html language" });
+    if (route === "radar") {
+      // Inspect the static markup before hydration, including tied timestamps.
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
+      const headlines = [...main.matchAll(/data-headline="([^"]+)"/g)].map(
+        (match) => match[1],
+      );
+      const expected = data.items.slice(0, 6).map((item) => item.id);
+      if (
+        main.match(/data-lead="([^"]+)"/)?.[1] !== expected[0] ||
+        headlines.join() !== (expected.length > 1 ? expected.join() : "") ||
+        !main.includes(`href="${prefix}/radar/rss.xml"`) ||
+        !main.includes('id="radar-query"')
+      )
+        errors.push({
+          url,
+          error: "Radar cover, headline order or archive access",
+        });
+    }
     if (route === "" || route === "explore") {
       const profile = route === "";
       const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";

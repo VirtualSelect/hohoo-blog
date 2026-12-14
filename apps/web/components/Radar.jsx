@@ -24,6 +24,7 @@ import Link from "../runtime/Link";
 import { useText } from "./Shell";
 import useRadarArchive from "./useRadarArchive";
 import RadarPractice, { practiceIds } from "./RadarPractice";
+import RadarEdition, { RadarMasthead } from "./RadarEdition";
 import { firstPageSize } from "../lib/radar-archive.mjs";
 
 const defaults = {
@@ -43,6 +44,11 @@ export default function Radar() {
   const [readerOpen, setReaderOpen] = useState(false);
   const [limit, setLimit] = useState(firstPageSize);
   const listFocus = useRef(null),
+    edition = useRef(null),
+    frontButton = useRef(null),
+    practiceButton = useRef(null),
+    archiveSearch = useRef(null),
+    resetFilters = useRef(null),
     reader = useRef(null),
     pendingMore = useRef(false),
     returnFocus = useRef(null),
@@ -67,6 +73,7 @@ export default function Radar() {
   const selectedIndex = filtered.findIndex((i) => i.id === selectedId);
   const outsideResults = selected && selectedIndex === -1;
   const sources = radarArchive.sources;
+  const rss = (locale === "zh-CN" ? "" : "/" + locale) + "/radar/rss.xml";
 
   useEffect(() => {
     function restore() {
@@ -98,13 +105,15 @@ export default function Radar() {
   }, [selected?.id, readerOpen]);
   useEffect(() => {
     if (readerOpen || waiting || !returnFocus.current) return;
-    const target =
-      listFocus.current?.querySelector(
-        `[data-signal="${returnFocus.current}"]`,
-      ) || document.getElementById("radar-query");
+    const target = frontButton.current?.getClientRects().length
+      ? frontButton.current
+      : listFocus.current?.querySelector(
+          `[data-signal="${returnFocus.current}"]`,
+        ) || document.getElementById("radar-query");
     target?.focus({ preventScroll: true });
     window.scrollTo({ top: browseScroll.current, behavior: "instant" });
     returnFocus.current = null;
+    frontButton.current = null;
   }, [readerOpen, waiting]);
   useEffect(() => {
     if (!pendingMore.current || status === "loading") return;
@@ -124,10 +133,23 @@ export default function Radar() {
     const url = radarDeskUrl(location.href, value);
     if (url !== location.pathname + location.search + location.hash)
       history[replace ? "replaceState" : "pushState"](history.state, "", url);
+    // Removing or restoring the front page must not scroll the search field
+    // out of view while someone is entering or clearing a query.
+    if (document.activeElement === archiveSearch.current)
+      requestAnimationFrame(() => {
+        const input = archiveSearch.current;
+        if (!input || input !== document.activeElement) return;
+        const rect = input.getBoundingClientRect();
+        if (rect.top < 110 || rect.bottom > window.innerHeight - 90)
+          input.scrollIntoView({ block: "center", behavior: "instant" });
+      });
   }
   function open(item, replace = false) {
     if (!item) return;
     if (!readerOpen) {
+      frontButton.current = edition.current?.contains(document.activeElement)
+        ? document.activeElement
+        : null;
       opener.current = item.id;
       browseScroll.current = window.scrollY;
     }
@@ -169,42 +191,35 @@ export default function Radar() {
     history.pushState(history.state, "", url.pathname + url.search);
   }
   const more = resultCount > limit;
+  function searchArchive() {
+    if (readerOpen) closeReader();
+    returnFocus.current = null;
+    requestAnimationFrame(() => {
+      const input = archiveSearch.current;
+      input?.focus({ preventScroll: true });
+      input?.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+  }
+  function browseBy(next) {
+    update(next);
+    requestAnimationFrame(() => {
+      resetFilters.current?.focus({ preventScroll: true });
+      archiveSearch.current
+        ?.closest(".flow-tools")
+        ?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
   return (
     <main
       className="radar-flow"
       data-collection={collectionView}
       data-mode={readerOpen ? "focus" : "browse"}
     >
-      <header className="flow-header">
-        <div>
-          <p className="obs-kicker">
-            RADAR / {t("AIHOT 中文精选", "CURATED VIA AIHOT", "AIHOT 中文精選")}
-          </p>
-          <h1>
-            AI {t("雷达", "Radar", "雷達")}
-            <span aria-hidden="true" className="flow-orbit">
-              ⌁
-            </span>
-          </h1>
-          <p>
-            {t(
-              "发现一个线索，沿着它读下去。",
-              "Find a signal. Follow your curiosity.",
-              "發現一個線索，沿著它讀下去。",
-            )}
-          </p>
-        </div>
-        <nav aria-label={t("资讯归档", "Signal archives", "資訊歸檔")}>
-          <a
-            href="https://aihot.news/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            AIHOT ↗
-          </a>
-          <Link to="/subscribe">RSS ↗</Link>
-        </nav>
-      </header>
+      <RadarMasthead
+        latest={initial[0]?.publishedAt}
+        search={searchArchive}
+        rss={rss}
+      />
       <nav
         className="flow-sections"
         aria-label={t("资讯模块", "News collections", "資訊模組")}
@@ -222,6 +237,7 @@ export default function Radar() {
           {t("AI 大事记", "AI milestones", "AI 大事記")}
         </button>
         <button
+          ref={practiceButton}
           aria-pressed={collectionView === "practice"}
           onClick={() => chooseCollection("practice")}
         >
@@ -231,6 +247,19 @@ export default function Radar() {
           {t("每周回顾", "Weekly archive", "每週回顧")} ↗
         </Link>
       </nav>
+      {initial.length > 0 && !active && collectionView === "news" && (
+        <div hidden={readerOpen} ref={edition}>
+          <RadarEdition
+            reading={reading}
+            open={open}
+            filter={browseBy}
+            practice={() => {
+              chooseCollection("practice");
+              practiceButton.current?.focus();
+            }}
+          />
+        </div>
+      )}
       {collectionView === "milestones" && (
         <p className="flow-collection-note">
           {t(
@@ -302,7 +331,9 @@ export default function Radar() {
             {t("资讯数据快照", "News data snapshot", "資訊資料快照")}
           </a>
           {" · "}
-          <a href="/news/rss.xml">RSS</a>
+          <Link to="/subscribe">{t("订阅", "Subscribe", "訂閱")}</Link>
+          {" · "}
+          <a href={rss}>RSS</a>
         </p>
       </details>
       <div hidden={readerOpen} className="flow-browse">
@@ -313,6 +344,7 @@ export default function Radar() {
               {t("搜索资讯", "Search signals", "搜尋資訊")}
             </span>
             <input
+              ref={archiveSearch}
               id="radar-query"
               type="search"
               value={filters.query}
@@ -420,7 +452,7 @@ export default function Radar() {
           </p>
           <div>
             {active && (
-              <button onClick={() => update(defaults)}>
+              <button ref={resetFilters} onClick={() => update(defaults)}>
                 {t("清除筛选", "Clear filters", "清除篩選")}
               </button>
             )}

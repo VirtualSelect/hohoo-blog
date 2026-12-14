@@ -7,7 +7,9 @@ import TryIt from "./TryIt";
 import { ContentRows } from "@site/src/components/ContentUI";
 import { isoWeek } from "@site/src/utils/radar.cjs";
 const Document = dynamic(() => import("./Document"), { loading: PageLoading });
-const Radar = dynamic(() => import("./Radar"), { loading: PageLoading });
+// A loading boundary leaves the static feed in a hidden streamed segment
+// until JavaScript runs. Keep the route split but render the feed in place.
+const Radar = dynamic(() => import("./Radar"));
 function PageLoading() {
   const t = useText();
   return (
