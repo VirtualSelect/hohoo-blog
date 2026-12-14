@@ -13,11 +13,7 @@ import Journey from "../../components/Journey";
 import VirtualLab from "../../components/VirtualLab";
 import type { Metadata } from "next";
 import { pageMetadata } from "../../lib/page-metadata";
-import {
-  pageGlobalData,
-  pageSignals,
-  clientMessages,
-} from "../../lib/client-content";
+import { pageGlobalData, pageSignals } from "../../lib/client-content";
 type RouteProps = { params: Promise<{ segments?: string[] }> };
 const aliases: Record<string, string | undefined> = {
   aboutMe: "about",
@@ -57,7 +53,6 @@ export default async function Page({ params }: RouteProps) {
   const document = data.documents.find((d) => d.route === route) || null;
   const items = pageSignals(
     route.startsWith("news/daily/") ||
-      route === "reading" ||
       /^docs\/(ai-apps|llm|embodied-ai)$/.test(route)
       ? data.dailyItems
       : data.items,
@@ -76,12 +71,13 @@ export default async function Page({ params }: RouteProps) {
           route === "radar" ? data.items : items,
         ),
         items,
+        readingIndexUrl:
+          route === "reading" ? data.radarArchive.readingIndexUrl : undefined,
         searchUrl: data.searchUrl,
         sectionSearchUrl: data.sectionSearchUrl,
         radarArchive: ["radar", "radar/weekly"].includes(route)
           ? data.radarArchive
           : null,
-        messages: clientMessages(getMessages(locale), route),
         document: document ? toClientDocument(document) : null,
       }}
     >
@@ -98,6 +94,8 @@ export default async function Page({ params }: RouteProps) {
         <AboutPage />
       ) : route === "" ? (
         <RouteContent kind="profile" />
+      ) : route === "explore" ? (
+        <RouteContent kind="explore" />
       ) : route === "journey" ? (
         <Journey locale={locale} />
       ) : route === "journey/virtual-lab" ? (

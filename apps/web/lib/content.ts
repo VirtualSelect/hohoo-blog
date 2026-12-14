@@ -13,7 +13,12 @@ export function toClientDocument({
   html: _html,
   ...document
 }: SiteDocument): ClientDocument {
-  return document;
+  // JSON parsing gives the same front matter two identities. Share it so
+  // React serializes it once while preserving both existing access paths.
+  return {
+    ...document,
+    metadata: { ...document.metadata, frontMatter: document.frontMatter },
+  };
 }
 export const getContent = cache(function getContent(
   locale: Locale,

@@ -66,6 +66,33 @@ test("missing locale manifest aborts before removing any file", (t) => {
   assert.ok(fs.existsSync(f.stale));
 });
 
+test("keeps radar search and reading archives, validating the search pointer first", (t) => {
+  const f = fixture(t);
+  const file = path.join(f.app, "generated", "en.json");
+  const data = JSON.parse(fs.readFileSync(file, "utf8"));
+  data.radarSearchUrl = `/search/en-${"1".repeat(16)}.json`;
+  data.radarArchive.total = 1;
+  data.radarArchive.readingIndexUrl = `/radar-data/en-${"2".repeat(16)}.json`;
+  data.radarArchive.readingChunks = [`/radar-data/en-${"3".repeat(16)}.json`];
+  fs.writeFileSync(file, JSON.stringify(data));
+  const current = [
+    data.radarSearchUrl,
+    data.radarArchive.readingIndexUrl,
+    ...data.radarArchive.readingChunks,
+  ].map((url) => path.join(f.app, "public", url));
+  for (const name of current) fs.writeFileSync(name, "[1]");
+  const pointer = path.join(f.app, "public/search/en-radar.json");
+  fs.writeFileSync(pointer, JSON.stringify({ url: data.searchUrl, total: 1 }));
+  assert.throws(() => pruneGeneratedAssets(f.app), /Stale radar search/);
+  assert.ok(fs.existsSync(f.stale));
+  fs.writeFileSync(
+    pointer,
+    JSON.stringify({ url: data.radarSearchUrl, total: 1 }),
+  );
+  assert.deepEqual(pruneGeneratedAssets(f.app), { files: 1, bytes: 3 });
+  for (const name of [...current, pointer]) assert.ok(fs.existsSync(name));
+});
+
 test("one shared RSS text asset survives all locales while obsolete text is pruned", (t) => {
   const f = fixture(t);
   const directory = path.join(f.app, "public/radar-content");

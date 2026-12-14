@@ -30,7 +30,7 @@ export default function NewsDigest({ day }) {
         .map((item) => {
           const content = localizedNews(item, currentLocale);
           return (
-            <article key={item.id}>
+            <article key={item.id} id={"signal-" + item.id}>
               <h2>{content.title}</h2>
               <p>
                 {item.sourceName} ·{" "}

@@ -10,42 +10,39 @@ import {
 import { writingEntries } from "../../../src/utils/localization.cjs";
 import { isoWeek } from "../../../src/utils/radar.cjs";
 import { localizedNews } from "../../../src/utils/news-locale.mjs";
+import { readSavedSignals } from "../lib/reading-archive.mjs";
 
 const read = (file) =>
   JSON.parse(fs.readFileSync(new URL(file, import.meta.url), "utf8"));
 
-test("route dictionaries preserve active translations and search labels without unrelated journey or retired theme text", () => {
+test("shared dictionary preserves translations for article and radar controls in each locale", () => {
+  const shared = read("../generated/client-messages.json");
+  assert(Buffer.byteLength(JSON.stringify(shared)) < 30000);
   for (const locale of ["zh-CN", "en", "zh-TW"]) {
     const original = read(`../../../i18n/${locale}/code.json`);
-    const before = JSON.stringify(original);
-    const all = clientMessages(original);
-    for (const route of [
-      "radar",
-      "radar/weekly/2026-W44",
-      "news/daily/2026-11-07",
-      "docs/llm/attention",
-    ]) {
-      const messages = clientMessages(original, route);
-      assert.deepEqual(
-        messages["journey.roadmapLabel"],
-        all["journey.roadmapLabel"],
-      );
-      for (const key of Object.keys(original).filter(
-        (k) => !k.startsWith("journey.") && !k.startsWith("theme."),
-      ))
-        assert.deepEqual(messages[key], all[key], key);
-      assert.equal(messages["journey.virtual.title"], undefined);
-      assert.ok(
-        Buffer.byteLength(JSON.stringify(messages)) <
-          Buffer.byteLength(JSON.stringify(all)) * 0.5,
-      );
+    const messages = shared[locale];
+    assert.deepEqual(messages, clientMessages(original));
+    for (const [key, value] of Object.entries(original)) {
+      if (
+        /^(ui|status|translation|writing|reading|label)\./.test(key) ||
+        key === "journey.roadmapLabel"
+      )
+        assert.equal(messages[key].message, value.message, key);
     }
-    for (const route of ["journey", "journey/virtual-lab"])
-      for (const key of Object.keys(original).filter((k) =>
-        k.startsWith("journey."),
-      ))
-        assert.deepEqual(clientMessages(original, route)[key], all[key]);
-    assert.equal(JSON.stringify(original), before);
+    for (const component of [
+      "ReadingActions.js",
+      "DocReadingContext.js",
+      "AstraParticleHero/index.jsx",
+    ]) {
+      const actions = fs.readFileSync(
+        new URL("../../../src/components/" + component, import.meta.url),
+        "utf8",
+      );
+      for (const [, key] of actions.matchAll(/\bid:\s*["']([^"']+)["']/g))
+        assert.equal(messages[key]?.message, original[key]?.message, key);
+    }
+    assert.equal(messages["journey.virtual.title"], undefined);
+    assert.ok(original["journey.virtual.title"]?.message);
   }
 });
 
@@ -97,23 +94,71 @@ test("radar and weekly context keeps search suggestions and linked research, not
   }
 });
 
-test("reading keeps all pre-cluster IDs and locale text while topics keep the same three records", () => {
+test("daily search suggestions retain their order, labels, summaries and links", () => {
+  for (const locale of ["zh-CN", "en", "zh-TW"]) {
+    const { globalData } = read(`../generated/${locale}.json`);
+    const daily = pageGlobalData(
+      globalData,
+      locale,
+      "news/daily/2026-09-20",
+      null,
+    );
+    const visible = ({ id, type, articleKind, title, description, href }) => ({
+      id,
+      type,
+      articleKind,
+      title,
+      description,
+      href,
+    });
+    assert.deepEqual(
+      writingEntries(daily["content-index"].entries).map(visible),
+      writingEntries(globalData["content-index"].entries)
+        .slice(0, 3)
+        .map(visible),
+    );
+  }
+});
+
+test("reading loads saved pre-cluster IDs on demand while topics keep their three records", async () => {
   const raw = read("../../../data/news/items.json");
   for (const locale of ["zh-CN", "en", "zh-TW"]) {
     const data = read(`../generated/${locale}.json`);
-    const reading = pageSignals(data.dailyItems, "reading");
-    assert.deepEqual(
-      reading.map((i) => i.id),
-      raw.map((i) => i.id),
-    );
-    for (const [index, item] of reading.entries()) {
+    assert.deepEqual(pageSignals(data.dailyItems, "reading"), []);
+    const requests = [];
+    const load = (ids) =>
+      readSavedSignals(
+        data.radarArchive.readingIndexUrl,
+        locale,
+        ids,
+        undefined,
+        async (url) => {
+          requests.push(url);
+          return { ok: true, json: async () => read("../public" + url) };
+        },
+      );
+    assert.deepEqual(await load(["paper:test", "note:test"]), []);
+    assert.deepEqual(requests, []);
+    const oldest = data.items.at(-1).id;
+    assert.equal((await load([oldest]))[0].id, oldest);
+    assert.deepEqual(requests, [
+      data.radarArchive.readingIndexUrl,
+      data.radarArchive.chunks.at(-1),
+    ]);
+    const reading = await load(raw.map((row) => row.id));
+    assert.equal(reading.length, raw.length);
+    for (const source of raw) {
+      const item = reading.find((row) => row.id === source.id);
       assert.deepEqual(
         localizedNews(item, locale),
-        localizedNews(raw[index], locale),
+        localizedNews(source, locale),
       );
+      assert.equal(item.category, source.category);
       assert.equal(item.feedContent, undefined);
-      assert.equal(item.coverage, undefined);
-      assert.equal(item.searchText, undefined);
+      if (!data.items.some((row) => row.id === source.id)) {
+        assert.equal(item.daily, source.collectedAt.slice(0, 10));
+        assert(data.routes.includes("news/daily/" + item.daily));
+      }
     }
     for (const category of ["ai-apps", "llm", "embodied-ai"]) {
       const expected = raw

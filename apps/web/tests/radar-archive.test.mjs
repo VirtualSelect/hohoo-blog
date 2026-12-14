@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   archiveIndex,
+  archiveParts,
   archiveView,
   validArchiveFile,
   firstPageSize,
@@ -104,8 +105,8 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
     locale +
       " a deep link reads one shard, preserves ordinal and crosses both boundaries",
     () => {
-      const previous = items[firstPageSize + chunkSize - 1];
-      const current = items[firstPageSize + chunkSize];
+      const previous = items[firstPageSize + archive.sizes[0] - 1];
+      const current = items[firstPageSize + archive.sizes[0]];
       const here = (cache) => view(cache, {}, "news", current.id);
       assert.deepEqual(here({}).missing, [archive.indexUrl]);
       assert.deepEqual(here(indexed).missing, [archive.chunks[1]]);
@@ -176,3 +177,22 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
     },
   );
 }
+
+test("a new signal leaves older weeks and full historical shards unchanged", () => {
+  const items = Array.from({ length: 100 }, (_, id) => ({
+    id,
+    publishedAt: new Date(
+      Date.UTC(2026, 11, 14) - id * 3600000 * 3,
+    ).toISOString(),
+  }));
+  const parts = archiveParts(items);
+  const updated = archiveParts([
+    { id: 100, publishedAt: "2026-12-15T01:00:00Z" },
+    ...items,
+  ]);
+  assert(parts.length > 3);
+  assert.deepEqual(parts.flat(), items.slice(firstPageSize));
+  assert(parts.every((rows) => rows.length <= chunkSize));
+  assert.deepEqual(updated.slice(1 - parts.length), parts.slice(1));
+  assert.deepEqual(archiveParts(items.slice(0, firstPageSize)), []);
+});

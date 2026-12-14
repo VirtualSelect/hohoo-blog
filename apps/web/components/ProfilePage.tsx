@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { learningKey, parseProgress } from "@site/src/utils/learning-progress";
-import { Status } from "@site/src/components/ContentUI";
+import { Status } from "./ContentStatus";
 import { blogFragmentTarget } from "../lib/navigation";
 import {
   postcardId,

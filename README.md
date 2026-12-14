@@ -119,6 +119,10 @@ CI 的完整命令见 [validate.yml](.github/workflows/validate.yml)。涉及译
 Fork 后在 Vercel 导入本仓库即可部署（已含 `vercel.json`）。
 Docusaurus 历史代码保留在 Git 记录中可查，无需维护第二套构建。
 
+运行 `npm run build` 后可用 `npm run storage:check --prefix apps/web` 复查体积。报告按十进制 MB 汇总本地未压缩的预渲染文件、客户端静态资源和 `public`。其中日报与周报单列，已经计入总量。云端历史部署的实际占用需另行核实。
+
+生产构建与 CI 的默认总预算为 175 MB，超过 95% 会提示，超出预算会令构建失败。可通过 `STORAGE_STATIC_BUDGET_MB` 配置。日报与周报合计超过 35 MB 时仅提醒复查。雷达沿用原采集和发布节奏，分片与搜索策略见 [AI Radar](docs/AI-RADAR.md)。独立的星空项目按[自身依赖变化](apps/astra-hero/README.md)判断是否构建。
+
 ## 📄 License
 
 [MIT](LICENSE) —— 可自由使用、修改、商用，保留版权声明即可。

@@ -1,18 +1,36 @@
 import { deskSignals } from "./radar-desk.mjs";
 import { milestoneType } from "./radar-flow.mjs";
+import { isoWeek } from "../../../src/utils/radar.cjs";
 
 export const firstPageSize = 12;
 export const chunkSize = 24;
 
 // Preserve the exact published order, including items with equal timestamps.
 // Only free text requires inspecting summaries and translated search fields.
-export function archiveIndex(items) {
+export function archiveParts(items) {
+  // The input is in descending publication order. Fill from the oldest end
+  // of each UTC week so a new headline doesn't shift every historical file.
+  const parts = [];
+  let week;
+  for (let i = items.length - 1; i >= firstPageSize; i--) {
+    const current = isoWeek(items[i].publishedAt);
+    if (current !== week || parts.at(-1).length === chunkSize) {
+      parts.push([]);
+      week = current;
+    }
+    parts.at(-1).push(items[i]);
+  }
+  return parts.reverse().map((rows) => rows.reverse());
+}
+
+export function archiveIndex(items, parts = archiveParts(items)) {
+  const numbers = parts.flatMap((rows, part) => rows.map(() => part));
   return items.map((item, i) => ({
     id: item.id,
     domain: item.domain,
     sourceId: item.sourceId,
     milestone: milestoneType(item),
-    part: Math.floor((i - firstPageSize) / chunkSize),
+    part: numbers[i - firstPageSize] ?? -1,
   }));
 }
 
@@ -24,18 +42,28 @@ export function validArchiveFile(rows, url, archive, initial = [], index) {
     )
   )
     return false;
-  if (url === archive.indexUrl)
+  if (url === archive.indexUrl) {
+    let offset = firstPageSize;
+    for (const [part, size] of archive.sizes.entries()) {
+      if (!Number.isInteger(size) || size < 1 || size > chunkSize) return false;
+      for (let i = 0; i < size; i++)
+        if (rows[offset++]?.part !== part) return false;
+    }
     return (
+      archive.sizes.length === archive.chunks.length &&
+      offset === Math.max(firstPageSize, archive.total) &&
       rows.length === archive.total &&
       initial.every((item, i) => item.id === rows[i]?.id) &&
       new Set(rows.map((row) => row.id)).size === archive.total &&
-      rows.every(
-        (row, i) => row.part === Math.floor((i - firstPageSize) / chunkSize),
-      )
+      rows.slice(0, firstPageSize).every((row) => row.part === -1)
     );
-  const offset = firstPageSize + archive.chunks.indexOf(url) * chunkSize;
+  }
+  const part = archive.chunks.indexOf(url);
+  if (part < 0) return false;
+  const offset =
+    firstPageSize + archive.sizes.slice(0, part).reduce((sum, n) => sum + n, 0);
   return (
-    rows.length === Math.min(archive.total - offset, chunkSize) &&
+    rows.length === archive.sizes[part] &&
     rows.every(
       (row, i) =>
         row.publishedAt && (!index || index[offset + i]?.id === row.id),

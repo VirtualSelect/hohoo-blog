@@ -27,6 +27,8 @@ const publicFiles = walk(path.join(app, "public"));
 const prerender = server.filter((file) =>
   /\.(html|rsc|body|meta)$/.test(file.path),
 );
+const daily = prerender.filter((file) => file.path.includes("/news/daily/"));
+const weekly = prerender.filter((file) => file.path.includes("/radar/weekly/"));
 const traces = walk(path.join(app, ".next"))
   .filter((file) => file.path.endsWith(".nft.json"))
   .map((trace) => {
@@ -59,6 +61,9 @@ const report = {
     "Local uncompressed output, not Vercel billed storage. Traces overlap; never add trace sizes together. Cache and node_modules directory sizes are not deployment sizes.",
   prerenderBytes: sum(prerender),
   prerenderFiles: prerender.length,
+  dailyBytes: sum(daily),
+  weeklyBytes: sum(weekly),
+  radarArchiveBytes: sum(daily) + sum(weekly),
   htmlBytes: sum(prerender.filter((file) => file.path.endsWith(".html"))),
   rscBytes: sum(prerender.filter((file) => file.path.endsWith(".rsc"))),
   clientAssetsBytes: sum(assets),
@@ -76,6 +81,10 @@ const report = {
   traces: traces.sort((a, b) => b.bytes - a.bytes),
 };
 console.log(JSON.stringify(report, null, 2));
+// Archive size grows with the calendar. Flag it separately without blocking
+// new signals while the overall output stays under the deployment budget.
+if (report.radarArchiveBytes > 35e6)
+  console.warn("Daily and weekly pages exceed the 35 MB review target.");
 const limit = process.env.STORAGE_STATIC_BUDGET_MB;
 if (limit !== undefined) {
   if (!Number.isFinite(Number(limit)) || Number(limit) <= 0)
@@ -83,5 +92,9 @@ if (limit !== undefined) {
   if (report.staticOutputEstimateBytes > Number(limit) * 1e6) {
     console.error(`Static output exceeds the ${limit} MB review budget.`);
     process.exitCode = 1;
+  } else if (report.staticOutputEstimateBytes > Number(limit) * 1e6 * 0.95) {
+    console.warn(
+      `Static output is above 95% of the ${limit} MB review budget.`,
+    );
   }
 }

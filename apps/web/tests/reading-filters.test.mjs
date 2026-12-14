@@ -6,10 +6,34 @@ import {
   readingFilterOptions,
   readReadingFilters,
   readingFilterUrl,
+  savedReadingStages,
 } from "../lib/reading-list.mjs";
 import { languageUrl } from "../lib/navigation.ts";
 
 const topics = tracks.map((track) => track.domain);
+
+test("only visible saved IDs enter the reading archive lookup", () => {
+  const [a, b, c] = ["1", "2", "3"].map((x) => x.repeat(20));
+  const state = {
+    saved: [a, b, c, "paper:1"],
+    read: [c],
+    reading: [b, c, "note:2"],
+  };
+  assert.deepEqual(
+    [...savedReadingStages(state, "inbox")],
+    [
+      [a, "inbox"],
+      ["paper:1", "inbox"],
+    ],
+  );
+  assert.deepEqual([...savedReadingStages(state, "reading")], [[b, "reading"]]);
+  assert.deepEqual([...savedReadingStages(state, "done")], [[c, "done"]]);
+  assert.deepEqual([...savedReadingStages(state, "all").keys()], state.saved);
+  assert.equal(
+    savedReadingStages({ ...state, read: state.saved }, "inbox").size,
+    0,
+  );
+});
 
 test("reading filters preserve the existing default view and validate every URL field", () => {
   assert.deepEqual(readReadingFilters("", topics), {

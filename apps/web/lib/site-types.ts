@@ -105,7 +105,7 @@ export type ClientDocument = Omit<SiteDocument, "html">;
 export interface LearningEntry {
   stepId: string;
   title: string;
-  description: string;
+  description?: string;
   permalink: string;
   date?: string;
   minutes?: number;
@@ -128,6 +128,12 @@ export interface RadarSignal {
   translationStatus?: TranslationStatus;
   related?: string[];
   sourceArticleUrl?: string;
+  sourceType?: string;
+  searchText?: string;
+  parserVersion?: string;
+  relevanceReason?: string;
+  originalSummary?: string;
+  tags?: string[];
   feedContentStatus?: "full" | "summary-only";
   feedContentUrl?: string;
   originalPublication?: {
@@ -148,7 +154,10 @@ export interface RadarArchive {
     enabledSources: string[];
   };
   chunks: string[];
+  sizes: number[];
   indexUrl: string;
+  readingIndexUrl: string;
+  readingChunks: string[];
   contentAssets?: string[];
   weeks?: string[];
   total: number;
@@ -177,6 +186,7 @@ export type Messages = Record<
   { message: string; description?: string } | undefined
 >;
 export interface SiteContextValue {
+  readingIndexUrl?: string;
   locale: Locale;
   route: string;
   globalData: GlobalData;
@@ -184,6 +194,5 @@ export interface SiteContextValue {
   searchUrl: string;
   sectionSearchUrl: string;
   radarArchive: RadarArchive | null;
-  messages: Messages;
   document: ClientDocument | null;
 }

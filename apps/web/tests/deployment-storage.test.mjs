@@ -16,7 +16,7 @@ import {
   ignoredBuildExitCode,
 } from "../../astra-hero/scripts/ignore-build.mjs";
 
-test("client translations preserve every message and leave authoring notes in source", () => {
+test("shared translations preserve all active messages and leave authoring notes in source", () => {
   for (const locale of ["zh-CN", "zh-TW", "en"]) {
     const messages = JSON.parse(
       fs.readFileSync(
@@ -25,8 +25,14 @@ test("client translations preserve every message and leave authoring notes in so
     );
     const before = JSON.stringify(messages);
     const compact = clientMessages(messages);
-    assert.deepEqual(Object.keys(compact), Object.keys(messages));
     for (const [key, value] of Object.entries(messages)) {
+      if (
+        key !== "journey.roadmapLabel" &&
+        /^(theme|journey|home|filter|articles|nav|build|learning)\./.test(key)
+      ) {
+        assert.equal(compact[key], undefined);
+        continue;
+      }
       assert.equal(compact[key].message, value.message, key);
       assert.equal(compact[key].description, undefined);
     }
@@ -146,15 +152,30 @@ test("route-scoped data retains all article links, recommendations, progress and
         document.route,
         document,
       );
-      if (document.frontMatter.landing) {
-        assert.deepEqual(scoped, original);
-        continue;
-      }
       const entries = scoped["content-index"].entries;
       assert.deepEqual(
         writingEntries(entries).slice(0, 3),
         writingEntries(original["content-index"].entries).slice(0, 3),
       );
+      if (document.frontMatter.landing) {
+        const domain = document.route.split("/")[1];
+        const track = tracks.find((t) => t.domain === domain);
+        const expected = original["content-index"].entries.filter(
+          (entry) =>
+            entry.domain === domain ||
+            entry.type === "project" ||
+            track.steps.some((step) => "doc:" + step.doc === entry.id),
+        );
+        for (const item of expected)
+          assert.deepEqual(
+            entries.find((e) => e.id === item.id),
+            item,
+          );
+        assert.ok(entries.length < original["content-index"].entries.length);
+        assert.deepEqual(scoped["content-index"].activity, []);
+        assert.deepEqual(scoped["learning-index"].entries, []);
+        continue;
+      }
       if (["docs", "blog"].includes(document.kind)) {
         const track = tracks.find((t) =>
           t.steps.some((s) => s.id === document.frontMatter.learning_step),
@@ -169,7 +190,9 @@ test("route-scoped data retains all article links, recommendations, progress and
         // must stay identical, including RAG's moved articles in each locale.
         assert.deepEqual(
           readingSequence(scoped["learning-index"]),
-          readingSequence(original["learning-index"]),
+          readingSequence(original["learning-index"]).map(
+            ({ stepId, title, permalink }) => ({ stepId, title, permalink }),
+          ),
         );
         assert(
           scoped["learning-index"].entries.every((entry) =>
@@ -201,7 +224,40 @@ test("route-scoped data retains all article links, recommendations, progress and
           ? item.collectedAt.startsWith(route.split("/").pop())
           : isoWeek(item.publishedAt) === route.split("/").pop(),
       );
-      assert.deepEqual(pageSignals(source, route), expected, route);
+      const actual = pageSignals(source, route);
+      assert.equal(actual.length, expected.length, route);
+      const omitted = new Set([
+        "searchText",
+        "parserVersion",
+        "relevanceReason",
+        "originalSummary",
+        "tags",
+        "feedContentUrl",
+      ]);
+      for (const [i, row] of actual.entries()) {
+        const original = expected[i];
+        const fields = route.startsWith("news/")
+          ? [
+              "id",
+              "title",
+              "summary",
+              "url",
+              "sourceId",
+              "sourceName",
+              "publishedAt",
+              "collectedAt",
+              "originalPublication",
+              "sourceType",
+              "locale",
+              "translationStatus",
+            ]
+          : Object.keys(original).filter((key) => !omitted.has(key));
+        assert.deepEqual(
+          row,
+          Object.fromEntries(fields.map((key) => [key, original[key]])),
+          route,
+        );
+      }
     }
   }
 });

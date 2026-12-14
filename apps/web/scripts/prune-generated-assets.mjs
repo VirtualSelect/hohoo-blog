@@ -1,6 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  radarSearchManifest,
+  validRadarSearchManifest,
+} from "../lib/search-index.mjs";
 
 const defaultApp = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -39,8 +43,21 @@ export function pruneGeneratedAssets(app = defaultApp) {
     if (!Array.isArray(manifest.radarArchive?.chunks)) {
       throw new Error(`Missing radar manifest for ${locale}.`);
     }
+    if (manifest.radarSearchUrl) {
+      const pointer = path.join(publicRoot, radarSearchManifest(locale));
+      if (!fs.lstatSync(pointer).isFile())
+        throw new Error(`Invalid radar search manifest for ${locale}.`);
+      const index = JSON.parse(fs.readFileSync(pointer, "utf8"));
+      if (
+        !validRadarSearchManifest(index, locale) ||
+        index.url !== manifest.radarSearchUrl ||
+        index.total !== manifest.radarArchive.total
+      )
+        throw new Error(`Stale radar search manifest for ${locale}.`);
+    }
     const references = [
       ["search", manifest.searchUrl],
+      ...(manifest.radarSearchUrl ? [["search", manifest.radarSearchUrl]] : []),
       ...(manifest.sectionSearchUrl
         ? [["search", manifest.sectionSearchUrl]]
         : []),
@@ -48,6 +65,13 @@ export function pruneGeneratedAssets(app = defaultApp) {
       ...(manifest.radarArchive.indexUrl
         ? [["radar-data", manifest.radarArchive.indexUrl]]
         : []),
+      ...(manifest.radarArchive.readingIndexUrl
+        ? [["radar-data", manifest.radarArchive.readingIndexUrl]]
+        : []),
+      ...(manifest.radarArchive.readingChunks || []).map((url) => [
+        "radar-data",
+        url,
+      ]),
       ...(manifest.radarArchive.contentAssets || []).map((url) => [
         "radar-content",
         url,

@@ -10,6 +10,19 @@ export const defaultReadingFilters = {
   sort: "newest",
 };
 
+// Stage is local information. Resolve it before looking up any saved signal
+// so a closed inbox never downloads the archive for already-read entries.
+export function savedReadingStages(state, status) {
+  const read = new Set(state.read);
+  const reading = new Set(state.reading);
+  const stages = new Map();
+  for (const id of state.saved) {
+    const stage = read.has(id) ? "done" : reading.has(id) ? "reading" : "inbox";
+    if (status === "all" || status === stage) stages.set(id, stage);
+  }
+  return stages;
+}
+
 export function readReadingFilters(search = "", topics = []) {
   const params = new URLSearchParams(search);
   const options = { ...readingFilterOptions, topic: ["all", ...topics] };

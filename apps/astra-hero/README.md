@@ -35,6 +35,8 @@ React 页面组件位于 `components/AstraParticleHero/`；场景、粒子、路
 
 项目 `astra-hero` 的 Root Directory 为 `apps/astra-hero`，开启 Include source files outside of the Root Directory，Node.js 使用 24.x。应用内 `vercel.json` 安装根目录与本应用的两份依赖。共享粒子源码位于 `src/components/AstraParticleHero`，其 `three` 从仓库根目录解析，因此不能只安装本应用依赖。构建命令为 `npm run build`，输出 `.next`。
 
+`scripts/ignore-build.mjs` 比较上次部署与当前提交。只有本应用、共享粒子目录和根依赖配置都没变时才跳过构建。连续跳过雷达提交后，旧版本可能已在浅克隆范围之外。此时仅在 Vercel 构建环境按旧 SHA 向 `origin` 请求该提交和目录树。若远端不可用，只有仓库身份匹配 `VirtualSelect/hohoo-blog` 时才会再尝试固定的匿名 GitHub 地址，每次限时 5 秒。首次部署、同一提交重新部署、无法完整比较或指定 `ASTRA_FORCE_BUILD=1` 时仍会构建。可在仓库根目录运行 `node --test apps/web/tests/astra-ignore-build.test.mjs`，使用本地 Git 仓库复测浅克隆边界，无需联网。
+
 ## 性能与降级参数
 
 | 初始配置 | 桌面 | 手机/粗指针 |

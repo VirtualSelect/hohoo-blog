@@ -10,6 +10,29 @@ import { searchEntries } from "../../../src/utils/search.mjs";
 const read = (file) =>
   JSON.parse(fs.readFileSync(new URL(file, import.meta.url), "utf8"));
 
+test("profile status names remain localized without importing the full UI dictionary", () => {
+  const labels = read("../generated/status-labels.json");
+  assert.ok(Buffer.byteLength(JSON.stringify(labels)) < 1500);
+  for (const [locale, live, building, completed, experiment, running] of [
+    ["zh-CN", "已上线", "构建中", "已完成", "实验中", "实验中"],
+    ["en", "Live", "Building", "Completed", "Experiment", "Running"],
+    ["zh-TW", "已上線", "開發中", "已完成", "實驗中", "實驗中"],
+  ]) {
+    const words = labels[locale];
+    assert.deepEqual(
+      [
+        words.production,
+        words.building,
+        words.completed,
+        words.experiment,
+        words.running,
+      ],
+      [live, building, completed, experiment, running],
+    );
+    assert.equal(words.planning, words.planned);
+  }
+});
+
 for (const locale of ["zh-CN", "en", "zh-TW"]) {
   test(`${locale}: profile is a searchable page, not a new article or radar item`, () => {
     const data = read(`../generated/${locale}.json`);

@@ -6,7 +6,7 @@ const result = spawnSync(process.execPath, ["scripts/storage-report.mjs"], {
   stdio: "inherit",
   env: {
     ...process.env,
-    STORAGE_STATIC_BUDGET_MB: process.env.STORAGE_STATIC_BUDGET_MB || "250",
+    STORAGE_STATIC_BUDGET_MB: process.env.STORAGE_STATIC_BUDGET_MB || "175",
   },
 });
 if (result.error) throw result.error;

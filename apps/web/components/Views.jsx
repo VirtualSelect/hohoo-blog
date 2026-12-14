@@ -3,7 +3,6 @@ import dynamic from "next/dynamic";
 import { useSite } from "../runtime/context";
 import { useText } from "./Shell";
 import Link from "../runtime/Link";
-import Home from "./Home";
 import TryIt from "./TryIt";
 import { ContentRows } from "@site/src/components/ContentUI";
 import { isoWeek } from "@site/src/utils/radar.cjs";
@@ -43,7 +42,6 @@ const Daily = dynamic(() => import("@site/src/components/NewsDigest"));
 export default function Views() {
   const { route, document, globalData, items, locale } = useSite(),
     t = useText();
-  if (route === "explore") return <Home />;
   if (route === "radar") return <Radar />;
   if (document) {
     if (document.kind === "news/daily")

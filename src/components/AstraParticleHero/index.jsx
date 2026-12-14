@@ -2,6 +2,7 @@ import { uiLabel } from "@site/src/utils/ui-labels";
 import React, { useEffect, useRef, useState } from "react";
 import useBaseUrl from "@lab/runtime/base-url";
 import { useSite } from "@lab/runtime/context";
+import { translateFor } from "@lab/runtime/Translate";
 import styles from "./styles.module.css";
 import Constellations from "./Constellations";
 export default function AstraParticleHero({
@@ -9,9 +10,9 @@ export default function AstraParticleHero({
   embedded = false,
   className = "",
 }) {
-  const { locale, messages } = useSite();
+  const { locale } = useSite();
   // Translation lookup is pure: conditional controls must not call context hooks.
-  const translate = ({ id, message }) => messages[id]?.message || message || id;
+  const translate = (message) => translateFor(locale, message);
   const t = (zh, english, tw = zh) =>
     en ? english : locale === "zh-TW" ? tw : zh;
   const [active, setActive] = useState(true);

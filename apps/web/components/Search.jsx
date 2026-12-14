@@ -4,14 +4,48 @@ import { useSite } from "../runtime/context";
 import { useText } from "./Shell";
 import Translate from "../runtime/Translate";
 import Link from "../runtime/Link";
-import { searchEntries } from "@site/src/utils/search.mjs";
+import { searchEntries, titleSearchSources } from "@site/src/utils/search.mjs";
 import { writingEntries } from "@site/src/utils/localization.cjs";
 import { uiLabel } from "@site/src/utils/ui-labels";
 import WritingKind from "@site/src/components/WritingKind";
 import dynamic from "next/dynamic";
 import { readSearchDraft, rememberSearchDraft } from "../lib/search-memory.mjs";
 import { inspectPassageQuery } from "../lib/section-search-scope.mjs";
+import { loadTitleIndex } from "../lib/search-index.mjs";
 const PassageSearch = dynamic(() => import("./PassageSearch"));
+
+function useTitleIndex(enabled, locale, siteUrl) {
+  const [result, setResult] = useState(null);
+  const key = siteUrl || locale;
+  const current = enabled && result?.key === key ? result : null;
+  const pending = enabled && !current;
+  useEffect(() => {
+    if (!pending) return;
+    const controller = new AbortController();
+    let active = true;
+    const timer = setTimeout(() => controller.abort(), 12000);
+    loadTitleIndex(locale, siteUrl, controller.signal)
+      .then((rows) => {
+        if (active) setResult({ key, rows });
+      })
+      .catch(() => {
+        if (active) setResult({ key, error: true });
+      })
+      .finally(() => clearTimeout(timer));
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [pending, locale, key, siteUrl]);
+  return {
+    rows: current?.rows || [],
+    pending,
+    error: current?.error,
+    retry: () => setResult(null),
+  };
+}
+
 export default function Search({ onClose }) {
   const { searchUrl, globalData, locale } = useSite(),
     t = useText(),
@@ -19,27 +53,17 @@ export default function Search({ onClose }) {
     bodyRef = useRef(null),
     [draft, setDraft] = useState(() => readSearchDraft(locale));
   const { query, mode } = draft;
-  const [search, setSearch] = useState([]);
-  const [status, setStatus] = useState("loading");
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    const controller = new AbortController();
-    setStatus("loading");
-    fetch(searchUrl, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error("Search unavailable");
-        return response.json();
-      })
-      .then((entries) => {
-        if (!Array.isArray(entries)) throw new Error("Invalid index");
-        setSearch(entries);
-        setStatus("ready");
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setStatus("error");
-      });
-    return () => controller.abort();
-  }, [searchUrl, attempt]);
+  const sources = titleSearchSources(mode === "titles" ? query : "");
+  const site = useTitleIndex(sources.site, locale, searchUrl);
+  const matches = searchEntries(site.rows, query);
+  // Site entries always precede signals. When they fill the results, the
+  // radar index cannot contribute a visible row.
+  const radar = useTitleIndex(
+    sources.radar && !site.pending && matches.length < 18,
+    locale,
+  );
+  const pending = site.pending || radar.pending;
+  const failed = site.error || radar.error;
   useEffect(() => {
     const d = ref.current;
     const focusQuery = () => {
@@ -79,7 +103,7 @@ export default function Search({ onClose }) {
   }
   const hasQuery = Boolean(query.trim());
   const results = hasQuery
-    ? searchEntries(search, query).slice(0, 18)
+    ? [...matches, ...searchEntries(radar.rows, query)].slice(0, 18)
     : writingEntries(globalData["content-index"].entries).slice(0, 3);
   function closeSearch() {
     ref.current?.close();
@@ -260,7 +284,7 @@ export default function Search({ onClose }) {
                 </div>
               )}
               <p className="hh-meta" role="status">
-                {hasQuery && status === "ready"
+                {hasQuery && !pending && !failed
                   ? t(
                       `显示 ${results.length} 条结果（最多 18 条）`,
                       `Showing ${results.length} results (up to 18)`,
@@ -269,25 +293,44 @@ export default function Search({ onClose }) {
                   : ""}
               </p>
               <div>
-                {hasQuery && status !== "ready" ? (
+                {pending && (
                   <p role="status">
-                    {status === "loading" ? (
-                      t(
-                        "正在加载搜索索引…",
-                        "Loading search…",
-                        "正在載入搜尋索引…",
-                      )
-                    ) : (
-                      <button onClick={() => setAttempt((value) => value + 1)}>
-                        {t(
-                          "搜索加载失败，重试",
-                          "Search unavailable. Retry",
-                          "搜尋載入失敗，重試",
-                        )}
-                      </button>
+                    {t(
+                      "正在加载搜索索引…",
+                      "Loading search…",
+                      "正在載入搜尋索引…",
                     )}
                   </p>
-                ) : hasQuery && !results.length ? (
+                )}
+                {failed && (
+                  <p role="status">
+                    <button
+                      onClick={() => {
+                        if (site.error) site.retry();
+                        if (radar.error) radar.retry();
+                      }}
+                    >
+                      {site.error && radar.error
+                        ? t(
+                            "搜索加载失败，重试",
+                            "Search unavailable. Retry",
+                            "搜尋載入失敗，重試",
+                          )
+                        : site.error
+                          ? t(
+                              "站内内容索引加载失败，重试",
+                              "Site index unavailable. Retry",
+                              "站內內容索引載入失敗，重試",
+                            )
+                          : t(
+                              "AI 雷达索引加载失败，重试",
+                              "AI Radar index unavailable. Retry",
+                              "AI 雷達索引載入失敗，重試",
+                            )}
+                    </button>
+                  </p>
+                )}
+                {hasQuery && !pending && !failed && !results.length ? (
                   <p className="empty">
                     {t(
                       "没有匹配的内容，试试其他关键词。",

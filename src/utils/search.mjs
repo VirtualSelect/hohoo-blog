@@ -1,4 +1,4 @@
-export function searchEntries(entries, query) {
+function parseQuery(query) {
   const types = [],
     topics = [];
   const text = query
@@ -11,6 +11,18 @@ export function searchEntries(entries, query) {
     })
     .trim();
   const words = text.split(/\s+/).filter(Boolean);
+  return { types, topics, words };
+}
+export function titleSearchSources(query) {
+  const { types } = parseQuery(query);
+  const active = Boolean(query.trim());
+  return {
+    site: active && (!types.length || types.some((type) => type !== 'radar')),
+    radar: active && (!types.length || types.includes('radar')),
+  };
+}
+export function searchEntries(entries, query) {
+  const { types, topics, words } = parseQuery(query);
   return entries
     .filter(
       (e) =>

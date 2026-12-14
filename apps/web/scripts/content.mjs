@@ -13,15 +13,18 @@ import { questionEvidence } from "../lib/question-evidence.mjs";
 import { radarContentAsset } from "../lib/radar-content.mjs";
 import {
   archiveIndex,
+  archiveParts,
   chunkSize,
-  firstPageSize,
 } from "../lib/radar-archive.mjs";
 import { radarSnapshot } from "../lib/radar-snapshot.mjs";
 import { buildSearchSections } from "../lib/search-sections-build.mjs";
+import { writeSearchIndexes } from "../lib/search-index-build.mjs";
 import { stripMdxImports } from "../lib/markdown-source.mjs";
 import { embodiedGuideEvidence } from "../lib/embodied-guide.mjs";
 import { sessionStrategyEvidence } from "../lib/session-evidence.mjs";
 import { brandTraceEvidence } from "../lib/brand-trace.mjs";
+import { clientMessages, statusLabels } from "../lib/client-content.ts";
+import { locales } from "../lib/site-types.ts";
 import { profileMetadata } from "../lib/profile.ts";
 const require = createRequire(import.meta.url);
 const topics = require("../../../data/topics.js").default;
@@ -57,6 +60,21 @@ put(
   questionEvidence((file) => fs.readFileSync(path.join(root, file), "utf8")),
 );
 put("manifest.json", resolveManifest());
+// One cacheable UI dictionary instead of repeating labels in every HTML
+// document and Flight response. Source notes and long server copy stay out.
+const labels = Object.fromEntries(
+  locales.map((locale) => [
+    locale,
+    clientMessages(json(`i18n/${locale}/code.json`)),
+  ]),
+);
+put("client-messages.json", labels);
+put(
+  "status-labels.json",
+  Object.fromEntries(
+    locales.map((locale) => [locale, statusLabels(locale, labels[locale])]),
+  ),
+);
 put(
   "brand-trace.json",
   brandTraceEvidence((file) => fs.readFileSync(path.join(root, file))),
@@ -343,17 +361,6 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
     tags: ["ROS2", "VLA", "Agent", "MuJoCo"],
     status: "planning",
   });
-  search.push(
-    ...items.map((e) => ({
-      id: e.id,
-      title: e.title,
-      description: e.summary,
-      type: "radar",
-      href: prefix + "/radar#signal-" + e.id,
-      topic: e.domain,
-      tags: e.tags || [],
-    })),
-  );
   const routes = [
     ...new Set([
       ...basePages,
@@ -387,17 +394,13 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
         .sort(),
     );
   }
-  const searchJSON = JSON.stringify(search);
-  const searchName = `${locale}-${createHash("sha256").update(searchJSON).digest("hex").slice(0, 16)}.json`;
-  fs.mkdirSync(path.join(here, "public", "search"), { recursive: true });
-  fs.writeFileSync(path.join(here, "public", "search", searchName), searchJSON);
-  const sectionJSON = JSON.stringify(buildSearchSections(documents, entries));
-  const sectionName = `${locale}-${createHash("sha256").update(sectionJSON).digest("hex").slice(0, 16)}.json`;
-  fs.writeFileSync(
-    path.join(here, "public", "search", sectionName),
-    sectionJSON,
+  const searchIndexes = writeSearchIndexes(
+    here,
+    locale,
+    search,
+    buildSearchSections(documents, entries),
+    items,
   );
-  const radarChunks = [];
   fs.mkdirSync(path.join(here, "public", "radar-data"), { recursive: true });
   function writeRadarAsset(records) {
     const json = JSON.stringify(records);
@@ -405,8 +408,43 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
     fs.writeFileSync(path.join(here, "public", "radar-data", name), json);
     return "/radar-data/" + name;
   }
-  for (let offset = firstPageSize; offset < items.length; offset += chunkSize) {
-    radarChunks.push(writeRadarAsset(items.slice(offset, offset + chunkSize)));
+  const parts = archiveParts(items);
+  const radarChunks = parts.map(writeRadarAsset);
+  const readingIndex = parts.map((rows, i) => ({
+    url: radarChunks[i],
+    ids: rows.map((row) => row.id),
+  }));
+  // Reuse historical shards. Only the first screen and pre-clustering records
+  // absent from the main feed need additional reading-list data.
+  const indexed = new Set(readingIndex.flatMap((part) => part.ids));
+  const primary = new Set(items.map((item) => item.id));
+  const extra = dailyItems
+    .filter((row) => !indexed.has(row.id))
+    .map(
+      ({
+        id,
+        title,
+        summary,
+        category,
+        locale,
+        translationStatus,
+        collectedAt,
+      }) => ({
+        id,
+        title,
+        summary,
+        category,
+        locale,
+        translationStatus,
+        ...(!primary.has(id) && { daily: collectedAt.slice(0, 10) }),
+      }),
+    );
+  const readingChunks = [];
+  for (let start = 0; start < extra.length; start += chunkSize) {
+    const rows = extra.slice(start, start + chunkSize);
+    const url = writeRadarAsset(rows);
+    readingChunks.push(url);
+    readingIndex.push({ url, ids: rows.map((row) => row.id) });
   }
   put(locale + ".json", {
     locale,
@@ -418,7 +456,10 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
     radarArchive: {
       snapshot,
       chunks: radarChunks,
-      indexUrl: writeRadarAsset(archiveIndex(items)),
+      sizes: parts.map((rows) => rows.length),
+      indexUrl: writeRadarAsset(archiveIndex(items, parts)),
+      readingIndexUrl: writeRadarAsset(readingIndex),
+      readingChunks,
       contentAssets,
       weeks,
       total: items.length,
@@ -426,8 +467,7 @@ for (const locale of ["zh-CN", "zh-TW", "en"]) {
       lastCollected: snapshot.latestCollectedAt || undefined,
     },
     search,
-    searchUrl: "/search/" + searchName,
-    sectionSearchUrl: "/search/" + sectionName,
+    ...searchIndexes,
     weeks,
   });
   const escape = (s) =>
