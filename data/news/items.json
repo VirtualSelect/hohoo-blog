@@ -14,7 +14,8 @@
     "sourceArticleUrl": "https://openai.com/index/dynamic-weird-machine-programming",
     "relevanceReason": "研究主题匹配且包含技术信息",
     "eventId": "event-fcb4adb6",
-    "coverage": []
+    "coverage": [],
+    "feedContentStatus": "summary-only"
   },
   {
     "id": "62bb14d3ad814595c910",
@@ -31,7 +32,8 @@
     "sourceArticleUrl": "https://metr.org/blog/2026-12-15-monitorability/",
     "relevanceReason": "研究主题匹配且包含技术信息",
     "eventId": "event-b91be70b",
-    "coverage": []
+    "coverage": [],
+    "feedContentStatus": "summary-only"
   },
   {
     "id": "b6a10c040c65f9f0d884",
