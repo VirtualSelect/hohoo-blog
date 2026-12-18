@@ -1,5 +1,37 @@
 [
   {
+    "id": "2c8ae5905fe6396e2961",
+    "title": "Google DeepMind 用 AlphaProof Code 对 Signal 加密代码完成机器码级形式化验证",
+    "url": "https://aihot.news/items/yk9ob5p720fc50xh3rk4yl4sp",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-18T04:31:31.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-18T08:52:52.452Z",
+    "category": "ai-apps",
+    "summary": "Google DeepMind 发布论文，用 AlphaProof Code 数学证明 Signal 的加密有效，即只有发送方和接收方能读取消息，即使攻击者控制网络和 Signal 服务器。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://x.com/rohanpaul_ai/status/2133782186000310464",
+    "feedContentStatus": "full",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-b5a3197",
+    "coverage": [],
+    "feedContent": {
+      "format": "aihot-rss-text-v1",
+      "language": "zh-CN",
+      "capturedAt": "2026-12-18T08:52:52.452Z",
+      "paragraphs": [
+        "世界上最受信任的消息加密现在首次有了来自 Google DeepMind 的数学证明。",
+        "Google DeepMind 发表了这项出色工作背后的论文，从数学上证明了 Signal 的加密是有效的。",
+        "他们使用了 AlphaProof Code，证明了 Signal 编译后加密代码的每一条指令，并从数学上证明了只有发送者和接收者才能读取 Signal 消息，即使攻击者控制了网络和 Signal 自己的服务器。",
+        "这些证明包含约 400 万行 Lean 代码，建立在约 15,000 行经人工审核、针对 Signal 的规范之上，以及一套可复用的 15,000 行 Arm 机器码语义形式化。",
+        "在 AlphaProof Code 中，人类和 AI 智能体在 Lean 证明检查器中编写规范，Gemini 4 智能体编写证明。他们将其应用于未经修改、已编译的 libsignal，即 Signal 协议的参考代码。",
+        "这些规范捕获了全部 4 个被重新引入的过往漏洞，以及 23 个真实注入的 bug 中的 21 个。",
+        "—— 本文由 AIHOT 聚合整理，完整版与更多 AI 动态见 https://aihot.news/items/yk9ob5p720fc50xh3rk4yl4sp"
+      ]
+    }
+  },
+  {
     "id": "ebb8357e1d837595e134",
     "title": "Amazon 用 LLM 在机器码层面形式化验证并优化 ML-KEM 实现",
     "url": "https://aihot.news/items/xbcved4qrb5g4g4bs9hmu2mf5",
@@ -68,7 +100,21 @@
     "sourceArticleUrl": "https://x.com/perplexity_ai/status/2133248617842622697",
     "relevanceReason": "研究主题匹配且包含技术信息",
     "eventId": "event-800a2bfc",
-    "coverage": []
+    "coverage": [],
+    "feedContentStatus": "full",
+    "feedContent": {
+      "format": "aihot-rss-text-v1",
+      "language": "zh-CN",
+      "capturedAt": "2026-12-18T08:52:52.452Z",
+      "paragraphs": [
+        "完整论文： r2cdn.perplexity.ai/research/…",
+        "Hydra 1 Flash 权重和独立测试框架现已可用：",
+        "huggingface.co/perplexity-ai/…",
+        "github.com/perplexityai/hydra",
+        "视频",
+        "—— 本文由 AIHOT 聚合整理，完整版与更多 AI 动态见 https://aihot.news/items/wq2dn5mf6u18g5c40xl5dmv4k"
+      ]
+    }
   },
   {
     "id": "be6a0fb76fd3ac1810b3",
