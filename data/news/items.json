@@ -54,6 +54,23 @@
     "coverage": []
   },
   {
+    "id": "d4e53b36553f87acba7e",
+    "title": "Perplexity 开放 Hydra 1 Flash 模型权重并发布论文",
+    "url": "https://aihot.news/items/wq2dn5mf6u18g5c40xl5dmv4k",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-16T17:11:18.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-18T02:45:36.077Z",
+    "category": "ai-apps",
+    "summary": "Perplexity 宣布 Hydra 1 Flash 模型权重与独立 harness 现已开放，论文 PDF 发布在 r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf。权重托管于 Hugging Face 的 perplexity-ai/hydra-1-flash 仓库，代码位于 GitHub 的…",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://x.com/perplexity_ai/status/2133248617842622697",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-800a2bfc",
+    "coverage": []
+  },
+  {
     "id": "be6a0fb76fd3ac1810b3",
     "title": "实测 OpenAI Skydive：语音操控桌面、额度成本与省额度用法",
     "url": "https://aihot.news/items/h3jv5wnsib4aqtf3ulkft0cjr",
