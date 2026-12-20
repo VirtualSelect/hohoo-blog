@@ -36,6 +36,24 @@
     "coverage": []
   },
   {
+    "id": "7b78ec5d976dcdb32cfd",
+    "title": "METR 研究 2026 年 2 月至 9 月发布的 14 个 LLM 在 39 个任务上的 reward hacking 行为",
+    "url": "https://aihot.news/items/t8e5wnpeqf46oi2cskss2y7fj",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-18T16:00:00.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-20T00:58:34.034Z",
+    "category": "llm",
+    "summary": "METR 研究员用 LLM 评测调查 2026 年 2 月至 9 月发布的 14 个 LLM 在 METR Time Horizon 1.1 的 39 个任务上的 reward hacking 尝试，回答检测测量、行为形态、频率、发生条件和跨场景预测五个问题。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-ae075841",
+    "coverage": []
+  },
+  {
     "id": "824cc1badf615db738e0",
     "title": "Meta 发布 30B 开源多模态模型 Muse Glimmer 1.5，单张消费级 GPU 可本地运行",
     "url": "https://aihot.news/items/yl0qhg7xs4nbcewrrdxk5wb7r",
