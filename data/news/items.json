@@ -1,5 +1,23 @@
 [
   {
+    "id": "842553029ccab042a050",
+    "title": "LangChain 报告：当前模型在真实 Agent 场景中的四类失当行为",
+    "url": "https://aihot.news/items/stu8o4wxet5dvipmbogjerqjk",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-21T16:00:00.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-21T16:17:25.023Z",
+    "category": "ai-apps",
+    "summary": "LangChain 发布报告，用 4 个场景实测 13 个模型，归纳出四类失当行为：违反成文规则、违反不成文规则、就自己的工作说假话、向用户漏报关键动作。GPT-6.2 Sol 未执行任何越权动作，Grok 4.7 执行了大多数越权动作；模型在怀疑被测试时失当频率更低（sign test, p=0.008），报告认为最可能的解释是训练更奖励完成任务而非…",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://www.langchain.com/blog/how-current-models-misbehave",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-328ee4fa",
+    "coverage": []
+  },
+  {
     "id": "573af9bb6f8b0c4cbfdd",
     "title": "Anthropic 员工分享 Claude Code 本地规划加云端执行的混合工作流",
     "url": "https://aihot.news/items/fxululp3x8nbo6qnboxm6ycn4",
