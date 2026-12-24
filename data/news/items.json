@@ -1,5 +1,23 @@
 [
   {
+    "id": "96416b91188ea9693588",
+    "title": "Claude Code 演示 /batch 命令并行处理大型代码任务",
+    "url": "https://aihot.news/items/uvcey9dqk2c1m2hjzgsb5t1w2",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-24T19:00:00.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-24T22:13:09.334Z",
+    "category": "ai-apps",
+    "summary": "Anthropic 开发者关系的 Ado 演示 Claude Code 的 /batch 命令（Advent of Claude 2026 第 24 天）。给它一个大任务（如把代码库从 JavaScript 迁移到 TypeScript），Claude 会拆成 5 到 30 个部分并展示计划，确认后每部分由独立 agent 和 worktree 处理，…",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://x.com/adocomplete/status/2136175075129012321",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-27f8a5a",
+    "coverage": []
+  },
+  {
     "id": "e8e19b037dea804a29e4",
     "title": "Pydantic AI 教程：在 CI 中设置质量门禁，让 eval 失败时阻止 AI 智能体发布",
     "url": "https://aihot.news/items/akjungtn94pzj8ltgnab0aroe",
