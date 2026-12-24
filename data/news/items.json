@@ -1,5 +1,23 @@
 [
   {
+    "id": "e8e19b037dea804a29e4",
+    "title": "Pydantic AI 教程：在 CI 中设置质量门禁，让 eval 失败时阻止 AI 智能体发布",
+    "url": "https://aihot.news/items/akjungtn94pzj8ltgnab0aroe",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-24T09:00:00.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-24T17:28:07.098Z",
+    "category": "ai-apps",
+    "summary": "Pydantic AI 官方文章演示如何用 Pydantic Evals 把评测数据集作为 pytest 测试跑在 GitHub Actions 中，并设为必需状态检查，eval 失败即阻止 AI 智能体发布，每次运行发送到 Pydantic Logfire 以定位失败原因。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://pydantic.dev/articles/ai-agent-quality-gates",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-6d6269a2",
+    "coverage": []
+  },
+  {
     "id": "f3f39f27672e1ae27a14",
     "title": "OpenAI 暂停 EIM-1，METR 审计 Anthropic 监控失效，Thinking Machines 暂停 Inkling 2 Small 训练",
     "url": "https://aihot.news/items/gji9kcux3v287ugbj6nqnetcp",
