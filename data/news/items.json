@@ -36,6 +36,23 @@
     "coverage": []
   },
   {
+    "id": "38bb2dda6f69b79024de",
+    "title": "蚂蚁百灵开源 Ling-3.3-flash：1M Token 上下文，智能指数从 30 提升至 41",
+    "url": "https://aihot.news/items/qcsp74eyqq8qx2fomz2ixaruq",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-25T16:00:00.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-26T15:42:51.470Z",
+    "category": "llm",
+    "summary": "蚂蚁百灵正式发布并开源多模态模型 Ling-3.3-flash，支持原生 1M Token 上下文，总参数约 560B、激活参数约 25B。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://developer.ant-ling.com/zh-CN/blogs/ling-3.3-flash",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-56cdb6ed",
+    "coverage": []
+  },
+  {
     "id": "96416b91188ea9693588",
     "title": "Claude Code 演示 /batch 命令并行处理大型代码任务",
     "url": "https://aihot.news/items/uvcey9dqk2c1m2hjzgsb5t1w2",
