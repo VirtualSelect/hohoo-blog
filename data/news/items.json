@@ -14,7 +14,22 @@
     "sourceArticleUrl": "https://x.com/bcherny/status/2136982002243101156",
     "relevanceReason": "研究主题匹配且包含技术信息",
     "eventId": "event-6b91fb8b",
-    "coverage": []
+    "coverage": [],
+    "feedContentStatus": "full",
+    "feedContent": {
+      "format": "aihot-rss-text-v1",
+      "language": "zh-CN",
+      "capturedAt": "2026-12-27T09:28:49.565Z",
+      "paragraphs": [
+        "A fun prompt to try on large brownfield codebases",
+        "引用 @bcherny：",
+        "这太棒了！另一个我喜欢的版本 1：",
+        "1b. 回顾每一个过去的 bug 和回归，并实现本可以防止它们的 CI 检查。尽可能优先使用类型和 lint 规则等简单检查。确保你的修复足够稳健，不会随着代码库的演进很快再次回归。不断爬坡，直到找到本可以防止 90% 过去故障的护栏。",
+        "Claude 很难达到 90%，但在 Claude Code 代码库上，经过一整夜的工作，它相当轻松地达到了 30-40% 左右。",
+        "https://x.com/bcherny/status/2136639215517786301",
+        "—— 本文由 AIHOT 聚合整理，完整版与更多 AI 动态见 https://aihot.news/items/w9m0euhjf1378mz2wduqduhak"
+      ]
+    }
   },
   {
     "id": "cd074bb90587fe518fa3",
