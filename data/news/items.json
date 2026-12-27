@@ -1,5 +1,22 @@
 [
   {
+    "id": "82fe7012e5b2d9aa7b0e",
+    "title": "Boris Cherny 分享在大型旧代码库试用 Claude Code 的提示词：从历史 bug 反推 CI 检查",
+    "url": "https://aihot.news/items/w9m0euhjf1378mz2wduqduhak",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-27T00:26:27.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-27T02:35:04.302Z",
+    "category": "ai-apps",
+    "summary": "Boris Cherny 分享一条适合大型存量代码库的提示词：让 Claude 查看每一个历史 bug 和回归，实现能防止它们的 CI 检查，优先使用类型和 lint 规则等简单检查，并迭代优化直到找到可防止约 90% 历史故障的护栏。作者称 Claude 难以达到 90%，但在 Claude Code 代码库上工作一夜后轻松达到了约 30-40%。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://x.com/bcherny/status/2136982002243101156",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-6b91fb8b",
+    "coverage": []
+  },
+  {
     "id": "cd074bb90587fe518fa3",
     "title": "Addy Osmani 分享让 Claude Code 承接更大任务的 12 条技巧",
     "url": "https://aihot.news/items/nczv80kvj37s3kd3smmzp4cq9",
