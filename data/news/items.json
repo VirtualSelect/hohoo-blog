@@ -1,5 +1,23 @@
 [
   {
+    "id": "a9607d06cc128aff3512",
+    "title": "《纽约时报》曝 SpaceX 用 Claude 蒸馏训练 Grok，马斯克否认并放话 Grok 5",
+    "url": "https://aihot.news/items/tepc91h5n666dzo6ax8e66hcm",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-31T12:15:18.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-31T14:55:28.823Z",
+    "category": "llm",
+    "summary": "《纽约时报》12 月 30 日报道，SpaceX 工程师过去一年多把 Claude 的回答喂给 Grok 做蒸馏训练，Anthropic 今年 1 月切断其访问权限，员工随后改用个人账号和 Blackbox AI 等第三方服务继续。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://www.ithome.com/1/050/634.htm",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-e3469f6d",
+    "coverage": []
+  },
+  {
     "id": "3c1b93993d916a9c73a2",
     "title": "蚂蚁 inclusionAI 发布 LLaDA3.0-Air-Preview 千亿参数视觉语言模型",
     "url": "https://aihot.news/items/mzti8kcgslisw4ahi68natth8",
