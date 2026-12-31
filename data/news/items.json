@@ -18,6 +18,24 @@
     "coverage": []
   },
   {
+    "id": "0c66c4a7064b1da020e5",
+    "title": "xAI 以 beta 形式发布 Grok 5，主打工程、编程与知识工作",
+    "url": "https://aihot.news/items/k12dbs0mu20zcio7q6oj8ymyc",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-31T00:00:00.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2026-12-31T21:24:46.140Z",
+    "category": "llm",
+    "summary": "xAI 发布 Grok 5 beta，定位为面向编程、工程和知识工作的前沿模型，称在 SpaceX 与 Tesla 真实工程基准上超过所有公开模型。模型为 1.8 万亿参数 looped transformer，训练使用 100 万亿 token 和 220,000 块 NVIDIA GPU，历时 11 天。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://spacexsi.com/news/grok-5",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-f3b9c1ab",
+    "coverage": []
+  },
+  {
     "id": "3c1b93993d916a9c73a2",
     "title": "蚂蚁 inclusionAI 发布 LLaDA3.0-Air-Preview 千亿参数视觉语言模型",
     "url": "https://aihot.news/items/mzti8kcgslisw4ahi68natth8",
