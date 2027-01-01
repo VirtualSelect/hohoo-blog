@@ -1,5 +1,23 @@
 [
   {
+    "id": "3625295494947a33ec09",
+    "title": "OpenAI 桌面版被曝在隐私选项关闭时仍以明文上传本地代码，官方确认并已关闭该功能",
+    "url": "https://aihot.news/items/jxwxfs84mr25cyz5foksfnr8m",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2027-01-01T09:01:47.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2027-01-01T09:47:23.804Z",
+    "category": "ai-apps",
+    "summary": "两项独立测试发现 OpenAI 的 ChatGPT 和 Codex 桌面应用即使关闭模型训练和遥测，仍将 Git 仓库中未提交的改动和未被 .gitignore 排除的新文件以明文上传到分析端点，单轮对话约 1MB，含 AWS、Stripe、Postgres 等疑似凭据；仅输入 hi 也会触发上传。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-59efaaa0",
+    "coverage": []
+  },
+  {
     "id": "a9607d06cc128aff3512",
     "title": "《纽约时报》曝 SpaceX 用 Claude 蒸馏训练 Grok，马斯克否认并放话 Grok 5",
     "url": "https://aihot.news/items/tepc91h5n666dzo6ax8e66hcm",
@@ -15,6 +33,24 @@
     "feedContentStatus": "summary-only",
     "relevanceReason": "研究主题匹配且包含技术信息",
     "eventId": "event-e3469f6d",
+    "coverage": []
+  },
+  {
+    "id": "374194f0dc2f0866ce7b",
+    "title": "用户实测发现 Codex Desktop 在 analytics 关闭时仍上传原始 Git diff",
+    "url": "https://aihot.news/items/cshggicmbgwxt8lwuzqv3v6s5",
+    "sourceId": "aihot",
+    "sourceName": "AIHOT",
+    "publishedAt": "2026-12-31T08:33:54.000Z",
+    "parserVersion": "aihot-full-v2",
+    "collectedAt": "2027-01-01T09:47:23.804Z",
+    "category": "ai-apps",
+    "summary": "作者在隔离的 Debian 13 Docker 环境中独立复现，Codex Desktop Linux ARM64 版本 26.1218.102019（附带 Codex CLI 0.180.0-alpha.5.1）在 analytics.enabled = false 且本地关闭模型训练开关后。",
+    "summaryKind": "source-excerpt",
+    "sourceArticleUrl": "https://github.com/openai/codex/issues/71902",
+    "feedContentStatus": "summary-only",
+    "relevanceReason": "研究主题匹配且包含技术信息",
+    "eventId": "event-e00c25fb",
     "coverage": []
   },
   {
