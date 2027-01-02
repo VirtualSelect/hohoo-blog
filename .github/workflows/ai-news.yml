@@ -1,19 +1,5 @@
 name: Collect and publish AI news
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/ai-news.yml'
-      - 'scripts/news/**'
-      - 'config/news-sources.json'
-      - 'tests/news*.mjs'
-      - 'tests/news*.cjs'
-      - '.npmrc'
-      - '.node-version'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'apps/web/package.json'
-      - 'apps/web/package-lock.json'
   schedule:
     # Off-hour retry opportunities. Schedule checks keep real collection near two hours apart.
     - cron: '17,47 * * * *'
